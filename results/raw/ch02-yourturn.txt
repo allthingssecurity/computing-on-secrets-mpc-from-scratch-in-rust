@@ -1,0 +1,19 @@
+# cargo run -q --release --example ch02_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your counts
+  Ananya,Bhuvan  hearts together  first card a heart
+  yes,yes                      0                   0
+  yes,no                       0                   0
+  no,yes                       0                   0
+  no,no                        0                   0
+  not yet: no games counted
+
+The book's answer
+  Ananya,Bhuvan  hearts together  first card a heart
+  yes,yes                  10000                4017
+  yes,no                       0                3936
+  no,yes                       0                3993
+  no,no                        0                3912
+  right: hearts together only for yes,yes, and the first
+  card a heart about 2 times in 5 for every pair
+

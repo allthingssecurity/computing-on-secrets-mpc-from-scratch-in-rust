@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod cards;
 pub mod friend;
 pub mod net;
 pub mod random;

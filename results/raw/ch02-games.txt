@@ -1,0 +1,21 @@
+# cargo run -q --release -- cards --games 10000 --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the five-card trick, 10000 games for each pair of answers, seed 20261210
+
+  Ananya,Bhuvan   hearts together   hearts apart
+  yes,yes                   10000              0
+  yes,no                        0          10000
+  no,yes                        0          10000
+  no,no                         0          10000
+
+   yes,yes  yes,no  no,yes   no,no   turned up
+      2008       0       0       0   ♥ ♠ ♠ ♠ ♥
+      1984       0       0       0   ♠ ♠ ♠ ♥ ♥
+      2071       0       0       0   ♠ ♠ ♥ ♥ ♠
+      1928       0       0       0   ♠ ♥ ♥ ♠ ♠
+      2009       0       0       0   ♥ ♥ ♠ ♠ ♠
+         0    1986    1972    2002   ♠ ♥ ♠ ♥ ♠
+         0    1990    1974    2013   ♥ ♠ ♥ ♠ ♠
+         0    1996    2039    1973   ♠ ♥ ♠ ♠ ♥
+         0    2017    2031    2031   ♥ ♠ ♠ ♥ ♠
+         0    2011    1984    1981   ♠ ♠ ♥ ♠ ♥

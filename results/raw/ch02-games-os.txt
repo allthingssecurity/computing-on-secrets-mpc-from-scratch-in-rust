@@ -1,0 +1,14 @@
+# cargo run -q --release -- cards --games 10000 (random from the OS), twice: the counts only
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  Ananya,Bhuvan   hearts together   hearts apart
+  yes,yes                   10000              0
+  yes,no                        0          10000
+  no,yes                        0          10000
+  no,no                         0          10000
+
+  Ananya,Bhuvan   hearts together   hearts apart
+  yes,yes                   10000              0
+  yes,no                        0          10000
+  no,yes                        0          10000
+  no,no                         0          10000
+

@@ -1,5 +1,7 @@
-//! The `huddle` command. Chapter 1 adds `huddle slips`.
+//! The `huddle` command. Chapter 1 adds `huddle slips`; chapter 2 adds
+//! `huddle cards`.
 
+use huddle::cards::{self, Row};
 use huddle::friend::{Friend, NAMES, letter};
 use huddle::random::Random;
 use std::process::{Child, Command, ExitCode, Stdio};
@@ -12,6 +14,12 @@ const USAGE: &str = "usage:
       listening on 127.0.0.1, ports 7500 and up
   huddle slips --me A --friends N NUMBER [--seed S] [--spread R] [--log]
       one friend only, for running each friend in a terminal of her own
+  huddle cards ANANYA BHUVAN [--seed S] [--one-cut]
+      one game of the five-card trick; each answer is yes or no
+  huddle cards --games N [--seed S]
+      N random games for each of the four pairs of answers
+  huddle cards --every-cut
+      every pair of cuts once, for each of the four pairs of answers
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -75,6 +83,7 @@ fn main() -> ExitCode {
             Some(me) => one_friend(&o, me),
             None => launch(&o),
         }),
+        Some("cards") => cards_command(&args[1..]),
         _ => Err(USAGE.to_string()),
     };
     match result {
@@ -205,5 +214,184 @@ fn stop(children: &mut [Child]) {
     for c in children.iter_mut() {
         let _ = c.kill();
         let _ = c.wait();
+    }
+}
+
+/// `huddle cards`: the five-card trick on a table that the program plays
+/// for everyone (chapter 2).
+fn cards_command(args: &[String]) -> Result<(), String> {
+    let mut answers = Vec::new();
+    let (mut seed, mut games) = (None, None);
+    let (mut one_cut, mut every) = (false, false);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        let mut value = |name: &str| {
+            it.next().cloned().ok_or(format!("{name} needs a value"))
+        };
+        match a.as_str() {
+            "--seed" => seed = Some(number::<u64>(&value("--seed")?)?),
+            "--games" => games = Some(number::<u32>(&value("--games")?)?),
+            "--one-cut" => one_cut = true,
+            "--every-cut" => every = true,
+            "yes" => answers.push(true),
+            "no" => answers.push(false),
+            _ => return Err(format!("cards: yes or no, not {a}")),
+        }
+    }
+    // Each friend cuts with her own coins: seed + 0 for A, seed + 1 for B.
+    let coins = |k: u64| match seed {
+        Some(s) => Random::Seeded(s + k),
+        None => Random::Os,
+    };
+    let seed_text = match seed {
+        Some(s) => format!("seed {s}"),
+        None => "random from the OS".to_string(),
+    };
+    match (&answers[..], games, every) {
+        ([a, b], None, false) => {
+            one_game(*a, *b, one_cut, &seed_text, coins(0), coins(1));
+            Ok(())
+        }
+        ([], Some(n), false) => {
+            println!(
+                "the five-card trick, {n} games for each pair of \
+                 answers, {seed_text}"
+            );
+            let (mut ca, mut cb) = (coins(0), coins(1));
+            let table: Vec<Vec<u32>> = PAIRS
+                .iter()
+                .map(|&(a, b)| cards::tally(a, b, n, &mut ca, &mut cb))
+                .collect();
+            print_tables(&table);
+            Ok(())
+        }
+        ([], None, true) => {
+            println!(
+                "the five-card trick, every pair of cuts once \
+                 (5 by Ananya, 5 by Bhuvan):\n\
+                 25 games for each pair of answers"
+            );
+            let table: Vec<Vec<u32>> =
+                PAIRS.iter().map(|&(a, b)| cards::every_cut(a, b)).collect();
+            print_tables(&table);
+            Ok(())
+        }
+        _ => Err("cards: two answers, or --games N, or --every-cut".into()),
+    }
+}
+
+const PAIRS: [(bool, bool); 4] =
+    [(true, true), (true, false), (false, true), (false, false)];
+
+fn yes_no(b: bool) -> &'static str {
+    if b { "yes" } else { "no" }
+}
+
+/// One game, told step by step. The column on the right is what a table
+/// with eyes would see; the friends see only the backs until the end.
+fn one_game(
+    a: bool,
+    b: bool,
+    one_cut: bool,
+    seed_text: &str,
+    mut coins_a: Random,
+    mut coins_b: Random,
+) {
+    let mut g = cards::play(a, b, &mut coins_a, &mut coins_b);
+    if one_cut {
+        // Bhuvan's shortcut: Ananya cuts, Bhuvan does not.
+        g.cut_b = 0;
+        g.shown = cards::cut(g.laid, g.cut_a);
+    }
+    // The cards come last on every line: card symbols may be drawn
+    // narrower or wider than the letters, and nothing should follow them.
+    let backs = "? ? ? ? ?";
+    let side = |yes| {
+        if yes {
+            "heart outside (yes)"
+        } else {
+            "heart inside (no)"
+        }
+    };
+    let pa = cards::show(&g.laid[..2]);
+    let pb = cards::show(&g.laid[3..]);
+    println!("the five-card trick (den Boer, 1989), {seed_text}");
+    println!("Ananya says {}, Bhuvan says {}\n", yes_no(a), yes_no(b));
+    println!("{:<48}{pa}", format!("Ananya lays her pair, {}", side(a)));
+    println!("{:<48}♠", "Chitra lays the middle spade");
+    println!("{:<48}{pb}", format!("Bhuvan lays his pair, {}", side(b)));
+    let step = |what: String, r: &Row| {
+        println!("{what:<20}{backs}   the table sees  {}", cards::show(r));
+    };
+    step("  on the table".into(), &g.laid);
+    step(
+        format!("Ananya cuts {}", g.cut_a),
+        &cards::cut(g.laid, g.cut_a),
+    );
+    if one_cut {
+        println!("Bhuvan does not cut");
+    } else {
+        step(format!("Bhuvan cuts {}", g.cut_b), &g.shown);
+    }
+    let circle = cards::show(&g.shown);
+    println!("{:<48}{circle}", "  turned up, a circle");
+    println!(
+        "  hearts together?  {}",
+        if cards::hearts_together(&g.shown) {
+            "yes: both said yes"
+        } else {
+            "no: not both said yes"
+        }
+    );
+    if one_cut {
+        let back = cards::turn_back(g.shown, g.cut_a);
+        let heart_out = back[4] == cards::Card::Heart;
+        println!("\nAnanya turns the circle back by her {}:", g.cut_a);
+        println!(
+            "{:<48}{}",
+            "  the row as it was laid down",
+            cards::show(&back)
+        );
+        println!(
+            "{:<48}{}",
+            format!("  Bhuvan's pair, {}", side(heart_out)),
+            cards::show(&back[3..])
+        );
+    }
+    println!("\nhas seen");
+    println!(
+        "  Ananya  her cut {}; her pair {pa}; circle {circle}",
+        g.cut_a
+    );
+    if one_cut {
+        println!("  Bhuvan  no cut; his pair {pb}; circle {circle}");
+    } else {
+        println!(
+            "  Bhuvan  his cut {}; his pair {pb}; circle {circle}",
+            g.cut_b
+        );
+    }
+    println!("  Chitra  circle {circle}");
+}
+
+/// Two tables from the same counts: the answer each game gave, then how
+/// often each of the ten circles was turned up.
+fn print_tables(table: &[Vec<u32>]) {
+    let circles = cards::all_circles();
+    let heads = ["yes,yes", "yes,no", "no,yes", "no,no"];
+    println!("\n  Ananya,Bhuvan   hearts together   hearts apart");
+    for (k, counts) in table.iter().enumerate() {
+        let together: u32 = counts[..5].iter().sum();
+        let apart: u32 = counts[5..].iter().sum();
+        println!("  {:<14}{together:>17}{apart:>15}", heads[k]);
+    }
+    let heads: String = heads.iter().map(|h| format!("{h:>8}")).collect();
+    println!("\n  {heads}   turned up");
+    for (i, c) in circles.iter().enumerate() {
+        let row: String = table
+            .iter()
+            .map(|counts| format!("{:>8}", counts[i]))
+            .collect();
+        println!("  {row}   {}", cards::show(c));
     }
 }

@@ -1,0 +1,18 @@
+# cargo run -q --release -- cards yes yes --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the five-card trick (den Boer, 1989), seed 20261210
+Ananya says yes, Bhuvan says yes
+
+Ananya lays her pair, heart outside (yes)       ♥ ♠
+Chitra lays the middle spade                    ♠
+Bhuvan lays his pair, heart outside (yes)       ♠ ♥
+  on the table      ? ? ? ? ?   the table sees  ♥ ♠ ♠ ♠ ♥
+Ananya cuts 4       ? ? ? ? ?   the table sees  ♥ ♥ ♠ ♠ ♠
+Bhuvan cuts 0       ? ? ? ? ?   the table sees  ♥ ♥ ♠ ♠ ♠
+  turned up, a circle                           ♥ ♥ ♠ ♠ ♠
+  hearts together?  yes: both said yes
+
+has seen
+  Ananya  her cut 4; her pair ♥ ♠; circle ♥ ♥ ♠ ♠ ♠
+  Bhuvan  his cut 0; his pair ♠ ♥; circle ♥ ♥ ♠ ♠ ♠
+  Chitra  circle ♥ ♥ ♠ ♠ ♠

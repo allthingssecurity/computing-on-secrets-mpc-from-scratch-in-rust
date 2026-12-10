@@ -17,12 +17,11 @@
 §1.2 average 258 / 3 = 86
 §1.2 slips handed over: 3 friends × 2 slips = 6
 §1.2 Bhuvan's total 89 holds Ananya's 40: 89 - 40 = 49
-§1.2 Bhuvan: 86 - 78 = 8 below the average; Ananya: 92 - 86 = 6 above it
 §1.3 Chitra's slip to Ananya, 51: with positive slips, 51 + 18 + 19 = 88, so Chitra earns more than 51
 §1.3 what if Chitra had split 88 as 80 + 5 + 3: 80 + 5 = 85, 85 + 3 = 88; Bhuvan earns 78, and 80 > 78
 §1.3 negative slips allowed: 80 + 18 + (-10) = 88
 §1.3 a negative slip: 92 = 140 + (-83) + 35: 140 - 83 = 57, 57 + 35 = 92
-§1.3 the kept slip is the salary minus two random slips from -1000 to 1000, so it stays within 1,000 + 1,000 = 2,000 of the salary
+§1.3 the kept slip is the salary minus two random slips from -1000 to 1000, so it stays within 1000 + 1000 = 2,000 of the salary
 §1.4 two friends: 92 + 78 = 170, 170 / 2 = 85
 §1.4 Bhuvan: 2 × 85 = 170, 170 - 78 = 92
 §1.4 Ananya: 2 × 85 = 170, 170 - 92 = 78
@@ -37,10 +36,9 @@
 §1.7 bytes: 4 + 1 + 1 + 8 = 14 a message, 12 × 14 = 168
 §1.7 hexadecimal counts in sixteens: 0a = 10, ff = 255
 §1.7 -104 as 8 bytes: ff ff ff ff ff ff ff 98
-§1.7 box: -1 is all ff; -104 is 103 steps below: 255 - 103 = 152 = 0x98; 9 × 16 = 144, 144 + 8 = 152
-§1.7 box: -1056 - (-780) = -276; her kept slip 92 - (-104) - 230 = -34 holds +104; -276 - 104 = -380
+§1.7 box: -1056 - (-780) = -276, -276 + (-104) = -380
 §1.7 box: 92 + (-242) - 230 = -380
-§1.7 box: -380 - 2000 = -2380, -380 + 2000 = 1620, a window 4,000 wide
+§1.7 box: -380 - 2000 = -2380, -380 + 2000 = 1620
 §1.7 box: the answer gives 258 - 78 = 180 for Ananya and Chitra
 §1.7 box: slips from -10 to 10: the two differ by -20 to 20, a window 20 + 20 = 40 wide
 §1.8 run: -584 + 754 = 170, / 2 = 85
@@ -50,9 +48,6 @@
 §1.9 3 × (3 - 1) = 3 × 2 = 6
 §1.9 10 × (10 - 1) = 10 × 9 = 90
 §1.9 103 × (103 - 1) = 103 × 102 = 10,506
-§1.10 Your turn: its answers print with --answers
-# python3 code/ch01-slips/byhand.py --answers | grep -F '§1.10 ' (the Your turn answers)
-# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §1.10 20 + 31 + 26 + 15 = 92
 §1.10 12 + 19 + 24 + 23 = 78
 §1.10 30 + 11 + 17 + 30 = 88
@@ -60,3 +55,6 @@
 §1.10 totals 71, 83, 81, 93: 71 + 83 + 81 + 93 = 328, / 4 = 82
 §1.10 spot the leak: -239 + 387 = 148, 148 - 81 = 67
 §1.10 ages: 29 + 31 + 27 + 34 + 26 = 147, 147 / 5 = 29.4
+§1.11 1 + 1 = 2
+§1.11 0 + 0 = 0
+§1.11 1 + 0 = 1

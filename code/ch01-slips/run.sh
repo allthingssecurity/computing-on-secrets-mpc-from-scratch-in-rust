@@ -29,9 +29,7 @@ header() {
   echo "# $OS, $(rustc --version), $(date -u +%Y-%m-%d)"
 }
 { header "python3 code/ch01-slips/byhand.py ($(python3 --version))"
-  python3 "$HERE/byhand.py"
-  header "python3 code/ch01-slips/byhand.py --answers | grep -F '§1.10 ' (the Your turn answers)"
-  python3 "$HERE/byhand.py" --answers | grep -F '§1.10 '; } > "$RAW/ch01-byhand.txt"
+  python3 "$HERE/byhand.py"; } > "$RAW/ch01-byhand.txt"
 { header "cargo run -q --release -- --version"; "$HUDDLE" --version; } \
   > "$RAW/ch01-version.txt"
 { header "cargo run -q --release -- slips 92 78 88 --seed 20261210"

@@ -1,0 +1,22 @@
+# cargo run -q --release -- cards --every-cut
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the five-card trick, every pair of cuts once (5 by Ananya, 5 by Bhuvan):
+25 games for each pair of answers
+
+  Ananya,Bhuvan   hearts together   hearts apart
+  yes,yes                      25              0
+  yes,no                        0             25
+  no,yes                        0             25
+  no,no                         0             25
+
+   yes,yes  yes,no  no,yes   no,no   turned up
+         5       0       0       0   ♥ ♠ ♠ ♠ ♥
+         5       0       0       0   ♠ ♠ ♠ ♥ ♥
+         5       0       0       0   ♠ ♠ ♥ ♥ ♠
+         5       0       0       0   ♠ ♥ ♥ ♠ ♠
+         5       0       0       0   ♥ ♥ ♠ ♠ ♠
+         0       5       5       5   ♠ ♥ ♠ ♥ ♠
+         0       5       5       5   ♥ ♠ ♥ ♠ ♠
+         0       5       5       5   ♠ ♥ ♠ ♠ ♥
+         0       5       5       5   ♥ ♠ ♠ ♥ ♠
+         0       5       5       5   ♠ ♠ ♥ ♠ ♥

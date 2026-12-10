@@ -1,8 +1,8 @@
 # Chapter 1, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch01_answers.rs`
-checks every answer here (`cargo test -p huddle`), and `byhand.py --answers`
-prints the same numbers (its section 1.10 lines).
+checks every answer here (`cargo test -p huddle`), and `byhand.py` prints
+the same numbers (its section 1.10 lines).
 
 ## 1. Four friends, by pencil
 
