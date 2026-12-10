@@ -1,0 +1,69 @@
+# Mac, macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.15.2, 2026-12-10
+# Tag ch14 (2899359) checked out in a git worktree of the repository; run.sh, every $ command the text quotes
+# (niced, cargo -j 2 where run.sh sets it), the port-free checks below. Ports 7500-7509 were free.
+
+## Verdict: PASS
+- run.sh exit 0 (its last line was not kept: a scratch-folder mix-up; exit 0 means every grep in it passed).
+- Every quoted output line matches but the times: the five farms with --log in full, the 1,229-farm auction and
+  --kill C with the same levels, trades, rounds, messages and bytes; `cargo test -p huddle --lib auction` gives
+  the text's line exactly (11 passed, 126 filtered out, finished in 0.24s).
+- Timings this run: all five processes 0.169 s median (from 0.163 to 0.193) against the text's 0.162 s.
+- byhand.py and three worked examples redone with python3 -c (section 14.3's sums on the 11-hour clock, section
+  14.5's c = 199 and 195 with borrows 0 and 1, section 14.7's 698, 16,752, 56,090 and 78,662,145 bytes and
+  1,908 / 0.162 = 11,778): all as the text.
+
+## On the Mac
+== sh code/ch14-auction/run.sh
+run.sh exit 0 in 36 s
+== results/raw changes other than header lines
+ results/raw/ch14-auction.txt | 20 ++++++++++----------
+ results/raw/ch14-farms.txt   |  8 ++++----
+ results/raw/ch14-kill.txt    | 20 ++++++++++----------
+ results/raw/ch14-speed.txt   |  6 +++---
+ results/raw/ch14-tests.txt   |  4 ++--
+ 5 files changed, 29 insertions(+), 29 deletions(-)
+== the text's $ commands
+done in 2 s
+== listening on 7500-7509 after the runs
+none
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the Mac's output
+[MATCH] line 453: $ cargo run -q --release -- auction --bids ch14-auction/farms.txt --seed 20261214 --log  (exit 0; 29 quoted lines, 29 found in order)
+[DIFFERS] line 507: $ cargo run -q --release -- auction --seed 20261214  (exit 0; 21 quoted lines, 20 found in order)
+    book: all five processes done in 0.161 s
+[DIFFERS] line 590: $ cargo run -q --release -- auction --seed 20261214 --kill C  (exit 0; 15 quoted lines, 14 found in order)
+    book:   time        search 0.013 s; bids in to answer 0.126 s
+[MATCH] line 678: $ cargo test -p huddle --lib auction  (exit 0; 4 quoted lines, 4 found in order)
+4 commands, 2 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch14 (header lines aside)
+results/raw/ch14-auction.txt: 10 lines differ
+    -  time        0.126 s to split and send
+    +  time        0.117 s to split and send
+    -              in 0.111 s
+    -  added       demand - supply at 4000 levels, 0.004 s
+results/raw/ch14-farms.txt: 4 lines differ
+    -  time        search 0.028 s; bids in to answer 0.028 s
+    +  time        search 0.006 s; bids in to answer 0.006 s
+    -  time        search 0.026 s; bids in to answer 0.026 s
+    +  time        search 0.006 s; bids in to answer 0.006 s
+results/raw/ch14-kill.txt: 10 lines differ
+    -  time        0.128 s to split and send
+    +  time        0.136 s to split and send
+    -              in 0.107 s
+    -  added       demand - supply at 4000 levels, 0.005 s
+results/raw/ch14-speed.txt: 3 lines differ
+    -  all five processes         median 0.162 s (from 0.153 to 0.176)
+    -  Ananya: bids in            median 0.106 s (from 0.105 to 0.116)
+    -  Ananya: the search         median 0.014 s (from 0.014 to 0.014)
+    +  all five processes         median 0.169 s (from 0.163 to 0.193)
+results/raw/ch14-tests.txt: timings only (test counts equal)
+
+## python3 code/ch14-auction/byhand.py (exit 0): 61 lines; --answers (exit 0): 62 lines
+## byhand output equals results/raw/ch14-byhand.txt (header lines aside): MATCH
+## results/raw/ch14-byhand.txt same at tag ch14 and on main
+## python3 code/tools/check-listings.py --tag ch14 ch14-auction.md
+1 chapter(s), 0 listing problem(s) at ch14
+## python3 code/tools/check-chapter.py ch14-auction.md
+ch14-auction.md: 4 prompt(s), 0 problem(s)
+1 chapter(s), 0 problem(s)

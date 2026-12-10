@@ -1,0 +1,76 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the CFRG VDAF vectors at 888e4b1 (huddle's tests), 2026-12-10
+# Tag ch15 (8232d63) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; byhand.py (Python 3.12.3) rebuilds the 1,272 synthetic patients (418, 563, 291) and adds them up
+  in the clear: 241 with diabetes, sugar 149,714; its output equals results/raw/ch15-byhand.txt.
+- The seeded month (`dap --seed 20261215 --lalit`): every quoted line but two times; 2545 reports from 4 Clients,
+  946859 bytes, the Leader's own key opens 0 Helper shares, Lalit's report f3bd02bca6778fecb2461fe647eadf5a
+  rejected with vdaf_verify_error, 394592 bytes to the Helper, invalidBatchSize (37 reports, at least 100),
+  batchOverlap, 241 with diabetes, the opened totals 3587489620358752541 + 14859254449055832021 (exercise 1) and
+  15552936609616248885 + 2893807459798485150, 149714 / 1272 = 117.7 mg/dL, as the text. Only the upload and job
+  times differ (Pune 157 ms for the text's 162 ms, the jobs 510 ms for 514 ms).
+- HPKE: rfc9180_a_1_1_keys and rfc9180_a_1_1_seal_and_open pass (RFC 9180 Appendix A.1.1's keys, shared secret,
+  key, nonce and ciphertext); the quoted `cargo test ... dap hpke` gives the text's 13 lines and 11 passed, 157
+  filtered out (finished in 0.46s for 0.48s); 19 passed, 1 ignored in ch15-seal-tests.txt; 224 tests in all.
+- `dap --lalit` with OS randomness: different opened totals each run (here 17847771295828068293 and
+  598972773586665742 for sugar), which still add up to p + 149714; the same answers 241 and 117.7.
+- dap-speed --runs 1001 (run.sh's run): diabetes Client 172.3 µs (168.6 to 198.5), Leader 55.6, Helper 55.4; sugar
+  Client 199.7, Leader 146.3, Helper 139.1 (the text quotes the Mac's 179.1, 57.4, 57.5, 204.0, 147.5, 141.0).
+- The exercise as shipped and with --answers as the text ([385, 344, 265, 278]).
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch15-hospitals/run.sh
+run.sh exit 0 in 56 s
+ch15: all runs match the book (results/raw/ch15-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch15-dap-tests.txt |  2 +-
+ results/raw/ch15-month-os.txt  | 22 +++++++++++-----------
+ results/raw/ch15-month.txt     |  8 ++++----
+ results/raw/ch15-speed.txt     | 14 +++++++-------
+ results/raw/ch15-tests.txt     |  8 ++++----
+ 5 files changed, 27 insertions(+), 27 deletions(-)
+== the text's $ commands
+done in 4 s
+== listening on 7500-7509 after the runs
+none
+== wall time 60 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[DIFFERS] line 393: $ cargo run -q --release -- dap --seed 20261215 --lalit  (exit 0; 35 quoted lines, 33 found in order)
+    book:               uploaded 311066 bytes to the Leader in 162 ms
+    book:   to Helper   394592 bytes for 2 jobs, in 514 ms
+[DIFFERS] line 498: $ cargo run -q --release -- dap-speed --runs 1001  (exit 0; 9 quoted lines, 3 found in order)
+    book:             Client    179.1 µs (170.5 to 534.3)
+    book:             Leader     57.4 µs (56.0 to 85.1)
+    book:             Helper     57.5 µs (56.3 to 73.8)
+    book:             Client    204.0 µs (202.3 to 236.1)
+    book:             Leader    147.5 µs (135.5 to 233.7)
+    book:             Helper    141.0 µs (128.0 to 169.2)
+[DIFFERS] line 545: $ cargo test -p huddle --release --lib -- dap hpke --nocapture --test-threads 1  (exit 0; 14 quoted lines, 13 found in order)
+    book: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.48s
+[DIFFERS] line 577: $ cargo run -q --release -- dap --lalit  (exit 0; 5 quoted lines, 3 found in order)
+    book:   Leader's    12992685545722901832
+    book:   Helper's    5454058523691832203
+4 commands, 4 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch15 (header lines aside)
+results/raw/ch15-dap-tests.txt: timings only (test counts equal)
+results/raw/ch15-month-os.txt: 11 lines differ
+    -  public key  117ec16aabb476b9... (32 bytes), given to both servers
+    +  public key  b0318091976ace34... (32 bytes), given to both servers
+    -              uploaded 311066 bytes to the Leader in 218 ms
+    +              uploaded 311066 bytes to the Leader in 166 ms
+results/raw/ch15-month.txt: 4 lines differ
+    -              uploaded 311066 bytes to the Leader in 162 ms
+    +              uploaded 311066 bytes to the Leader in 157 ms
+    -              uploaded 418946 bytes to the Leader in 218 ms
+    +              uploaded 418946 bytes to the Leader in 211 ms
+results/raw/ch15-speed.txt: 6 lines differ
+    -            Client    179.1 µs (170.5 to 534.3)
+    -            Leader     57.4 µs (56.0 to 85.1)
+    -            Helper     57.5 µs (56.3 to 73.8)
+    +            Client    172.3 µs (168.6 to 198.5)
+results/raw/ch15-tests.txt: timings only (test counts equal)

@@ -1,0 +1,75 @@
+# Mac, macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.15.2, 2026-12-10
+# Tag ch16 (3f9000b) checked out in a git worktree of the repository; run.sh, every $ command the text quotes
+# (niced, cargo -j 2 where run.sh sets it), the port-free checks below. Ports 7500-7509 were free.
+
+## Verdict: PASS
+- run.sh exit 0; every seeded line the text quotes matches (leaks seed, leaks padding, head --seed 20261216,
+  head --seed 19 --cheat); the trials give survived 13304 and 19800; 239 tests pass.
+- The timing demo this run (run.sh): light 1.705 ms, heavy 3.386 ms (1.99 times), random keys 2.551, 2.559 and
+  2.566; equal work, light 3.366 and heavy 3.399 ms. The quoted command again: 1.683, 3.360, 2.489, 2.514, 2.534;
+  equal work 3.309 and 3.319. The text's Mac numbers (1.679, 3.339, ...) left as they are.
+- byhand.py's three §16.2 lines follow the timing file run.sh writes (here 3.386 - 1.705 = 1.681 ms, 6.6 µs, 1.99
+  times); with the committed timing file its output equals results/raw/ch16-byhand.txt (the check below).
+- Three worked examples redone with python3 -c (section 16.2's 3^4 = 81 and 3^7 = 2,187, 3.339 / 1.679 = 1.99 and
+  1.660 / 254 = 6.5 µs; section 16.9's tiles 39, 35, 7 and results 0, 9, 6, adding to 4, and the cheat's 15 = 4 for
+  a sealed 7; section 16.10's 194 = 17 × 11 + 7, 201 bytes a round, 100,000 × (2/3)^5 = 13,168.7 and a spread of
+  about 107): all as the text.
+
+## On the Mac
+== sh code/ch16-what-goes-wrong/run.sh
+run.sh exit 0 in 57 s
+ch16: all runs match the book (results/raw/ch16-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch16-byhand.txt     |  6 +++---
+ results/raw/ch16-head-os.txt    | 26 +++++++++++++-------------
+ results/raw/ch16-head-tests.txt |  2 +-
+ results/raw/ch16-tests.txt      |  6 +++---
+ results/raw/ch16-timing.txt     | 14 +++++++-------
+ 5 files changed, 27 insertions(+), 27 deletions(-)
+== the text's $ commands
+done in 5 s
+== listening on 7500-7509 after the runs
+none
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the Mac's output
+[DIFFERS] line 103: $ cargo run -q --release -- leaks timing  (exit 0; 11 quoted lines, 4 found in order)
+    book:   light key    2 ones   1.679 ms (1.669 to 2.147)
+    book:   heavy key  256 ones   3.339 ms (3.319 to 3.404)
+    book:   random 1   131 ones   2.520 ms (2.491 to 2.524)
+    book:   random 2   131 ones   2.519 ms (2.498 to 2.557)
+    book:   random 3   133 ones   2.566 ms (2.522 to 2.635)
+    book:   light key    2 ones   3.382 ms (3.342 to 3.462)
+    book:   heavy key  256 ones   3.374 ms (3.327 to 3.420)
+[MATCH] line 189: $ cargo run -q --release -- leaks seed  (exit 0; 7 quoted lines, 7 found in order)
+[MATCH] line 253: $ cargo run -q --release -- leaks padding  (exit 0; 5 quoted lines, 5 found in order)
+[MATCH] line 498: $ cargo run -q --release -- head --seed 20261216  (exit 0; 17 quoted lines, 17 found in order)
+[MATCH] line 541: $ cargo run -q --release -- head --seed 19 --cheat  (exit 0; 5 quoted lines, 5 found in order)
+5 commands, 1 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch16 (header lines aside)
+results/raw/ch16-byhand.txt: 3 lines differ
+    -§16.2 measured 3.339 - 1.679 = 1.660 ms for 256 - 2 = 254 more multiplications: 6.5 µs each
+    -§16.2 3.339 / 1.679 = 1.99 times as long
+    -§16.2 a random key has about 256 / 2 = 128 ones; one more 1 bit is about 6.5 µs
+    +§16.2 measured 3.386 - 1.705 = 1.681 ms for 256 - 2 = 254 more multiplications: 6.6 µs each
+results/raw/ch16-head-os.txt: 13 lines differ
+    -  pieces of x     A 2, B 3, C 4  (they add up to 9)
+    -  random numbers  A 0, B 9, C 3
+    -  results         A 7, B 6, C 2  (they add up to 4)
+    -  seal of Ananya  0c4c8167...
+results/raw/ch16-head-tests.txt: timings only (test counts equal)
+results/raw/ch16-tests.txt: timings only (test counts equal)
+results/raw/ch16-timing.txt: 7 lines differ
+    -  light key    2 ones   1.679 ms (1.669 to 2.147)
+    -  heavy key  256 ones   3.339 ms (3.319 to 3.404)
+    -  random 1   131 ones   2.520 ms (2.491 to 2.524)
+    -  random 2   131 ones   2.519 ms (2.498 to 2.557)
+
+## python3 code/ch16-what-goes-wrong/byhand.py (exit 0): 64 lines; --answers (exit 0): 69 lines
+## byhand output equals results/raw/ch16-byhand.txt (header lines aside): MATCH
+## results/raw/ch16-byhand.txt same at tag ch16 and on main
+## python3 code/tools/check-listings.py --tag ch16 ch16-what-goes-wrong.md
+1 chapter(s), 0 listing problem(s) at ch16
+## python3 code/tools/check-chapter.py ch16-what-goes-wrong.md
+ch16-what-goes-wrong.md: 5 prompt(s), 0 problem(s)
+1 chapter(s), 0 problem(s)

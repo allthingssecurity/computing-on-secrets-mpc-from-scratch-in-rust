@@ -1,0 +1,73 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the CFRG VDAF vectors at 888e4b1 (huddle's tests), 2026-12-10
+# Tag ch16 (3f9000b) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0, nothing listens on a port; the seeded runs as the text: leaks seed (report id
+  c0db00cd2877aaac6ef6d34a5426a0b3, seed 23117, 0 differs and 1 matches), leaks collude, leaks padding (100 reports,
+  sum 10112, 212; then invalidBatchSize, 1 report), head --seed 20261216 (round 1 in full, 4020 bytes, 1 in 3325),
+  head --seed 19 --cheat (caught in round 7), the trials (survived 13304 for 5 rounds; exercise 2's 19800 for 4,
+  against 19753.1), head --field64 (137 rounds, 27537 bytes), the OS-random head run accepted after 20 rounds with
+  other pieces; the exercise as shipped and with --answers; 239 tests pass.
+- The timing demo, run.sh's run (21 runs of 10 locks, median, ms per lock): as huddle locks, light key (2 ones)
+  1.486 (1.483 to 1.516), heavy key (256 ones) 3.004 (2.987 to 3.037), random keys with 131, 131 and 133 ones 2.262,
+  2.255 and 2.267; the same work for every key, light 3.005 (2.989 to 3.043), heavy 3.019 (2.985 to 3.034). The
+  quoted command, run again: 1.467, 2.919, 2.202, 2.194, 2.231; equal work 2.961 and 2.981. The text's ratios hold:
+  heavy / light = 3.004 / 1.486 = 2.02 (2.919 / 1.467 = 1.99 in the second run; the Mac's 1.99), the random keys
+  in between, about 6.0 µs per extra 1 bit (the Mac's 6.5), and the equal-work light and heavy keys within each
+  other's spread.
+- byhand.py: its three §16.2 lines are computed from results/raw/ch16-timing.txt, so after run.sh rewrote that file
+  they carry this machine's medians (3.004 - 1.486 = 1.518 ms, 6.0 µs, 2.02 times); with the tag's timing file
+  restored, byhand.py's output equals results/raw/ch16-byhand.txt. Every other line is the same.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch16-what-goes-wrong/run.sh
+run.sh exit 0 in 58 s
+ch16: all runs match the book (results/raw/ch16-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch16-byhand.txt     |  6 +++---
+ results/raw/ch16-head-os.txt    | 30 +++++++++++++++---------------
+ results/raw/ch16-head-tests.txt |  2 +-
+ results/raw/ch16-tests.txt      | 12 ++++++------
+ results/raw/ch16-timing.txt     | 14 +++++++-------
+ 5 files changed, 32 insertions(+), 32 deletions(-)
+== the text's $ commands
+done in 4 s
+== listening on 7500-7509 after the runs
+none
+== wall time 62 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[DIFFERS] line 103: $ cargo run -q --release -- leaks timing  (exit 0; 11 quoted lines, 4 found in order)
+    book:   light key    2 ones   1.679 ms (1.669 to 2.147)
+    book:   heavy key  256 ones   3.339 ms (3.319 to 3.404)
+    book:   random 1   131 ones   2.520 ms (2.491 to 2.524)
+    book:   random 2   131 ones   2.519 ms (2.498 to 2.557)
+    book:   random 3   133 ones   2.566 ms (2.522 to 2.635)
+    book:   light key    2 ones   3.382 ms (3.342 to 3.462)
+    book:   heavy key  256 ones   3.374 ms (3.327 to 3.420)
+[MATCH] line 189: $ cargo run -q --release -- leaks seed  (exit 0; 7 quoted lines, 7 found in order)
+[MATCH] line 253: $ cargo run -q --release -- leaks padding  (exit 0; 5 quoted lines, 5 found in order)
+[MATCH] line 498: $ cargo run -q --release -- head --seed 20261216  (exit 0; 17 quoted lines, 17 found in order)
+[MATCH] line 541: $ cargo run -q --release -- head --seed 19 --cheat  (exit 0; 5 quoted lines, 5 found in order)
+5 commands, 1 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch16 (header lines aside)
+results/raw/ch16-byhand.txt: 3 lines differ
+    -§16.2 measured 3.339 - 1.679 = 1.660 ms for 256 - 2 = 254 more multiplications: 6.5 µs each
+    -§16.2 3.339 / 1.679 = 1.99 times as long
+    -§16.2 a random key has about 256 / 2 = 128 ones; one more 1 bit is about 6.5 µs
+    +§16.2 measured 3.004 - 1.486 = 1.518 ms for 256 - 2 = 254 more multiplications: 6.0 µs each
+results/raw/ch16-head-os.txt: 15 lines differ
+    -  pieces of x     A 2, B 3, C 4  (they add up to 9)
+    -  random numbers  A 0, B 9, C 3
+    -  results         A 7, B 6, C 2  (they add up to 4)
+    -  seal of Ananya  0c4c8167...
+results/raw/ch16-head-tests.txt: timings only (test counts equal)
+results/raw/ch16-tests.txt: timings only (test counts equal)
+results/raw/ch16-timing.txt: 7 lines differ
+    -  light key    2 ones   1.679 ms (1.669 to 2.147)
+    -  heavy key  256 ones   3.339 ms (3.319 to 3.404)
+    -  random 1   131 ones   2.520 ms (2.491 to 2.524)
+    -  random 2   131 ones   2.519 ms (2.498 to 2.557)

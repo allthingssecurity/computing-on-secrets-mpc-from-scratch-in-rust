@@ -1,0 +1,73 @@
+# Mac, macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.15.2, 2026-12-10
+# Tag ch15 (8232d63) checked out in a git worktree of the repository; run.sh, every $ command the text quotes
+# (niced, cargo -j 2 where run.sh sets it), the port-free checks below. Ports 7500-7509 were free.
+
+## Verdict: PASS
+- run.sh exit 0; every quoted output line matches but the times and the OS-random run's opened totals (this run's
+  sugar totals 16545266855348228164 + 1901477214066505871, which still add up to p + 149714, answers 241 and 117.7).
+- The seeded month, Lalit's rejected report, the two refusals and both opened pairs of totals exactly as the text;
+  RFC 9180 A.1.1 tests pass; `cargo test ... dap hpke` gives the text's 14 lines exactly.
+- dap-speed this run: diabetes Client 180.3 µs, Leader 57.7, Helper 57.8; sugar 206.9, 149.3, 142.8 (the text's
+  179.1, 57.4, 57.5, 204.0, 147.5, 141.0).
+- byhand.py and three worked examples redone with python3 -c (section 15.4's 9^7 and 13^5 on the 23-hour clock,
+  both 4; section 15.5's 109, 93, 389, 232 and 512 bytes and section 15.6's 946,859; the sugar total
+  15,552,936,609,616,248,885 + 2,893,807,459,798,485,150 - p = 149,714): all as the text.
+
+## On the Mac
+== sh code/ch15-hospitals/run.sh
+run.sh exit 0 in 55 s
+ch15: all runs match the book (results/raw/ch15-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch15-month-os.txt | 22 +++++++++++-----------
+ results/raw/ch15-month.txt    |  8 ++++----
+ results/raw/ch15-speed.txt    | 12 ++++++------
+ results/raw/ch15-tests.txt    |  6 +++---
+ 4 files changed, 24 insertions(+), 24 deletions(-)
+== the text's $ commands
+done in 4 s
+== listening on 7500-7509 after the runs
+none
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the Mac's output
+[DIFFERS] line 393: $ cargo run -q --release -- dap --seed 20261215 --lalit  (exit 0; 35 quoted lines, 33 found in order)
+    book:               uploaded 311066 bytes to the Leader in 162 ms
+    book:   to Helper   394592 bytes for 2 jobs, in 514 ms
+[DIFFERS] line 498: $ cargo run -q --release -- dap-speed --runs 1001  (exit 0; 9 quoted lines, 3 found in order)
+    book:             Client    179.1 µs (170.5 to 534.3)
+    book:             Leader     57.4 µs (56.0 to 85.1)
+    book:             Helper     57.5 µs (56.3 to 73.8)
+    book:             Client    204.0 µs (202.3 to 236.1)
+    book:             Leader    147.5 µs (135.5 to 233.7)
+    book:             Helper    141.0 µs (128.0 to 169.2)
+[MATCH] line 545: $ cargo test -p huddle --release --lib -- dap hpke --nocapture --test-threads 1  (exit 0; 14 quoted lines, 14 found in order)
+[DIFFERS] line 577: $ cargo run -q --release -- dap --lalit  (exit 0; 5 quoted lines, 3 found in order)
+    book:   Leader's    12992685545722901832
+    book:   Helper's    5454058523691832203
+4 commands, 3 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch15 (header lines aside)
+results/raw/ch15-month-os.txt: 11 lines differ
+    -  public key  117ec16aabb476b9... (32 bytes), given to both servers
+    +  public key  d86b83bf4ccaddb6... (32 bytes), given to both servers
+    -              uploaded 311066 bytes to the Leader in 218 ms
+    +              uploaded 311066 bytes to the Leader in 208 ms
+results/raw/ch15-month.txt: 4 lines differ
+    -              uploaded 311066 bytes to the Leader in 162 ms
+    +              uploaded 311066 bytes to the Leader in 165 ms
+    -              uploaded 418946 bytes to the Leader in 218 ms
+    +              uploaded 418946 bytes to the Leader in 222 ms
+results/raw/ch15-speed.txt: 6 lines differ
+    -            Client    179.1 µs (170.5 to 534.3)
+    -            Leader     57.4 µs (56.0 to 85.1)
+    -            Helper     57.5 µs (56.3 to 73.8)
+    +            Client    180.3 µs (177.8 to 298.8)
+results/raw/ch15-tests.txt: timings only (test counts equal)
+
+## python3 code/ch15-hospitals/byhand.py (exit 0): 38 lines; --answers (exit 0): 42 lines
+## byhand output equals results/raw/ch15-byhand.txt (header lines aside): MATCH
+## results/raw/ch15-byhand.txt same at tag ch15 and on main
+## python3 code/tools/check-listings.py --tag ch15 ch15-hospitals.md
+1 chapter(s), 0 listing problem(s) at ch15
+## python3 code/tools/check-chapter.py ch15-hospitals.md
+ch15-hospitals.md: 4 prompt(s), 0 problem(s)
+1 chapter(s), 0 problem(s)

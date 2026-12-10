@@ -1,0 +1,76 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the CFRG VDAF vectors at 888e4b1 (huddle's tests), 2026-12-10
+# Tag ch14 (2899359) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; byhand.py (Python 3.12.3) rebuilds the 1,229 synthetic bids and clears them at level 2044, demand
+  16133, supply 16037; its output equals results/raw/ch14-byhand.txt.
+- The five farms with --log: every quoted line, the two opened c's included (8558721492123843274 and
+  3531359975281440179), level 3 after 2 comparisons and 68 rounds, the trades, 69 rounds, 138 messages and 2962
+  bytes, as the text.
+- The 1,229-farm auction: 78662172 bytes to Ananya, 78662145 bytes of bids in, the twelve questions in the text's
+  order, level 2044 (12 comparisons, 408 rounds), 463 buy and 507 sell, demand 16133 and supply 16037, 409 rounds,
+  818 messages and 56090 bytes, and the clear search's path, as the text; only the times differ (bids in 0.100 s,
+  added 0.005 s, search 0.011 s, all five processes 0.145 s against the Mac's 0.111, 0.004, 0.014 and 0.161).
+- --kill C: Ananya and Bhuvan finish at level 2044 with the same trades, 614 messages and 32246 bytes, Chitra dies
+  after compare 6, as the text; only the times differ.
+- auction-speed --runs 5: all five processes median 0.149 s (from 0.141 to 0.159), bids in 0.101 s, search 0.008 s
+  (the text quotes the Mac's 0.162 s).
+- `cargo test -p huddle --lib auction`: 11 passed, 126 filtered out (finished in 0.29s for the text's 0.24s); the
+  whole crate's test counts as in ch14-tests.txt (190); the exercise as shipped and with --answers as the text.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch14-auction/run.sh
+run.sh exit 0 in 39 s
+ch14: all runs match the book (results/raw/ch14-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch14-auction-tests.txt | 12 ++++++------
+ results/raw/ch14-auction.txt       | 22 +++++++++++-----------
+ results/raw/ch14-farms.txt         |  8 ++++----
+ results/raw/ch14-kill.txt          | 20 ++++++++++----------
+ results/raw/ch14-speed.txt         |  8 ++++----
+ results/raw/ch14-tests.txt         |  8 ++++----
+ 6 files changed, 39 insertions(+), 39 deletions(-)
+== the text's $ commands
+done in 1 s
+== listening on 7500-7509 after the runs
+none
+== wall time 40 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 453: $ cargo run -q --release -- auction --bids ch14-auction/farms.txt --seed 20261214 --log  (exit 0; 29 quoted lines, 29 found in order)
+[DIFFERS] line 507: $ cargo run -q --release -- auction --seed 20261214  (exit 0; 21 quoted lines, 17 found in order)
+    book:               in 0.111 s
+    book:   added       demand - supply at 4000 levels, 0.004 s
+    book:   time        search 0.014 s; bids in to answer 0.131 s
+    book: all five processes done in 0.161 s
+[DIFFERS] line 590: $ cargo run -q --release -- auction --seed 20261214 --kill C  (exit 0; 15 quoted lines, 14 found in order)
+    book:   time        search 0.013 s; bids in to answer 0.126 s
+[DIFFERS] line 678: $ cargo test -p huddle --lib auction  (exit 0; 4 quoted lines, 3 found in order)
+    book: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.24s
+4 commands, 3 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch14 (header lines aside)
+results/raw/ch14-auction-tests.txt: timings only (test counts equal)
+results/raw/ch14-auction.txt: 11 lines differ
+    -  time        0.126 s to split and send
+    +  time        0.110 s to split and send
+    -              in 0.111 s
+    -  added       demand - supply at 4000 levels, 0.004 s
+results/raw/ch14-farms.txt: 4 lines differ
+    -  time        search 0.028 s; bids in to answer 0.028 s
+    +  time        search 0.002 s; bids in to answer 0.002 s
+    -  time        search 0.026 s; bids in to answer 0.026 s
+    +  time        search 0.002 s; bids in to answer 0.002 s
+results/raw/ch14-kill.txt: 10 lines differ
+    -  time        0.128 s to split and send
+    +  time        0.104 s to split and send
+    -              in 0.107 s
+    -  added       demand - supply at 4000 levels, 0.005 s
+results/raw/ch14-speed.txt: 3 lines differ
+    -  all five processes         median 0.162 s (from 0.153 to 0.176)
+    -  Ananya: bids in            median 0.106 s (from 0.105 to 0.116)
+    -  Ananya: the search         median 0.014 s (from 0.014 to 0.014)
+    +  all five processes         median 0.149 s (from 0.141 to 0.159)
+results/raw/ch14-tests.txt: timings only (test counts equal)

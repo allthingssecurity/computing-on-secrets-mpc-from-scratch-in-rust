@@ -113,7 +113,8 @@ def check_tested_on(name, lines):
         j += 1
     if not any(l.startswith("- ") for l in items):
         return [f"{name}:{i + 1}: 'Tested on:' is not followed by a '- ' list"]
-    if not FINAL and not items[-1].startswith(MARKER):
+    verified = any(l.startswith("- Linux:") for l in items)   # the Linux verifier replaced the marker
+    if not FINAL and not verified and not items[-1].startswith(MARKER):
         return [f"{name}:{i + 1}: the 'Tested on' list must end with the line {MARKER} -->"]
     return []
 
