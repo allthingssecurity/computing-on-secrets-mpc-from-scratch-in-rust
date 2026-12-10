@@ -50,8 +50,6 @@
 §12.6    9 |  6  3 |  7 |  0 | no
 §12.6   (the client's spot 1: u × w = 5, forged g = 9: drawn in figure 12.4, never picked)
 §12.6   (the client's spot 10: u × w = 3, forged g = 5: drawn in figure 12.4, never picked)
-§12.6 by hand at 3: u = 4 + 10 × 3 = 34 = 3 × 11 + 1, so 1; w = 7 + 2 × 3 = 13 = 1 × 11 + 2, so 2; true bend 1 × 2 = 2; Lalit's 8 + 2 × 3 + 10 × 9 = 104 = 9 × 11 + 5, so 5
-§12.6 by hand at 4: u = 4 + 10 × 4 = 44 = 4 × 11 + 0, so 0; w = 7 + 2 × 4 = 15 = 1 × 11 + 4, so 4; true bend 0 × 4 = 0; Lalit's 8 + 2 × 4 + 10 × 16 = 176 = 16 × 11 + 0, so 0
 §12.6 passes at 2 of 9 spots: [4, 6]
 §12.6 clock 11: Lalit's best 2 spots of 9: chance 0.222
 §12.6 clock 13: Lalit's best 2 spots of 11: chance 0.182

@@ -1,0 +1,15 @@
+# cargo run -q --release -- prio3 count 1 1 0 1 --prio-reports FILE --tamper (FILE: 2 fresh reports from ch13_prio_client, count 1 0; random from the OS), twice: Ananya's server
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  Esha        valid; output share 3983c28de91a38d8...
+  Lalit       NOT valid: proof verifier check failed
+  answer      4 yes of 5 valid votes
+  time        216 µs, round 1 to the answer
+  Esha        valid; output share 3983c28de91a38d8...
+  Lalit       NOT valid: proof verifier check failed
+  answer      4 yes of 5 valid votes
+  time        206 µs, round 1 to the answer
+# the same with prio3 histogram --length 4 --chunk 2 0 2 2 1 and FILE: histogram 3 1
+  Esha        valid; output share 7dab1ae704804b47...
+  Lalit       valid; output share e3e1149fec875517...
+  answer      boxes 1 2 2 1 from 6 valid reports
+  time        603 µs, round 1 to the answer

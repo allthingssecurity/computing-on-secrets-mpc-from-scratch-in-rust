@@ -1,0 +1,9 @@
+# cargo run -q --release -- prio3 --values 200 --seed 20261213 | lab/vdaf-venv/bin/python ch13-prio3/referee.py (draft-irtf-cfrg-vdaf-22, Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the draft's Python reference, draft-irtf-cfrg-vdaf-22
+  Prio3Count -             200 reports
+  Prio3Histogram 11,3      200 reports
+  Prio3Histogram 4,2       200 reports
+  Prio3Sum 1337            200 reports
+  Prio3Sum 255             200 reports
+all 8000 byte strings agree

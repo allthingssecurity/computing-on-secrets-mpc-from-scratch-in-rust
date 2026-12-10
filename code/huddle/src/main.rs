@@ -138,6 +138,24 @@ const USAGE: &str = "usage:
       reports, pieces and verdicts, one per line, for a referee to check
   huddle prio-speed [--runs N]
       sizes, and one report's proof and check, timed
+  huddle turboshake [FILE]
+      RFC 9861's TurboSHAKE vectors (lab/rfc9861-turboshake.txt)
+  huddle vdaf-vectors [DIR]
+      the CFRG's Prio3Count, Prio3Sum and Prio3Histogram test vectors
+      (lab/vdaf/test_vec), byte for byte, bad reports included
+  huddle prio3-walk FILE
+      one Prio3Count vector, step by step, beside the file's bytes
+  huddle prio3 count|sum|histogram VALUE... [--max N] [--length N]
+         [--chunk N] [--seed S] [--prio-reports FILE] [--tamper] [--log]
+      the club's vote in Prio3 bytes: one phone per value, and one per
+      line of FILE (reports the prio crate made), to Ananya's server
+      (the leader, port 7500) and Chitra's (the helper, 7502); with
+      --tamper the last phone changes one byte of the leader's share
+  huddle prio3 --values N [--seed S]
+      random reports and every byte made, for the draft's Python
+      reference to check
+  huddle prio3-speed [--runs N]
+      sizes, and one report's shard and checks, timed
   huddle prio-trials [--trials N] [--seed S]
       valid and invalid reports counted on the 11-hour clock and Field64
   huddle --version";
@@ -264,6 +282,11 @@ fn main() -> ExitCode {
         Some("prio") => huddle::prio_cmd::prio_command(&args[1..]),
         Some("prio-speed") => huddle::prio_cmd::speed_command(&args[1..]),
         Some("prio-trials") => huddle::prio_cmd::trials_command(&args[1..]),
+        Some("turboshake") => huddle::prio3_cmd::turboshake_command(&args[1..]),
+        Some("vdaf-vectors") => huddle::prio3_cmd::vectors_command(&args[1..]),
+        Some("prio3-walk") => huddle::prio3_cmd::walk_command(&args[1..]),
+        Some("prio3") => huddle::prio3_cmd::prio3_command(&args[1..]),
+        Some("prio3-speed") => huddle::prio3_cmd::speed_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

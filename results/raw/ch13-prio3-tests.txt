@@ -1,0 +1,20 @@
+# cargo test -p huddle --lib turboshake field128 prio3 vectors json (VDAF_VECTORS from env.sh)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+test turboshake::tests::twelve_rounds_not_twenty_four ... ok
+test turboshake::tests::rfc9861_first_vectors ... ok
+test turboshake::tests::squeezing_in_pieces_gives_the_same_bytes ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 123 filtered out; finished in 0.00s
+test field128::tests::little_endian_on_the_wire ... ok
+test field128::tests::the_two_clocks ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.00s
+test prio3::tests::dst_bytes ... ok
+test prio3::tests::the_range_checked_sum ... ok
+test prio3::tests::sizes_match_the_draft ... ok
+test prio3::tests::every_kind_round_trips_with_two_and_three_servers ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 122 filtered out; finished in 0.01s
+test turboshake::tests::rfc9861_first_vectors ... ok
+test vectors::tests::every_count_sum_and_histogram_vector ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.25s
+test json::tests::reads_a_small_vector ... ok
+test json::tests::broken_json_is_an_error_not_a_panic ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.00s

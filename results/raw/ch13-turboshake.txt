@@ -1,0 +1,35 @@
+# cargo run -q --release -- turboshake lab/rfc9861-turboshake.txt (RFC 9861, section 5)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+RFC 9861, section 5: 31 TurboSHAKE vectors (lab/rfc9861-turboshake.txt)
+  TurboSHAKE128 M empty         D 1f  L 32            1e415f1c5983aff2...  same
+  TurboSHAKE128 M empty         D 1f  L 64            1e415f1c5983aff2...  same
+  TurboSHAKE128 M empty         D 1f  L 10032 last 32 a3b9b0385900ce76...  same
+  TurboSHAKE128 M ptn(17**0)    D 1f  L 32            55cedd6f60af7bb2...  same
+  TurboSHAKE128 M ptn(17**1)    D 1f  L 32            9c97d036a3bac819...  same
+  TurboSHAKE128 M ptn(17**2)    D 1f  L 32            96c77c279e0126f7...  same
+  TurboSHAKE128 M ptn(17**3)    D 1f  L 32            d4976eb56bcf1185...  same
+  TurboSHAKE128 M ptn(17**4)    D 1f  L 32            da67c7039e98bf53...  same
+  TurboSHAKE128 M ptn(17**5)    D 1f  L 32            b97a906fbf83ef7c...  same
+  TurboSHAKE128 M ptn(17**6)    D 1f  L 32            35cd494adeded2f2...  same
+  TurboSHAKE128 M 3 bytes       D 01  L 32            bf323f940494e88e...  same
+  TurboSHAKE128 M 1 bytes       D 06  L 32            8ec9c66465ed0d4a...  same
+  TurboSHAKE128 M 3 bytes       D 07  L 32            b658576001cad9b1...  same
+  TurboSHAKE128 M 7 bytes       D 0b  L 32            8deeaa1aec47ccee...  same
+  TurboSHAKE128 M 1 bytes       D 30  L 32            553122e2135e363c...  same
+  TurboSHAKE128 M 3 bytes       D 7f  L 32            16274cc656d44cef...  same
+  TurboSHAKE256 M empty         D 1f  L 64            367a329dafea871c...  same
+  TurboSHAKE256 M empty         D 1f  L 10032 last 32 abefa11630c66126...  same
+  TurboSHAKE256 M ptn(17**0)    D 1f  L 64            3e1712f928f8eaf1...  same
+  TurboSHAKE256 M ptn(17**1)    D 1f  L 64            b3bab0300e6a191f...  same
+  TurboSHAKE256 M ptn(17**2)    D 1f  L 64            66b810db8e907804...  same
+  TurboSHAKE256 M ptn(17**3)    D 1f  L 64            c74ebc919a5b3b0d...  same
+  TurboSHAKE256 M ptn(17**4)    D 1f  L 64            02cc3a8897e6f4f6...  same
+  TurboSHAKE256 M ptn(17**5)    D 1f  L 64            add53b06543e584b...  same
+  TurboSHAKE256 M ptn(17**6)    D 1f  L 64            9e11bc59c24e7399...  same
+  TurboSHAKE256 M 3 bytes       D 01  L 64            d21c6fbbf587fa22...  same
+  TurboSHAKE256 M 1 bytes       D 06  L 64            738d7b4e37d18b7f...  same
+  TurboSHAKE256 M 3 bytes       D 07  L 64            18b3b5b7061c2e67...  same
+  TurboSHAKE256 M 7 bytes       D 0b  L 64            bb36764951ec97e9...  same
+  TurboSHAKE256 M 1 bytes       D 30  L 64            f3fe12873d34bcbb...  same
+  TurboSHAKE256 M 3 bytes       D 7f  L 64            abe569c1f77ec340...  same
+31 of 31 agree

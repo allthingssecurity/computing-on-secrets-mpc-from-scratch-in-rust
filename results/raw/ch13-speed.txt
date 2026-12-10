@@ -1,0 +1,28 @@
+# cargo run -q --release -- prio3-speed (1001 runs each, one process)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One report, 1001 runs each, one process (--release)
+                             Leader   Helper   public
+Prio3Count                     48 B     32 B      0 B
+Prio3Sum, max 255             320 B     32 B      0 B
+Prio3Histogram, 4/2           272 B     64 B     64 B
+Prio3Histogram, 100/10       2448 B     64 B     64 B
+(input shares and public share; every report also carries a
+16-byte nonce to each server)
+
+Median time per report, µs (from min to max)
+Prio3Count
+  phone: shard              8.5 (8.3 to 13.7)
+  Leader: verify_init       9.5 (9.3 to 14.0)
+  Helper: verify_init       10.2 (10.0 to 17.9)
+Prio3Sum, max 255
+  phone: shard              29.2 (26.2 to 80.1)
+  Leader: verify_init       89.5 (78.8 to 221.9)
+  Helper: verify_init       90.9 (90.2 to 100.5)
+Prio3Histogram, 4/2
+  phone: shard              29.6 (29.0 to 45.5)
+  Leader: verify_init       64.2 (56.7 to 79.7)
+  Helper: verify_init       66.0 (64.7 to 75.5)
+Prio3Histogram, 100/10
+  phone: shard              251.7 (248.5 to 275.2)
+  Leader: verify_init       953.4 (836.8 to 991.1)
+  Helper: verify_init       948.1 (851.5 to 1056.9)

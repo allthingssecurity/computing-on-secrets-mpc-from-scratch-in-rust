@@ -1,0 +1,52 @@
+# cargo run -q --release -- prio3 histogram --length 4 --chunk 2 0 2 2 1 3 2 --tamper --seed 20261213
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+6 phones and 2 servers on 127.0.0.1
+Ananya's server is the Leader (port 7500), Chitra's the Helper (7502)
+Prio3Histogram: one of 4 boxes (chunks of 2), on Field128
+draft-irtf-cfrg-vdaf-22, context "sudoku club", seed 20261213
+
+The phones
+  Ananya     0, made with huddle
+             to the Leader 352 bytes, to the Helper 144 (nonce 16, public 64)
+  Bhuvan     2, made with huddle
+             to the Leader 352 bytes, to the Helper 144 (nonce 16, public 64)
+  Chitra     2, made with huddle
+             to the Leader 352 bytes, to the Helper 144 (nonce 16, public 64)
+  Dev        1, made with huddle
+             to the Leader 352 bytes, to the Helper 144 (nonce 16, public 64)
+  Esha       3, made with huddle
+             to the Leader 352 bytes, to the Helper 144 (nonce 16, public 64)
+  Lalit      2, made with huddle, then 1 added to the Leader's piece
+             to the Leader 352 bytes, to the Helper 144 (nonce 16, public 64)
+
+Ananya's server, the Leader (A), on 127.0.0.1:7500
+  received    6 reports, 2160 bytes in all
+  verify key  32 bytes, made here, sent to the Helper
+  round 1     sends its verifier shares, 128 bytes per report
+  Ananya      valid; output share 98b0954271e5db61...
+  Bhuvan      valid; output share 859eac147299eade...
+  Chitra      valid; output share e1c0f00955feaa0d...
+  Dev         valid; output share 5b137c8f2ab40bbf...
+  Esha        valid; output share e138c33da358a9f8...
+  Lalit       NOT valid: proof verifier check failed
+  round 2     sends its aggregate share, 64 bytes: 375c722e068a2606ce032839208da943...
+  answer      boxes 1 1 2 1 from 5 valid reports
+              left out: Lalit
+  sent        885 bytes to the other server in 2 rounds
+  time        599 µs, round 1 to the answer
+
+Chitra's server, the Helper (C), on 127.0.0.1:7502
+  received    6 reports, 912 bytes in all
+  verify key  32 bytes, from the Leader
+  round 1     sends its verifier shares, 128 bytes per report
+  Ananya      valid; output share 6a4f6abd8e1a249e...
+  Bhuvan      valid; output share 7c6153eb8d661521...
+  Chitra      valid; output share 203f0ff6aa0155f2...
+  Dev         valid; output share a6ec8370d54bf440...
+  Esha        valid; output share 20c73cc25ca75607...
+  Lalit       NOT valid: proof verifier check failed
+  round 2     sends its aggregate share, 64 bytes: cba38dd1f975d9f915fcd7c6df7256bc...
+  answer      boxes 1 1 2 1 from 5 valid reports
+              left out: Lalit
+  sent        854 bytes to the other server in 2 rounds
+  time        624 µs, round 1 to the answer

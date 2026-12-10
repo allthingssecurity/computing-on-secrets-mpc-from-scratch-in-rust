@@ -1,0 +1,42 @@
+# cargo run -q --release -- prio3 sum --max 255 97 89 88 94 --seed 20261213
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+4 phones and 2 servers on 127.0.0.1
+Ananya's server is the Leader (port 7500), Chitra's the Helper (7502)
+Prio3Sum: 0 to 255, on Field64
+draft-irtf-cfrg-vdaf-22, context "sudoku club", seed 20261213
+
+The phones
+  Ananya     97, made with huddle
+             to the Leader 336 bytes, to the Helper 48 (nonce 16, public 0)
+  Bhuvan     89, made with huddle
+             to the Leader 336 bytes, to the Helper 48 (nonce 16, public 0)
+  Chitra     88, made with huddle
+             to the Leader 336 bytes, to the Helper 48 (nonce 16, public 0)
+  Dev        94, made with huddle
+             to the Leader 336 bytes, to the Helper 48 (nonce 16, public 0)
+
+Ananya's server, the Leader (A), on 127.0.0.1:7500
+  received    4 reports, 1376 bytes in all
+  verify key  32 bytes, made here, sent to the Helper
+  round 1     sends its verifier shares, 24 bytes per report
+  Ananya      valid; output share 15f81a6df90cb350...
+  Bhuvan      valid; output share 13436bad54f6480f...
+  Chitra      valid; output share 7c6d825828ea22d3...
+  Dev         valid; output share d50329d4b5185f98...
+  round 2     sends its aggregate share, 8 bytes: 78ac31472d067ecb
+  answer      368 from 4 valid reports
+  sent        155 bytes to the other server in 2 rounds
+  time        555 µs, round 1 to the answer
+
+Chitra's server, the Helper (C), on 127.0.0.1:7502
+  received    4 reports, 224 bytes in all
+  verify key  32 bytes, from the Leader
+  round 1     sends its verifier shares, 24 bytes per report
+  Ananya      valid; output share 4d08e59205f34caf...
+  Bhuvan      valid; output share 47bd9452aa09b7f0...
+  Chitra      valid; output share dd927da7d615dd2c...
+  Dev         valid; output share 8afcd62b49e7a067...
+  round 2     sends its aggregate share, 8 bytes: f954ceb8d1f98134
+  answer      368 from 4 valid reports
+  sent        124 bytes to the other server in 2 rounds
+  time        545 µs, round 1 to the answer

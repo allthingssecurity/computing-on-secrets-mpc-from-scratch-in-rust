@@ -1,0 +1,6 @@
+# cargo run -q --release --example ch13_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your Leader: the club's favourite Sudoku, Prio3Histogram
+  not yet: Ananya's Leader share cut into 0 + 0 + 0 bytes; 64 + 176 + 32 wanted
+The book's Leader: the club's favourite Sudoku, Prio3Histogram
+  right: classic 1, killer 2, jigsaw 1, samurai 1 (5 valid reports, Esha's made by the prio crate)

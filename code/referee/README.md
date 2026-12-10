@@ -27,6 +27,17 @@ Python reference code (`code/lab/vdaf-venv`, made by `sh code/lab/setup.sh
 vdaf`), through `code/ch03-clock/referee.py`; it does not use prio. Chapter
 13 (Prio3, byte for byte) adds the first tests against prio.
 
+Chapter 13's tests (`tests/ch13_prio.rs`) run Prio3Count, Prio3Sum (max 255)
+and Prio3Histogram (4 boxes in chunks of 2) both ways, with only bytes
+crossing: huddle's reports checked and added up by prio's two servers (same
+verifier shares and output shares, byte for byte, and the same answer from
+prio's unshard), prio's reports by huddle's, one huddle server and one prio
+server swapping verifier shares for the same report, and a report with one
+changed byte refused by both. `examples/ch13_prio_client.rs` prints reports
+that prio made, one line each, for `huddle prio3 --prio-reports FILE`:
+
+    CARGO_TARGET_DIR=../target/referee cargo run -q --example ch13_prio_client -- count 1 0
+
 `PRIO_VERSION` in `code/lab/env.sh` names the same version. prio 0.18.1
 implements draft-irtf-cfrg-vdaf-18; its vendored test vectors are
 byte-identical to the CFRG vectors the book pins (commit 888e4b1). Licence:

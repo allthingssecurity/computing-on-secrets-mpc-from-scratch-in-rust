@@ -1,0 +1,6 @@
+# Two Prio3Count reports (yes, yes) made by the prio crate 0.18.1, context
+# "sudoku club": code/referee/examples/ch13_prio_client.rs, count 1 1.
+# Esha's and Lalit's phones send these. Fields: kind, measurement, nonce,
+# public share, Leader's share, Helper's share (hex; - for empty).
+count 1 fef0fd07f249c3c197e5b0a70869f62e - 46ecc5b5646fa1a8dd29ce9a9f84410627a65fd69c0502e08d7e1bcfed1c27524607c4acc058f617f76c5604c09e19c3 1629935a1fd5177bad660ef110e951f9398b964abfe03be41a06cd06decc7aaa
+count 1 ec85b729ce850252ad47a115e61a58b0 - ce3762dbbfd9727027f2911876b7b15cf252e8891028be87b800fd74fea83b9c7ba3a2b67e80588a787d3ad7e2618cca 92dd68057926931aeb611f099b64e0a89c79fe8a754c42119d2faf39b6f8195d

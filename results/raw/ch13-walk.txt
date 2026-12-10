@@ -1,0 +1,59 @@
+# cargo run -q --release -- prio3-walk lab/vdaf/test_vec/vdaf/Prio3Count_0.json (vectors at commit 888e4b1)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Prio3Count_0.json: Prio3Count, 2 servers
+  context        "some application"
+  measurement    1
+  nonce          0001020304050607 08090a0b0c0d0e0f
+  rand, 64 bytes the client drew:
+    helper seed  0001020304050607 08090a0b0c0d0e0f
+                 1011121314151617 18191a1b1c1d1e1f
+    proof seed   2021222324252627 28292a2b2c2d2e2f
+                 3031323334353637 38393a3b3c3d3e3f
+
+1. The Helper's pieces, stretched from its seed
+  dst            1200000000010001 + the context
+  binder         01 (the Helper's number)
+  first 8 bytes  cda1e92557cd8bb3
+  read backwards b38bcd5725e9a1cd = 12937660128733798861
+2. The Leader's piece of the vote: 1 minus the Helper's
+  1 - 12937660128733798861 + p = 5509083940680785461
+  as 8 bytes     355e16daa732744c
+  check          5509083940680785461 + 12937660128733798861
+                 = 18446744069414584322 = p + 1, so 1
+3. The proof's two seeds, stretched from the proof seed
+  dst            1200000000010004 + the context
+  seed 0         11057084272591416128
+  seed 1         166766514099121386
+4. The proof: 2 seeds and the product curve at 3 spots
+  proof[0]       11057084272591416128
+  proof[1]       166766514099121386
+  proof[2]       4730482153689948168
+  proof[3]       2602906773503105472
+  proof[4]       1
+5. The Leader's input share: its piece of the vote, then of
+   the proof (each proof number minus the Helper's piece)
+  bytes  0 to  7 355e16daa732744c  vote
+  bytes  8 to 15 34dc71fa4c85d209  proof
+  bytes 16 to 23 f9af2ecf75160938  proof
+  bytes 24 to 31 6ed9e2714ecc9e6b  proof
+  bytes 32 to 39 b2277498ac41e75c  proof
+  bytes 40 to 47 01d81b4cb8485926  proof
+  48 bytes       same as the file
+  the Helper's   same as the file (its seed, 32 bytes)
+
+6. Each server's verifier share: the spot t from the verify key
+  t              12458709023966313172
+  Leader's       cd7905720f16e5d9 ef7657a336307ae8
+                 f3fe96d36cc09019 257268349e7a7d72  same as the file
+  Helper's       3486fa8defe91a26 a2eb81c1638c36bc
+                 f227593ab1b0e78b 0d2775a9788ca884  same as the file
+7. Added up: the check, u(t), w(t), g(t)
+  check          0
+  u(t)           11867192393719177872
+  w(t)           11923404387360188133
+  g(t)           17808929571276167474 = u(t) · w(t)
+  verdict        valid; the verifier message is empty
+8. Output shares, and the answer
+  Leader 355e16daa732744c  same as the file
+  Helper cda1e92557cd8bb3  same as the file
+  answer         1
