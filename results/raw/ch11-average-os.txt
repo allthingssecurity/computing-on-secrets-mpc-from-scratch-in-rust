@@ -1,0 +1,6 @@
+# cargo run -q --release -- mac average 97 89 88 94 (random from the OS), twice
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  stamp key   α = 3891313029703576896
+  average     368 / 4 = 92
+  stamp key   α = 12226909838921742288
+  average     368 / 4 = 92

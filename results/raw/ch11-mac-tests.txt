@@ -1,0 +1,21 @@
+# cargo test -q --release -p huddle --lib -- mac cut
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 16 tests
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.63s
+test cards::tests::a_cut_by_3_then_by_4_is_a_cut_by_2 ... ok
+test cards::tests::every_cut_shows_each_circle_five_times ... ok
+test cards::tests::hearts_together_means_both_yes_after_any_cuts ... ok
+test cut::tests::the_bent_circuit_answers_the_lowest_bit ... ok
+test mac::tests::a_changed_check_piece_breaks_its_seal ... ok
+test mac::tests::one_key_in_eleven_lets_a_cheat_through ... ok
+test mac::tests::a_public_number_moves_the_stamp_by_alpha_times_it ... ok
+test mac::tests::tiny_clock ... ok
+test mac::tests::tiny_product ... ok
+test mac_cmd::tests::leos_plus_five_stops_everyone ... ok
+test mac_cmd::tests::the_stamped_sum_is_right ... ok
+test mac::tests::right_products_pass_on_field64 ... ok
+test cut::tests::right_copies_pass_and_the_bent_one_does_not ... ok
+test mac::tests::every_bent_piece_is_caught_on_field64 ... ok
+test mac_cmd::tests::every_bent_sum_is_caught_and_every_right_one_passes ... ok
+test cut::tests::a_bent_copy_gets_through_about_one_time_in_k ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.64s

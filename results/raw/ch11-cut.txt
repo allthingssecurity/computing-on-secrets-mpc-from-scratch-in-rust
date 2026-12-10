@@ -1,0 +1,37 @@
+# cargo run -q --release -- cut-and-choose --copies 4 --trials 1000 --seed 20261211
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya garbles 4 copies of a > b, each from a seed of its own
+  (copy 1 is bent: it answers Bhuvan's lowest bit)
+Bhuvan keeps copy 0, and opens the other 3
+  copy 1  seed 6879d665...: garbled again, NOT the same
+  copy 2  seed ad3ce745...: garbled again, the same bytes
+  copy 3  seed b6437f3f...: garbled again, the same bytes
+Bhuvan stops: a copy was bent. He sends nothing more.
+
+1000 trials, 4 copies each, one of them bent
+  Bhuvan keeps one copy at random and opens the other 3
+  caught      755
+  survived    245
+  expected    1 in 4: about 250 of 1000
+
+# cargo run -q --release -- cut-and-choose --copies 10 --trials 1000 --seed 20261211
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya garbles 10 copies of a > b, each from a seed of its own
+  (copy 5 is bent: it answers Bhuvan's lowest bit)
+Bhuvan keeps copy 1, and opens the other 9
+  copy 0  seed d7213426...: garbled again, the same bytes
+  copy 2  seed ad3ce745...: garbled again, the same bytes
+  copy 3  seed b6437f3f...: garbled again, the same bytes
+  copy 4  seed b11c6ed2...: garbled again, the same bytes
+  copy 5  seed a6a2b33d...: garbled again, NOT the same
+  copy 6  seed fe1cffea...: garbled again, the same bytes
+  copy 7  seed d57d2d34...: garbled again, the same bytes
+  copy 8  seed 0a5e7911...: garbled again, the same bytes
+  copy 9  seed 2d0dc51b...: garbled again, the same bytes
+Bhuvan stops: a copy was bent. He sends nothing more.
+
+1000 trials, 10 copies each, one of them bent
+  Bhuvan keeps one copy at random and opens the other 9
+  caught      915
+  survived    85
+  expected    1 in 10: about 100 of 1000

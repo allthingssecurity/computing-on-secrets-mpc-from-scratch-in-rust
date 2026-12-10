@@ -72,14 +72,10 @@
 §10.9 2,000,000 × 256 = 512,000,000 bytes
 §10.9 2^20 = 1,048,576
 §10.9 KKRT, 2^24: 58,567 / 13,529 = 4.33
-§10.10 undo key 3 with key 4: 3 × 4 = 12 = 1 × 11 + 1; Isha's 13, to the power 4: 13 × 13 = 169 = 7 × 23 + 8, so 8; 8 × 13 = 104 = 4 × 23 + 12, so 12; 12 × 13 = 156 = 6 × 23 + 18, so 18: back to 18
 §10.10 Google: 2 bytes = 16 bits, 2^16 = 65,536 prefixes
 §10.10 Apple: 15 bits, 2^15 = 32,768 buckets
 §10.10 Apple: 1,500,000,000 / 32,768 = 45,776 passwords per bucket
 §10.11 100 × 256 = 25,600 bytes per message
-§10.12 Your turn: its answers print with --answers
-# python3 code/ch10-psi/byhand.py --answers | grep -F '§10.12 ' (the Your turn answers)
-# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §10.12 Varun: hour 8; Nisha: hour 4
 §10.12 Varun: Chitra (7) then Bhuvan (2): 12, then 6; Bhuvan then Chitra: 18, then 6
 §10.12 Nisha: Chitra (7) then Bhuvan (2): 8, then 18; Bhuvan then Chitra: 16, then 18

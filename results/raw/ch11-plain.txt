@@ -1,0 +1,32 @@
+# cargo run -q --release -- mac average 97 89 88 94 --seed 20261211 --plain
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+4 friends on 127.0.0.1, ports 7500 to 7503
+chapter 3's pieces, no stamps, on Field64, seed 20261211
+
+Ananya (A) on 127.0.0.1:7500
+  own number  97
+  sum         368, no check
+  average     368 / 4 = 92
+  counted     2 rounds, 6 messages sent, 78 bytes
+  time        0.0258 s, round 1 to the end
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  89
+  sum         368, no check
+  average     368 / 4 = 92
+  counted     2 rounds, 6 messages sent, 78 bytes
+  time        0.0250 s, round 1 to the end
+
+Chitra (C) on 127.0.0.1:7502
+  own number  88
+  sum         368, no check
+  average     368 / 4 = 92
+  counted     2 rounds, 6 messages sent, 78 bytes
+  time        0.0003 s, round 1 to the end
+
+Lalit (L) on 127.0.0.1:7503
+  own number  94
+  sum         368, no check
+  average     368 / 4 = 92
+  counted     2 rounds, 6 messages sent, 78 bytes
+  time        0.0029 s, round 1 to the end

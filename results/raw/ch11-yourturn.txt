@@ -1,0 +1,17 @@
+# cargo run -q --release --example ch11_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your Lalit: 3 × 4 in stamped pieces, four friends, Field64
+  opened      d = 10311199658391853670
+              e = 5952435826008208896
+  checks      d: 0
+              e: 0
+  product     12, every check 0
+  not yet: Lalit followed the recipe (3 × 4 = 12)
+The book's Lalit: 3 × 4 in stamped pieces, four friends, Field64
+  opened      d = 10311199658391853671
+              e = 5952435826008208896
+  checks      d: 6227876644200027996
+              e: 0
+  stopped     a check is not 0: someone bent the
+              recipe. The product is never opened.
+  right: Lalit was caught before anyone heard a product

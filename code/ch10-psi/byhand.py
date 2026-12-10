@@ -5,7 +5,6 @@ standard library. One line per step, labelled with its section, in the
 order the chapter shows them. hashlib's SHA-256 is a second, independent
 SHA-256 from huddle's (veil's)."""
 
-import sys
 import hashlib
 
 P, Q = 23, 11  # the 23-hour clock; 2's walk visits 11 hours
@@ -15,14 +14,7 @@ def sha(b):
     return hashlib.sha256(b).digest()
 
 
-# The Your turn answers (§10.12) print only with --answers, so that running
-# this script while reading the chapter does not give them away.
-ANSWERS = "--answers" in sys.argv[1:]
-
-
 def say(sec, text):
-    if sec == "10.12" and not ANSWERS:
-        return
     print(f"§{sec} {text}")
 
 
@@ -159,12 +151,6 @@ say("10.9", f"2^20 = {2**20:,}")
 say("10.9", f"KKRT, 2^24: 58,567 / 13,529 = {58567 / 13529:.2f}")
 
 # 10.10: the prefixes.
-# 10.10: the owner undoes her own lock: key 3, then key 4, is 12 lots of
-# steps, one lap of 11 and 1 more.
-undo, steps = power_steps(13, 4)
-assert (3 * 4) % Q == 1 and undo == 18, "undo the lock"
-say("10.10", f"undo key 3 with key 4: 3 × 4 = 12 = 1 × 11 + 1; Isha's 13, "
-    f"to the power 4: {'; '.join(steps)}: back to 18")
 say("10.10", f"Google: 2 bytes = 16 bits, 2^16 = {2**16:,} prefixes")
 say("10.10", f"Apple: 15 bits, 2^15 = {2**15:,} buckets")
 say("10.10", f"Apple: 1,500,000,000 / 32,768 = {1_500_000_000 / 2**15:,.0f}"
@@ -188,5 +174,3 @@ for k in range(970, 980):
     say("10.12", f"  {k}  {sha(str(k).encode()).hex()[:4]}")
 say("10.12", f"Bhuvan sends {sha(b'973').hex()[:4]} and "
     f"{sha(b'978').hex()[:4]}: 973 and 978")
-if not ANSWERS:
-    print("§10.12 Your turn: its answers print with --answers")

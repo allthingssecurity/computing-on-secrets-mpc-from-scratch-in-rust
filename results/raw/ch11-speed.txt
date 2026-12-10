@@ -1,0 +1,9 @@
+# cargo run -q --release -- mac-speed (11 runs of each command; 1100 in one process)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+The friends' sum, four processes, 11 runs each
+  chapter 3's huddle pieces    median 0.0549 s (from 0.0482 to 0.0631)
+  the same, mac's connections  median 0.0373 s (from 0.0125 to 0.0430)
+  stamped, with Malini         median 0.0158 s (from 0.0123 to 0.0443)
+The same sums in one process, 4 threads, 1100 runs each
+  plain pieces                 median 75.9 µs (from 48.2 to 209.0)
+  stamped                      median 83.3 µs (from 58.1 to 139.9)

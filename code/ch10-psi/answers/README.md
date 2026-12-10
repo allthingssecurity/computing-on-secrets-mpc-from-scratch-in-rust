@@ -1,7 +1,7 @@
 # Chapter 10, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch10_answers.rs`
-checks every answer here, and `python3 ch10-psi/byhand.py --answers | grep -F '§10.12'`
+checks every answer here, and `python3 ch10-psi/byhand.py | grep -F '§10.12'`
 prints the by-hand ones. Everything is on the 23-hour clock, whose walk of
 2 visits the 11 hours 1, 2, 3, 4, 6, 8, 9, 12, 13, 16 and 18.
 

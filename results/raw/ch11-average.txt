@@ -1,0 +1,115 @@
+# cargo run -q --release -- mac average 97 89 88 94 --seed 20261211
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+4 friends on 127.0.0.1, ports 7500 to 7503, and Malini
+a sum with a stamp on every piece, on Field64, seed 20261211
+
+Malini, the pretend dealer, the day before
+  stamp key   α = 1280001909197735837
+  masks       r = 14493449849612664981 for Ananya
+              r = 15719558488483090648 for Bhuvan
+              r = 3432638223253501706 for Chitra
+              r = 10917200461663985049 for Lalit
+  dealt       to each friend: her piece of α, a stamped
+              piece of every friend's mask, her own mask
+  sent        4 messages, 364 bytes in all
+  has seen    α and the masks; nothing from the friends
+
+Ananya (A) on 127.0.0.1:7500
+  own number  97
+  from Malini key piece 14400961094104468052
+              mask r    14493449849612664981, hers
+              a stamped piece of every friend's mask
+  round 1     reads out 97 - r = 3953294219801919437
+  hears       B 2727185580931493762
+              C 15014105846161082703
+              L 7529543607750599366
+  sum         piece 3004922199790004181
+              stamp piece 12264094054723972978
+  round 2     reads out 3004922199790004181
+  opened      sum = 368
+  round 3     check piece 6925959346265429969
+              sends its seal a8926510...
+  round 4     shows her check piece
+  checks      A 6925959346265429969
+              B 5784869571856776406
+              C 12148496700563701584
+              L 12034162520143260683
+              seals match; the check pieces add up to 0
+  average     368 / 4 = 92
+  counted     4 rounds, 12 messages sent, 276 bytes
+  time        0.0313 s, round 1 to the end
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  89
+  from Malini key piece 12571706349008936190
+              mask r    15719558488483090648, hers
+              a stamped piece of every friend's mask
+  round 1     reads out 89 - r = 2727185580931493762
+  hears       A 3953294219801919437
+              C 15014105846161082703
+              L 7529543607750599366
+  sum         piece 15887456580085104748
+              stamp piece 2040044584084629755
+  round 2     reads out 15887456580085104748
+  opened      sum = 368
+  round 3     check piece 5784869571856776406
+              sends its seal 45c29372...
+  round 4     shows her check piece
+  checks      A 6925959346265429969
+              B 5784869571856776406
+              C 12148496700563701584
+              L 12034162520143260683
+              seals match; the check pieces add up to 0
+  average     368 / 4 = 92
+  counted     4 rounds, 12 messages sent, 276 bytes
+  time        0.0305 s, round 1 to the end
+
+Chitra (C) on 127.0.0.1:7502
+  own number  88
+  from Malini key piece 184892592002719000
+              mask r    3432638223253501706, hers
+              a stamped piece of every friend's mask
+  round 1     reads out 88 - r = 15014105846161082703
+  hears       A 3953294219801919437
+              B 2727185580931493762
+              L 7529543607750599366
+  sum         piece 9395636715831363758
+              stamp piece 6401994279905956300
+  round 2     reads out 9395636715831363758
+  opened      sum = 368
+  round 3     check piece 12148496700563701584
+              sends its seal 3be4e822...
+  round 4     shows her check piece
+  checks      A 6925959346265429969
+              B 5784869571856776406
+              C 12148496700563701584
+              L 12034162520143260683
+              seals match; the check pieces add up to 0
+  average     368 / 4 = 92
+  counted     4 rounds, 12 messages sent, 276 bytes
+  time        0.0012 s, round 1 to the end
+
+Lalit (L) on 127.0.0.1:7503
+  own number  94
+  from Malini key piece 11015930012910781237
+              mask r    10917200461663985049, his
+              a stamped piece of every friend's mask
+  round 1     reads out 94 - r = 7529543607750599366
+  hears       A 3953294219801919437
+              B 2727185580931493762
+              C 15014105846161082703
+  sum         piece 8605472643122696323
+              stamp piece 7612712000102205279
+  round 2     reads out 8605472643122696323
+  opened      sum = 368
+  round 3     check piece 12034162520143260683
+              sends its seal 9cf47681...
+  round 4     shows his check piece
+  checks      A 6925959346265429969
+              B 5784869571856776406
+              C 12148496700563701584
+              L 12034162520143260683
+              seals match; the check pieces add up to 0
+  average     368 / 4 = 92
+  counted     4 rounds, 12 messages sent, 276 bytes
+  time        0.0007 s, round 1 to the end

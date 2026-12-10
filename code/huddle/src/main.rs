@@ -5,7 +5,8 @@
 //! chapter 7 adds `huddle bristol`, `gmw` and `gmw-speed`; chapter 8 adds
 //! `huddle garble` and `garble-speed`; chapter 9 adds `huddle halfgates`
 //! and `halfgates-speed`; chapter 10 adds `huddle psi`, `psi-lists`,
-//! `psi-crack` and `psi-views`.
+//! `psi-crack` and `psi-views`; chapter 11 adds `huddle mac`, `mac-speed`
+//! and `cut-and-choose`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -116,6 +117,15 @@ const USAGE: &str = "usage:
       the bytes for different overlaps, and where a shared contact sits
   huddle psi-speed
       one lock on RFC 7919's clock, with a long key and a 256-bit one
+  huddle mac average NUMBER... [--cheat add N] [--seed S] [--log]
+      the friends' sum with a stamp on every piece: Ananya, Bhuvan,
+      Chitra and Lalit (2 to 4 numbers, ports 7500 to 7503), after Malini
+      deals stamped pieces; --cheat add N makes Lalit's process add N to
+      the piece he reads out
+  huddle mac-speed [--runs N]
+      chapter 3's plain pieces against the stamped sum, timed
+  huddle cut-and-choose [--copies K] [--trials T] [--seed S]
+      Ananya garbles K copies, one bent; Bhuvan opens all but one
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -234,6 +244,9 @@ fn main() -> ExitCode {
         Some("psi-crack") => huddle::psi_cmd::crack_command(&args[1..]),
         Some("psi-speed") => huddle::psi_cmd::speed_command(&args[1..]),
         Some("psi-views") => huddle::psi_cmd::views_command(&args[1..]),
+        Some("mac") => huddle::mac_cmd::mac_command(&args[1..]),
+        Some("mac-speed") => huddle::mac_cmd::speed_command(&args[1..]),
+        Some("cut-and-choose") => huddle::mac_cmd::cut_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }
