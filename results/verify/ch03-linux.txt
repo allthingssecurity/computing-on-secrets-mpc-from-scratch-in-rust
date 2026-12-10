@@ -1,0 +1,72 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, VDAF reference draft-irtf-cfrg-vdaf-22 (e1d1e1c, vectors 888e4b1) with pycryptodomex 3.23.0, prio 0.18.1 (code/referee), 2026-12-10
+# Tag ch03 (956dffa) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the lab script fetched the VDAF repository fresh (shallow clone at draft-irtf-cfrg-vdaf-22,
+  test_vec/ the same as 888e4b1, 35 files sha256-checked), made code/lab/vdaf-venv with Ubuntu's Python 3.12.3 and
+  pycryptodomex 3.23.0, and the reference's 88 tests passed. python3-venv from apt was enough.
+- The $ commands: the spread-10 wall, the pieces on 997 and on 101, and the referee (10,000 answers on Field64
+  checked by the CFRG reference code) print the text's lines exactly. `sh lab/setup.sh vdaf` differs only where the
+  machine shows: Python 3.12.3 for the Mac's 3.15.2, and the time of the 88 tests (1.649 s); the text says that run
+  found everything already there and that the first one also clones (here about 31 MB in code/lab).
+- cargo test in code/referee: ch03_field 2 and lab_smoke 2 (prio 0.18.1) pass, as in results/raw/ch03-referee-tests.txt.
+- results/raw: OS-random pieces (ch03-pieces-os.txt), timings, and in ch03-laptop.txt "Connection refused (os error
+  111)" where the Mac prints "(os error 61)": the operating system's own number for the same refusal. The text does
+  not quote that number.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch03-clock/run.sh
+run.sh exit 0 in 28 s
+ch03: all runs match the book (results/raw/ch03-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch03-laptop.txt        |  6 ++---
+ results/raw/ch03-pieces-os.txt     | 50 +++++++++++++++++++-------------------
+ results/raw/ch03-referee-tests.txt |  4 +--
+ results/raw/ch03-setup.txt         | 10 ++++----
+ results/raw/ch03-tests.txt         |  4 +--
+ 5 files changed, 37 insertions(+), 37 deletions(-)
+== the text's $ commands
+done in 2 s
+== cargo test in code/referee
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== listening on 7500-7509 after the runs
+none
+== wall time 31 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 29: $ cargo run -q --release -- slips 92 78 88 --seed 20261210 --spread 10  (exit 0; 7 quoted lines, 7 found in order)
+[MATCH] line 540: $ cargo run -q --release -- pieces 92 78 88 --seed 20261210  (exit 0; 30 quoted lines, 30 found in order)
+[MATCH] line 601: $ cargo run -q --release -- pieces 92 78 88 --clock 101 --seed 20261210  (exit 0; 13 quoted lines, 13 found in order)
+[DIFFERS] line 641: $ sh lab/setup.sh vdaf  (exit 0; 4 quoted lines, 2 found in order)
+    book: setup: ok      code/lab/vdaf-venv: Python 3.15.2, pycryptodomex 3.23.0
+    book: setup: ok      Ran 88 tests in 1.663s (OK)
+[MATCH] line 680: $ cargo run -q --release -- clock --values 10000 --seed 20261210 | lab/vdaf-venv/bin/python ch03-clock/referee.py  (exit 0; 6 quoted lines, 6 found in order)
+5 commands, 1 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch03 (header lines aside)
+results/raw/ch03-laptop.txt: 2 lines differ
+    -huddle: error: Ananya (A): nobody answers on port 7502: Connection refused (os error 61)
+    -huddle: error: Bhuvan (B): nobody answers on port 7502: Connection refused (os error 61)
+    +huddle: error: Ananya (A): nobody answers on port 7502: Connection refused (os error 111)
+    +huddle: error: Bhuvan (B): nobody answers on port 7502: Connection refused (os error 111)
+results/raw/ch03-pieces-os.txt: 24 lines differ
+    -  pieces      7679924729815424753 to Bhuvan
+    -              1208099954178747656 to Chitra
+    -              9558719385420412004 kept
+    +  pieces      4522570445140254294 to Bhuvan
+results/raw/ch03-referee-tests.txt: timings only (test counts equal)
+results/raw/ch03-setup.txt: 4 lines differ
+    -setup: ok      code/lab/vdaf at draft-irtf-cfrg-vdaf-22 (e1d1e1c3854a345...)
+    +setup: clone   https://github.com/cfrg/draft-irtf-cfrg-vdaf at 888e4b127b5ba45... and draft-irtf-cfrg-vdaf-22 (shallow)
+    -setup: ok      code/lab/vdaf-venv: Python 3.15.2, pycryptodomex 3.23.0
+    +setup: venv    code/lab/vdaf-venv with Python 3.12.3 (/usr/bin/python3)
+results/raw/ch03-tests.txt: timings only (test counts equal)

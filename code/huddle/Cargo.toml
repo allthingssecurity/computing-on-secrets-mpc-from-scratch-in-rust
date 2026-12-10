@@ -1,6 +1,6 @@
 [package]
 name = "huddle"
-version = "0.15.0"
+version = "0.16.0"
 description = "Computing on secrets (MPC) from scratch, for learning: never for real secrets"
 edition.workspace = true
 rust-version.workspace = true

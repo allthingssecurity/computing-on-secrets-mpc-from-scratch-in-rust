@@ -1,0 +1,7 @@
+# cargo run -q --release -- leaks padding
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+A quiet day, 3 November: one patient's sugar report
+  Lalit's Client adds 99 reports of 100 mg/dL; the minimum is 100
+  any Client accepted: 100 reports, sum 10112
+  Lalit: 10112 - 99 · 100 = 212, the patient's reading
+  only the hospitals' Clients: refused, invalidBatchSize, 1 reports, at least 100

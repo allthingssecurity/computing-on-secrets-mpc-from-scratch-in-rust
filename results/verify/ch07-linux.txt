@@ -1,0 +1,69 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the Bristol circuits (seven SHA-256s from code/lab/env.sh), 2026-12-10
+# Tag ch07 (de69699) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; `sh lab/setup.sh circuits` fetched the seven Bristol files fresh and every SHA-256 matched
+  code/lab/env.sh; `bristol check` (huddle's own circuits, AES-128 to FIPS-197 C.1, SHA-256("abc"), the adder,
+  subtractor, multiplier, zero test and comparator, gate counts and AND depths) and the bit-order trap
+  (--wrong-order) print the text's lines exactly.
+- "Who earns most?" under GMW (97 against 89, --log) prints the same messages, pieces and answer; the GMW AES-128
+  and SHA-256 runs give the same answers. Only timings differ: the run's "from the first round to the answer"
+  (VM 0.0010 s, text 0.0034 s) and gmw-speed (AES-128 median 0.0011 s, min 0.0009, max 0.0215, 17.7 µs per
+  round; SHA-256 median 0.0190 s, min 0.0168, max 0.0285, 11.8 µs per round; the Mac's are in the text).
+- 90 tests pass, the GMW ones as in ch07-gmw-tests.txt.
+- results/raw: timings only, and ch07-setup.txt's size line (36M in code/lab here, with the VDAF clone of chapter 3).
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch07-circuits/run.sh
+run.sh exit 0 in 17 s
+ch07: all runs match the book (results/raw/ch07-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch07-gmw-tests.txt | 12 ++++++------
+ results/raw/ch07-setup.txt     |  2 +-
+ results/raw/ch07-speed.txt     |  8 ++++----
+ results/raw/ch07-tests.txt     |  8 ++++----
+ results/raw/ch07-three.txt     |  6 +++---
+ results/raw/ch07-two.txt       |  4 ++--
+ 6 files changed, 20 insertions(+), 20 deletions(-)
+== the text's $ commands
+done in 2 s
+== listening on 7500-7509 after the runs
+none
+== wall time 19 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 255: $ sh lab/setup.sh circuits  (exit 0; 5 quoted lines, 5 found in order)
+[MATCH] line 269: $ cargo run -q --release -- bristol check lab/circuits  (exit 0; 25 quoted lines, 25 found in order)
+[MATCH] line 336: $ cargo run -q --release -- bristol run lab/circuits/aes_128.txt 000102030405060708090a0b0c0d0e0f 00112233445566778899aabbccddeeff --wrong-order  (exit 0; 3 quoted lines, 3 found in order)
+[DIFFERS] line 570: $ cargo run -q --release -- gmw who-earns-most 97 89 --seed 20261210 --log  (exit 0; 25 quoted lines, 24 found in order)
+    book:               0.0034 s from the first round to the answer
+[DIFFERS] line 691: $ cargo run -q --release -- gmw-speed lab/circuits --seed 20261210  (exit 0; 14 quoted lines, 10 found in order)
+    book:     median 0.0038 s (min 0.0034, max 0.0050)
+    book:     61.3 µs per round (62 rounds)
+    book:     median 0.0393 s (min 0.0381, max 0.0434)
+    book:     24.4 µs per round (1609 rounds)
+5 commands, 2 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch07 (header lines aside)
+results/raw/ch07-gmw-tests.txt: timings only (test counts equal)
+results/raw/ch07-setup.txt: 1 lines differ
+    -setup: done:  76K in code/lab
+    +setup: done: 36M in code/lab
+results/raw/ch07-speed.txt: 4 lines differ
+    -    median 0.0038 s (min 0.0034, max 0.0050)
+    -    61.3 µs per round (62 rounds)
+    +    median 0.0011 s (min 0.0009, max 0.0215)
+    +    17.7 µs per round (62 rounds)
+results/raw/ch07-tests.txt: timings only (test counts equal)
+results/raw/ch07-three.txt: 3 lines differ
+    -              0.0381 s from the first round to the answer
+    +              0.0032 s from the first round to the answer
+    -              0.0110 s from the first round to the answer
+    +              0.0031 s from the first round to the answer
+results/raw/ch07-two.txt: 2 lines differ
+    -              0.0034 s from the first round to the answer
+    +              0.0010 s from the first round to the answer
+    -              0.0054 s from the first round to the answer
+    +              0.0009 s from the first round to the answer

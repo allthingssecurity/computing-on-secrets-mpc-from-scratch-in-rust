@@ -1,0 +1,15 @@
+# cargo test -p huddle --release --lib -- head leaks --test-threads 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 11 tests
+test head::tests::a_changed_view_breaks_its_seal ... ok
+test head::tests::a_cheat_is_caught_exactly_when_her_wrong_friend_is_checked ... ok
+test head::tests::pallavi_who_knows_x_always_passes ... ok
+test head::tests::results_add_up_to_the_square_on_any_pieces ... ok
+test head::tests::round_bytes ... ok
+test head::tests::tiny_clock ... ok
+test head::tests::two_views_look_the_same_for_both_roots ... ok
+test leaks::tests::a_small_seed_gives_the_report_away ... ok
+test leaks::tests::both_pieces_add_up_to_the_reading ... ok
+test leaks::tests::lalits_padding_and_the_client_check ... ok
+test leaks::tests::the_even_lock_gives_the_same_answer ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.14s

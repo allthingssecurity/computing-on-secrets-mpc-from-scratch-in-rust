@@ -1,0 +1,54 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, VDAF reference draft-irtf-cfrg-vdaf-22 (e1d1e1c, vectors 888e4b1) with pycryptodomex 3.23.0, prio 0.18.1 (code/referee), 2026-12-10
+# Tag ch04 (ccdbe4a) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the three $ commands (Shamir with three friends, the run with Chitra's process killed, the
+  referee: 1,000 values on Field64 checked by the CFRG reference code) print the text's lines exactly.
+- cargo test in code/referee: ch03_field 2, ch04_shamir 2 and lab_smoke 2 (prio 0.18.1) pass; run.sh's
+  ch04-referee-tests.txt has the same counts.
+- results/raw: only the OS-random run (ch04-shamir-os.txt) and test timings differ.
+- Nothing listens on 7500-7509 after the runs (the killed-process run leaves no port open).
+
+## In the VM
+== sh code/ch04-shamir/run.sh
+run.sh exit 0 in 11 s
+ch04: all runs match the book (results/raw/ch04-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch04-referee-tests.txt |  4 +--
+ results/raw/ch04-shamir-os.txt     | 54 +++++++++++++++++++-------------------
+ results/raw/ch04-shamir-tests.txt  |  6 ++---
+ results/raw/ch04-tests.txt         |  4 +--
+ 4 files changed, 34 insertions(+), 34 deletions(-)
+== the text's $ commands
+done in 2 s
+== cargo test in code/referee
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== listening on 7500-7509 after the runs
+none
+== wall time 14 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 498: $ cargo run -q --release -- shamir 92 78 88 --seed 20261210  (exit 0; 20 quoted lines, 20 found in order)
+[MATCH] line 536: $ cargo run -q --release -- shamir 92 78 88 --seed 20261210 --kill C  (exit 0; 17 quoted lines, 17 found in order)
+[MATCH] line 586: $ cargo run -q --release -- shamir --values 1000 --seed 20261210 | lab/vdaf-venv/bin/python ch04-shamir/referee.py  (exit 0; 5 quoted lines, 5 found in order)
+3 commands, 0 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch04 (header lines aside)
+results/raw/ch04-referee-tests.txt: timings only (test counts equal)
+results/raw/ch04-shamir-os.txt: 26 lines differ
+    -  line        92 + 6226047561298012788x
+    -  pieces      12452095122596025668 to Bhuvan (x = 2)
+    -              231398614479454135 to Chitra (x = 3)
+    -              6226047561298012880 kept (x = 1)
+results/raw/ch04-shamir-tests.txt: timings only (test counts equal)
+results/raw/ch04-tests.txt: timings only (test counts equal)

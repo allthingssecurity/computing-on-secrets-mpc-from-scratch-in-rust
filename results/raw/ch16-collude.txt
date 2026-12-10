@@ -1,0 +1,10 @@
+# cargo run -q --release -- leaks collude
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One company runs both servers: it opens each report's Leader share and Helper share
+  sugar task, Pune's first five patients
+  Leader's piece            Helper's piece             added   in the clear
+  10870736222613554844      7576007846801029595         118     118
+  17245748083597167021      1200995985817417379          79      79
+  14397892899840389960      4048851169574194445          84      84
+  17927644240846262178      519099828568322235           92      92
+  2463722311757749791       15983021757656834653        123     123

@@ -1,0 +1,75 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, 2026-12-10
+# Tag ch11 (08d1be4) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the stamped average (97 89 88 94, seed 20261211: the same pieces, stamps and answer 92), the run
+  where Lalit's process adds 5 (the same caught message and exit status 1), and cut-and-choose (4 copies, 1,000
+  trials, the same counts) print the text's lines; the cast's names in the output are as the text (Lalit, Malini).
+- Only timings differ: "round 1 to the end" (VM 0.0003 s for the text's 0.0313 s) and mac-speed (chapter 3's
+  pieces median 0.0318 s, stamped with Malini 0.0055 s; the friends' sum, plain median 62.7 µs, stamped 103.7 µs;
+  the Mac's are in the text). MP-SPDZ (optional) not built, as on the Mac.
+- 147 tests pass, the stamp and cut-and-choose ones as in ch11-mac-tests.txt.
+- Nothing listens on 7500-7509 after the runs (the caught cheat stops every party).
+
+## In the VM
+== sh code/ch11-cheats/run.sh
+run.sh exit 0 in 41 s
+ch11: all runs match the book (results/raw/ch11-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch11-average-os.txt |  6 +++---
+ results/raw/ch11-average.txt    |  8 ++++----
+ results/raw/ch11-cheat.txt      |  8 ++++----
+ results/raw/ch11-mac-tests.txt  | 16 ++++++++--------
+ results/raw/ch11-plain.txt      |  6 +++---
+ results/raw/ch11-speed.txt      | 12 ++++++------
+ results/raw/ch11-tests.txt      |  8 ++++----
+ 7 files changed, 32 insertions(+), 32 deletions(-)
+== the text's $ commands
+done in 2 s
+== listening on 7500-7509 after the runs
+none
+== wall time 43 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[DIFFERS] line 462: $ cargo run -q --release -- mac average 97 89 88 94 --seed 20261211  (exit 0; 36 quoted lines, 35 found in order)
+    book:   time        0.0313 s, round 1 to the end
+[DIFFERS] line 534: $ cargo run -q --release -- mac average 97 89 88 94 --seed 20261211 --cheat add 5  (exit 1; 21 quoted lines, 20 found in order)
+    book:   time        0.0034 s, round 1 to the end
+[DIFFERS] line 596: $ cargo run -q --release -- mac-speed  (exit 0; 7 quoted lines, 2 found in order)
+    book:   chapter 3's huddle pieces    median 0.0549 s (from 0.0482 to 0.0631)
+    book:   the same, mac's connections  median 0.0373 s (from 0.0125 to 0.0430)
+    book:   stamped, with Malini         median 0.0158 s (from 0.0123 to 0.0443)
+    book:   plain pieces                 median 75.9 µs (from 48.2 to 209.0)
+    book:   stamped                      median 83.3 µs (from 58.1 to 139.9)
+[MATCH] line 725: $ cargo run -q --release -- cut-and-choose --copies 4 --trials 1000 --seed 20261211  (exit 0; 12 quoted lines, 12 found in order)
+4 commands, 3 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch11 (header lines aside)
+results/raw/ch11-average-os.txt: 2 lines differ
+    -  stamp key   α = 3891313029703576896
+    +  stamp key   α = 113439873651046326
+    -  stamp key   α = 12226909838921742288
+    +  stamp key   α = 3057650084418966063
+results/raw/ch11-average.txt: 4 lines differ
+    -  time        0.0313 s, round 1 to the end
+    +  time        0.0003 s, round 1 to the end
+    -  time        0.0305 s, round 1 to the end
+    +  time        0.0007 s, round 1 to the end
+results/raw/ch11-cheat.txt: 4 lines differ
+    -  time        0.0218 s, round 1 to the end
+    +  time        0.0186 s, round 1 to the end
+    -  time        0.0214 s, round 1 to the end
+    +  time        0.0004 s, round 1 to the end
+results/raw/ch11-mac-tests.txt: timings only (test counts equal)
+results/raw/ch11-plain.txt: 3 lines differ
+    -  time        0.0258 s, round 1 to the end
+    +  time        0.0007 s, round 1 to the end
+    -  time        0.0250 s, round 1 to the end
+    +  time        0.0014 s, round 1 to the end
+results/raw/ch11-speed.txt: 5 lines differ
+    -  chapter 3's huddle pieces    median 0.0549 s (from 0.0482 to 0.0631)
+    -  the same, mac's connections  median 0.0373 s (from 0.0125 to 0.0430)
+    -  stamped, with Malini         median 0.0158 s (from 0.0123 to 0.0443)
+    +  chapter 3's huddle pieces    median 0.0318 s (from 0.0279 to 0.0380)
+results/raw/ch11-tests.txt: timings only (test counts equal)

@@ -1,0 +1,75 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, 2026-12-10
+# Tag ch10 (bb667fe) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the made-up lists (psi-lists, seed 20261210) are the same, Bhuvan's hash shortcut is reversed for
+  every contact of his list starting 98, the tiny intersection on the 23-hour clock (seed 38), the 1,000-contact
+  and 10,000-contact intersections on RFC 7919's clock find the same shared contacts and send the same byte counts
+  (512010 and 5120010 bytes each way), and psi-views prints the text's counts.
+- Only timings differ: psi-crack 29.13 s for 10^8 numbers, 3.43 million a second (text 30.15 s, 3.32 million);
+  the 1,000-contact run 4.52 s (text 5.11 s); a lock with the long key median 18.12 ms, with the short key 2.25 ms
+  (text 19.97 ms and 2.50 ms).
+- 130 tests pass, the set-intersection ones as in ch10-psi-tests.txt.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch10-psi/run.sh
+run.sh exit 0 in 236 s
+ch10: all runs match the book (results/raw/ch10-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch10-crack.txt         |  6 +++---
+ results/raw/ch10-psi-1000-runs.txt | 28 ++++++++++++++--------------
+ results/raw/ch10-psi-1000.txt      | 12 ++++++------
+ results/raw/ch10-psi-10000.txt     | 24 ++++++++++++------------
+ results/raw/ch10-psi-tests.txt     | 14 +++++++-------
+ results/raw/ch10-speed.txt         |  6 +++---
+ results/raw/ch10-tests.txt         | 12 ++++++------
+ 7 files changed, 51 insertions(+), 51 deletions(-)
+== the text's $ commands
+done in 40 s
+== listening on 7500-7509 after the runs
+none
+== wall time 276 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 95: $ cargo run -q --release -- psi-lists 1000 1000 --shared 25 --seed 20261210 --out lab/out/ch10/1000  (exit 0; 1 quoted lines, 1 found in order)
+[DIFFERS] line 105: $ cargo run -q --release -- psi-crack lab/out/ch10/1000/bhuvan.txt --prefix 98  (exit 0; 6 quoted lines, 4 found in order)
+    book:   hashed      100000000 numbers in 30.15 s, 3.32 million a second, one core
+    book:   every ten-digit number, 10^10 of them, at this speed: 3015 s (50.2 minutes)
+[MATCH] line 309: $ cargo run -q --release -- psi ch10-psi/chitra-tiny.txt ch10-psi/bhuvan-tiny.txt --tiny --seed 38  (exit 0; 21 quoted lines, 21 found in order)
+[DIFFERS] line 509: $ cargo run -q --release -- psi lab/out/ch10/1000/chitra.txt lab/out/ch10/1000/bhuvan.txt --seed 20261210  (exit 0; 18 quoted lines, 15 found in order)
+    book:   locked      1000 contacts: 2.55 s
+    book:   locked      Bhuvan's 1000 again: 2.55 s
+    book:   counted     4 messages, 512010 bytes sent, 512010 received, 5.11 s
+[MATCH] line 664: $ cargo run -q --release -- psi-views --seed 20261210  (exit 0; 12 quoted lines, 12 found in order)
+5 commands, 2 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch10 (header lines aside)
+results/raw/ch10-crack.txt: 2 lines differ
+    -  hashed      100000000 numbers in 30.15 s, 3.32 million a second, one core
+    +  hashed      100000000 numbers in 29.13 s, 3.43 million a second, one core
+    -  every ten-digit number, 10^10 of them, at this speed: 3015 s (50.2 minutes)
+    +  every ten-digit number, 10^10 of them, at this speed: 2913 s (48.5 minutes)
+results/raw/ch10-psi-1000-runs.txt: 12 lines differ
+    -  counted     4 messages, 512010 bytes sent, 512010 received, 5.15 s
+    +  counted     4 messages, 512010 bytes sent, 512010 received, 4.51 s
+    -  counted     4 messages, 512010 bytes sent, 512010 received, 5.16 s
+    +  counted     4 messages, 512010 bytes sent, 512010 received, 4.52 s
+results/raw/ch10-psi-1000.txt: 6 lines differ
+    -  locked      1000 contacts: 2.55 s
+    +  locked      1000 contacts: 2.22 s
+    -  locked      Bhuvan's 1000 again: 2.55 s
+    +  locked      Bhuvan's 1000 again: 2.24 s
+results/raw/ch10-psi-10000.txt: 12 lines differ
+    -  hashed      10000 contacts onto g's walk: 0.10 s
+    +  hashed      10000 contacts onto g's walk: 0.09 s
+    -  locked      10000 contacts: 25.16 s
+    +  locked      10000 contacts: 22.22 s
+results/raw/ch10-psi-tests.txt: timings only (test counts equal)
+results/raw/ch10-speed.txt: 2 lines differ
+    -  long key  2046 bits: median 19.97 ms a lock (min 19.91, max 22.86)
+    -  short key  256 bits: median 2.50 ms a lock (min 2.47, max 2.50)
+    +  long key  2046 bits: median 18.12 ms a lock (min 18.11, max 18.15)
+    +  short key  256 bits: median 2.25 ms a lock (min 2.25, max 2.27)
+results/raw/ch10-tests.txt: timings only (test counts equal)

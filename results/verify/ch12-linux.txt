@@ -1,0 +1,98 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the CFRG reference code at draft-irtf-cfrg-vdaf-22 (e1d1e1c) with pycryptodomex 3.23.0, prio 0.18.1 (code/referee), 2026-12-10
+# Tag ch12 (c7900e4) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the club's vote (prio count 1 1 0 1 1 1, seed 20261212) and Lalit's 1,000,000 rejected with the
+  recipe's proof and with a forged one give the text's pieces, checks and verdicts; the sum and histogram runs and
+  prio-trials' counts as the text; the referee (CFRG reference code for draft-irtf-cfrg-vdaf-22, Python 3.12.3 in
+  code/lab/vdaf-venv): every answer on Field64 agrees, 27,000 in all, as ch12-referee.txt.
+- cargo test in code/referee: ch03_field 2, ch04_shamir 2, ch12_flp 2 and lab_smoke 2 (prio 0.18.1) pass.
+- Only timings and the OS-random run differ: prio-speed's medians (Count: phone 4.5 µs, one server 2.4 µs;
+  the Mac's 4.9 and 2.5 are in the text) and "round 1 to the answer".
+- 159 tests pass, the proof ones as in ch12-flp-tests.txt.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch12-prio-proofs/run.sh
+run.sh exit 0 in 43 s
+ch12: all runs match the book (results/raw/ch12-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch12-flp-tests.txt     |  8 ++++----
+ results/raw/ch12-forge.txt         |  2 +-
+ results/raw/ch12-histogram.txt     |  2 +-
+ results/raw/ch12-lalit.txt         |  4 ++--
+ results/raw/ch12-referee-tests.txt |  4 ++--
+ results/raw/ch12-speed.txt         | 26 +++++++++++++-------------
+ results/raw/ch12-sum.txt           |  2 +-
+ results/raw/ch12-survey-os.txt     | 30 +++++++++++++++---------------
+ results/raw/ch12-survey.txt        |  4 ++--
+ results/raw/ch12-tests.txt         |  6 +++---
+ 10 files changed, 44 insertions(+), 44 deletions(-)
+== the text's $ commands
+done in 10 s
+== cargo test in code/referee
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== listening on 7500-7509 after the runs
+none
+== wall time 55 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[DIFFERS] line 523: $ cargo run -q --release -- prio count 1 1 0 1 1 1 --seed 20261212  (exit 0; 23 quoted lines, 22 found in order)
+    book:   time        0.0002 s, round 1 to the answer
+[MATCH] line 566: $ cargo run -q --release -- prio count 1 1 0 1 1 1000000 --seed 20261212  (exit 0; 11 quoted lines, 11 found in order)
+[DIFFERS] line 618: $ cargo run -q --release -- prio-speed  (exit 0; 17 quoted lines, 11 found in order)
+    book:   phone: proof and pieces   4.9 (4.7 to 13.7)
+    book:   one server's check        2.5 (2.4 to 3.8)
+    book:   the verdict               0.1 (0.0 to 0.4)
+    book:   phone: proof and pieces   53.5 (50.5 to 78.7)
+    book:   one server's check        29.6 (27.6 to 38.6)
+    book:   the verdict               0.1 (0.0 to 0.3)
+[MATCH] line 668: $ cargo run -q --release -- prio --values 1000 --seed 20261212 | lab/vdaf-venv/bin/python ch12-prio-proofs/referee.py  (exit 0; 12 quoted lines, 12 found in order)
+[MATCH] line 693: $ cargo run -q --release -- prio-trials --seed 20261212  (exit 0; 14 quoted lines, 14 found in order)
+5 commands, 2 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch12 (header lines aside)
+results/raw/ch12-flp-tests.txt: timings only (test counts equal)
+results/raw/ch12-forge.txt: 1 lines differ
+    -  time        0.0023 s, round 1 to the answer
+    +  time        0.0017 s, round 1 to the answer
+results/raw/ch12-histogram.txt: 1 lines differ
+    -  time        0.0029 s, round 1 to the answer
+    +  time        0.0002 s, round 1 to the answer
+results/raw/ch12-lalit.txt: 2 lines differ
+    -  time        0.0002 s, round 1 to the answer
+    +  time        0.0001 s, round 1 to the answer
+    -  time        0.0023 s, round 1 to the answer
+    +  time        0.0016 s, round 1 to the answer
+results/raw/ch12-referee-tests.txt: timings only (test counts equal)
+results/raw/ch12-speed.txt: 13 lines differ
+    -  phone: proof and pieces   4.9 (4.7 to 13.7)
+    -  one server's check        2.5 (2.4 to 3.8)
+    -  the verdict               0.1 (0.0 to 0.4)
+    +  phone: proof and pieces   4.5 (4.4 to 22.9)
+results/raw/ch12-sum.txt: 1 lines differ
+    -  time        0.0004 s, round 1 to the answer
+    +  time        0.0007 s, round 1 to the answer
+results/raw/ch12-survey-os.txt: 14 lines differ
+    -  Ananya      spot t  2147340841869366147
+    +  Ananya      spot t  10063075480878553497
+    -  Bhuvan      spot t  5047668127941773250
+    +  Bhuvan      spot t  17671011536611257869
+results/raw/ch12-survey.txt: 2 lines differ
+    -  time        0.0002 s, round 1 to the answer
+    +  time        0.0001 s, round 1 to the answer
+    -  time        0.0031 s, round 1 to the answer
+    +  time        0.0008 s, round 1 to the answer
+results/raw/ch12-tests.txt: timings only (test counts equal)

@@ -1,0 +1,69 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, 2026-12-10
+# Tag ch06 (1242c90) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS (one text fix outside the runs: the Mac item of "Tested on" had "(13 of them on oblivious transfer...)" after the mum commit; moved after "78 tests passing")
+- run.sh exit 0; one OT on the 23-hour clock (seed 32, choice 1) and what Ananya sees (ot-views, 11,000 OTs for
+  each choice) print the text's lines exactly; 1,000 triples by Ananya and Bhuvan with no Malini give the same
+  opened values and answer as the text.
+- The only differences are timings, which need not match: ot-speed on the VM, slow OTs median 2.173 s
+  (min 2.157, max 2.209; 14.7 per second) and fast OTs median 1.797 s (min 1.784, max 1.816; 583379 per second),
+  against the Mac's 2.514 s and 1.690 s in the text; ot-triples' slow OTs 17.04 s (Mac 20.51 s), fast 0.21 s
+  (Mac 0.20 s); test "finished in" times. The rates follow from the medians (32 / 2.173 s = 14.7).
+- `cargo test -q --release -p huddle --lib -- ot:: ot_ext:: ot_triples::`: 13 passed, 43 filtered out, as quoted;
+  78 tests pass in all.
+- results/raw: timings and the OS-random run (ch06-ot-triples-os.txt) only.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch06-oblivious/run.sh
+run.sh exit 0 in 118 s
+ch06: tests
+ch06: checking the book's numbers
+ch06: all runs match the book (results/raw/ch06-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch06-ot-tests.txt      | 18 +++++++++---------
+ results/raw/ch06-ot-triples-os.txt |  6 +++---
+ results/raw/ch06-ot-triples.txt    |  8 ++++----
+ results/raw/ch06-speed.txt         | 10 +++++-----
+ results/raw/ch06-tests.txt         |  4 ++--
+ 5 files changed, 23 insertions(+), 23 deletions(-)
+== the text's $ commands
+done in 37 s
+== listening on 7500-7509 after the runs
+none
+== wall time 155 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 350: $ cargo run -q --release -- ot 5 9 --choice 1 --tiny --seed 32  (exit 0; 22 quoted lines, 22 found in order)
+[DIFFERS] line 525: $ cargo run -q --release -- ot-speed --seed 1  (exit 0; 6 quoted lines, 2 found in order)
+    book:   slow OTs    32 per run: median 2.514 s (min 2.501, max 2.537)
+    book:               12.7 OTs per second
+    book:   fast OTs    1048576 per run: median 1.690 s (min 1.683, max 1.738)
+    book:               620417 OTs per second
+[DIFFERS] line 701: $ cargo run -q --release -- ot-triples yes yes --seed 20261210  (exit 0; 17 quoted lines, 15 found in order)
+    book:   slow OTs    128 + 128 on RFC 7919's clock: 20.51 s
+    book:   fast OTs    128000 (64 per mixed tile, 2 per triple): 0.20 s
+[MATCH] line 770: $ cargo run -q --release -- ot-views --seed 20261210  (exit 0; 9 quoted lines, 9 found in order)
+[DIFFERS] line 790: $ cargo test -q --release -p huddle --lib -- ot:: ot_ext:: ot_triples::  (exit 0; 2 quoted lines, 1 found in order)
+    book: test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.26s
+5 commands, 3 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch06 (header lines aside)
+results/raw/ch06-ot-tests.txt: timings only (test counts equal)
+results/raw/ch06-ot-triples-os.txt: 2 lines differ
+    -  opened      d = 12291629630473692582
+    +  opened      d = 17046440081213973958
+    -  opened      d = 12291629630473692582
+    +  opened      d = 17046440081213973958
+results/raw/ch06-ot-triples.txt: 4 lines differ
+    -  slow OTs    128 + 128 on RFC 7919's clock: 20.51 s
+    -  fast OTs    128000 (64 per mixed tile, 2 per triple): 0.20 s
+    +  slow OTs    128 + 128 on RFC 7919's clock: 17.04 s
+    +  fast OTs    128000 (64 per mixed tile, 2 per triple): 0.21 s
+results/raw/ch06-speed.txt: 4 lines differ
+    -  slow OTs    32 per run: median 2.514 s (min 2.501, max 2.537)
+    -              12.7 OTs per second
+    -  fast OTs    1048576 per run: median 1.690 s (min 1.683, max 1.738)
+    -              620417 OTs per second
+results/raw/ch06-tests.txt: timings only (test counts equal)

@@ -1,0 +1,71 @@
+# python3 code/ch16-what-goes-wrong/byhand.py --answers (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§16.1 Feynman's dial: 100 numbers, one in five worth trying: 20 per number
+§16.1 Feynman's dial: 20 × 20 × 20 = 8,000 combinations, not 100 × 100 × 100 = 1,000,000
+§16.1 the last two numbers known: 20 tries for the first
+§16.2 key 4 = 100: bit 1: square 1 = 1, then × 3 = 3; bit 0: square 3 = 9; bit 0: square 9 = 81; 3^4 = 81 (81): 3 squarings, 1 multiplication
+§16.2 key 7 = 111: bit 1: square 1 = 1, then × 3 = 3; bit 1: square 3 = 9, then × 3 = 27; bit 1: square 27 = 729, then × 3 = 2,187; 3^7 = 2,187 (2,187): 3 squarings, 3 multiplications
+§16.2 light key: 256 squarings + 2 multiplications = 258 steps; heavy key: 256 + 256 = 512 steps
+§16.2 measured 3.339 - 1.679 = 1.660 ms for 256 - 2 = 254 more multiplications: 6.5 µs each
+§16.2 3.339 / 1.679 = 1.99 times as long
+§16.2 a random key has about 256 / 2 = 128 ones; one more 1 bit is about 6.5 µs
+§16.4 process IDs 1 to 32,768: 2^15 = 32,768 seeds to try
+§16.4 Field64's pieces: 2^64 = 18,446,744,073,709,551,616 possible hours each
+§16.4 chapter 3's pad used twice: 677 - 663 = 14 = 92 - 78 (14 = 14)
+§16.6 Lalit's 99 × 100 = 9,900; 10,112 - 9,900 = 212
+§16.6 with only the hospitals' Clients: 1 report, fewer than 100: refused
+§16.7 three friends' average 86: 3 × 86 = 258; Chitra leaves, two friends' average 85: 2 × 85 = 170; 258 - 170 = 88, Chitra's salary
+§16.7 n friends: n × average - (n - 1) × new average; 1,272 and 1,271 patients alike
+§16.9 9 × 9 = 81 = 7 × 11 + 4, so 4; 2 × 2 = 4: two hours square to 4
+§16.9 the hours whose square is 4: [2, 9]
+§16.9 pieces 3 + 5 + 1 = 9, so 9
+§16.9 the square (a + b + c) × (a + b + c): 3 × 3 = 9 tiles, 3 per friend
+§16.9 tiles: 3 × 3, 3 × 5 and 5 × 3: 9 + 15 + 15 = 39
+§16.9 tiles: 5 × 5, 5 × 1 and 1 × 5: 25 + 5 + 5 = 35
+§16.9 tiles: 1 × 1, 1 × 3 and 3 × 1: 1 + 3 + 3 = 7
+§16.9 tiles 39 + 35 + 7 = 81 = 9 × 9 = 81
+§16.9 disguises +7 - 2 + 2 - 6 + 6 - 7 = 0
+§16.9 card: 39 + 7 - 2 = 44, so 0
+§16.9 card: 35 + 2 - 6 = 31, so 9
+§16.9 card: 7 + 6 - 7 = 6, so 6
+§16.9 Ananya: 3 × 3 + 2 × 3 × 5 + 7 - 2 = 9 + 30 + 7 - 2 = 44 = 4 × 11 + 0, so 0
+§16.9 Bhuvan: 5 × 5 + 2 × 5 × 1 + 2 - 6 = 25 + 10 + 2 - 6 = 31 = 2 × 11 + 9, so 9
+§16.9 Chitra: 1 × 1 + 2 × 1 × 3 + 6 - 7 = 1 + 6 + 6 - 7 = 6 = 0 × 11 + 6, so 6
+§16.9 results 0 + 9 + 6 = 15 = 11 + 4, so 4
+§16.9 Vikram opens Bhuvan and Chitra: 5 × 5 + 5 × 1 + 1 × 5 + 2 - 6 = 31 = 2 × 11 + 9, so 9, as sealed
+§16.9 Ananya's result 4 - 9 - 6 = -11, so 0; Ananya's piece: 9 - 5 - 1 = 3 if x = 9, 2 - 5 - 1 = -4, so 7, if x = 2
+§16.9 cheat, Ananya: 3 × 3 + 2 × 3 × 5 + 7 - 2 = 44, so 0
+§16.9 cheat, Bhuvan: 5 × 5 + 2 × 5 × 2 + 2 - 6 = 41, so 8
+§16.9 cheat, Chitra: 2 × 2 + 2 × 2 × 3 + 6 - 7 = 15, so 4
+§16.9 cheat: 3 + 5 + 2 = 10; 10 × 10 = 100 = 9 × 11 + 1, so 1; results [0, 8, 4] add to 12 = 11 + 1, so 1
+§16.9 cheat: she needs 4, so adds 4 - 1 = 3 to Chitra's 4: 7
+§16.9 cheat: shown results 0 + 8 + 7 = 15, so 4
+§16.9 Vikram opens Chitra and Ananya: 2 × 2 + 2 × 3 + 3 × 2 + 6 - 7 = 15 = 11 + 4, so 4, not 7: caught
+§16.10 run's round 1: pieces 8 + 8 + 4 = 20 = 11 + 9, so 9
+§16.10 run's round 1: Ananya again 8 × 8 + 2 × 8 × 8 + 10 - 8 = 194 = 17 × 11 + 7
+§16.10 run's results 7 + 9 + 10 = 26 = 2 × 11 + 4
+§16.10 one round's bytes: 3 × 32 + 3 × 8 + 1 + 2 × (24 + 16) = 201
+§16.10 the table: 3 × 32 = 96, 3 × 8 = 24, 1, 2 × (24 + 16) = 80; 96 + 24 + 1 + 80 = 201
+§16.10 20 rounds: 20 × 201 = 4,020 bytes
+§16.10 (2/3)^5 = 32/243 = 0.1317; 100,000 × 32/243 = 13,168.7
+§16.10 13,304 - 13,168.7 = 135.3; chance's spread: square root of 100,000 × 32/243 × 211/243 = 107
+§16.10 cheat run: survived 6 rounds, chance (2/3)^6 = 64/729 = 0.088
+§16.11 (2/3)^1 = 2/3; 1 × 201 = 201 bytes
+§16.11 (2/3)^2 = 4/9; 2 × 201 = 402 bytes
+§16.11 (2/3)^3 = 8/27; 3 × 201 = 603 bytes
+§16.11 (2/3)^5 = 32/243; 5 × 201 = 1,005 bytes
+§16.11 (2/3)^10 = 1 in 57; 10 × 201 = 2,010 bytes
+§16.11 (2/3)^20 = 1 in 3,325; 20 × 201 = 4,020 bytes
+§16.11 (2/3)^40 = 1 in 11,057,332; 40 × 201 = 8,040 bytes
+§16.11 (2/3)^69 = 1 in 1,413,503,456,553; 69 × 201 = 13,869 bytes
+§16.11 (2/3)^110 = 1 in 23,444,366,183,864,184,133; 110 × 201 = 22,110 bytes
+§16.11 (2/3)^137 = 1 in 1,331,994,681,125,797,281,804,267; 137 × 201 = 27,537 bytes
+§16.11 (3/2)^137 = 1.332e+24, about 1.33 · 10^24
+§16.11 10^24 = 1,000,000,000,000,000,000,000,000: a 1 and 24 zeros
+§16.11 2^40 = 1,099,511,627,776; 2^64 = 18,446,744,073,709,551,616; 2^80 = 1,208,925,819,614,629,174,706,176
+§16.11 (3/2)^69 > 2^40: True; (3/2)^137 > 2^80: True; (3/2)^110 > 2^64: True
+§16.12 1. Chitra again: 1 × 1 + 2 × 1 × 3 + 6 - 7 = 6; 0 + 9 + 6 = 15, so 4
+§16.12 1. Bhuvan's piece: 9 - 3 - 1 = 5 or 2 - 3 - 1 = -2, so 9
+§16.12 2. (2/3)^4 = 16/81 = 0.198, about 1 in 5.1; 100,000 × 16/81 = 19,753.1
+§16.12 3. (81 + m) - (74 + m) = 7; 7 + 74 = 81
+§16.12 4. two friends: one view checks nothing, two show x = a + b

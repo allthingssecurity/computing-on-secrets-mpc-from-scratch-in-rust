@@ -10,7 +10,7 @@
 //! `prio-trials`; chapter 13 adds `huddle turboshake`, `vdaf-vectors`,
 //! `prio3-walk`, `prio3` and `prio3-speed`; chapter 14 adds `huddle
 //! auction` and `auction-speed`; chapter 15 adds `huddle dap` and
-//! `dap-speed`.
+//! `dap-speed`; chapter 16 adds `huddle leaks` and `huddle head`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -173,6 +173,13 @@ const USAGE: &str = "usage:
       --lalit adds a Client whose one report counts twice
   huddle dap-speed [--runs N]
       one report's costs for a Client, the Leader and the Helper, timed
+  huddle leaks timing|seed|collude|padding [--runs N] [--seed S]
+      four leaks around the maths: a lock's time, a guessable seed,
+      two servers that add their pieces, and Lalit's made-up reports
+  huddle head [--clock N | --field64] [--secret X] [--rounds K]
+         [--seed S] [--cheat] [--trials T]
+      MPC in the head: Pallavi proves she knows x with x · x = y by
+      running three imagined friends; Vikram opens two of three views
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -306,6 +313,8 @@ fn main() -> ExitCode {
         Some("auction-speed") => huddle::auction_cmd::speed_command(&args[1..]),
         Some("dap") => huddle::dap_cmd::dap_command(&args[1..]),
         Some("dap-speed") => huddle::dap_cmd::speed_command(&args[1..]),
+        Some("leaks") => huddle::leaks::leaks_command(&args[1..]),
+        Some("head") => huddle::head_cmd::head_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

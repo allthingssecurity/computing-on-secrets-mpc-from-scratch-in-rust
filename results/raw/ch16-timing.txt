@@ -1,0 +1,13 @@
+# cargo run -q --release -- leaks timing (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Bhuvan's lock (chapter 10): h to the power of his 256-bit key on RFC 7919's clock
+21 runs of 10 locks each, one core, --release; ms per lock, median (min to max)
+as huddle locks (square, and multiply only on a 1 bit)
+  light key    2 ones   1.679 ms (1.669 to 2.147)
+  heavy key  256 ones   3.339 ms (3.319 to 3.404)
+  random 1   131 ones   2.520 ms (2.491 to 2.524)
+  random 2   131 ones   2.519 ms (2.498 to 2.557)
+  random 3   133 ones   2.566 ms (2.522 to 2.635)
+the same work for every key (square, multiply, keep one)
+  light key    2 ones   3.382 ms (3.342 to 3.462)
+  heavy key  256 ones   3.374 ms (3.327 to 3.420)

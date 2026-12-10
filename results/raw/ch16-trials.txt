@@ -1,0 +1,7 @@
+# cargo run -q --release -- head --cheat --trials 100000 --rounds 5 --seed 20261216
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+100000 Pallavis who do not know x, 5 rounds each, on the 11-hour clock
+  survived 13304; expected 100000 · (2/3)^5 = 13168.7
+# exercise 2: cargo run -q --release -- head --cheat --trials 100000 --rounds 4 --seed 20261216
+100000 Pallavis who do not know x, 4 rounds each, on the 11-hour clock
+  survived 19800; expected 100000 · (2/3)^4 = 19753.1

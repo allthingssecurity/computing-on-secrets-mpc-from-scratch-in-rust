@@ -1,0 +1,67 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the Bristol circuits (SHA-256s checked by the lab script), 2026-12-10
+# Tag ch09 (680143b) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the one-byte XOR and AND gates with one offset (halfgates gate 1 1) and "who earns most?" with
+  free XOR and half-gates (97 against 89, --log) print the text's lines exactly; the garbled AES-128 between two
+  processes gives FIPS-197 C.1 with the same byte counts (the text's sizes against chapter 8's).
+- Only timings differ: the AES run (garbling 0.0105 s, OTs 8.6839 s; text 0.0090 s, 9.6202 s) and halfgates-speed
+  (chapter 8's way median 37.27 ms garbling, 9.15 ms opening; half-gates with SHA-256 10.47 ms and 5.29 ms; one
+  hash median 207.4 ns; the Mac's are in the text). swanky was not rerun (optional yardstick; the text quotes
+  results/raw/lab-swanky-mac.txt).
+- `cargo test -q --release -p huddle --lib -- halfgates::`: 11 passed, 73 filtered out, as quoted; 117 tests pass.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch09-half-gates/run.sh
+run.sh exit 0 in 56 s
+ch09: all runs match the book (results/raw/ch09-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch09-aes.txt             | 12 ++++++------
+ results/raw/ch09-halfgates-tests.txt | 16 ++++++++--------
+ results/raw/ch09-speed.txt           | 18 +++++++++---------
+ results/raw/ch09-tests.txt           |  6 +++---
+ results/raw/ch09-two.txt             |  8 ++++----
+ 5 files changed, 30 insertions(+), 30 deletions(-)
+== the text's $ commands
+done in 14 s
+== listening on 7500-7509 after the runs
+none
+== wall time 70 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 342: $ cargo run -q --release -- halfgates gate 1 1  (exit 0; 22 quoted lines, 22 found in order)
+[MATCH] line 557: $ cargo run -q --release -- halfgates who-earns-most 97 89 --seed 20261210 --log  (exit 0; 29 quoted lines, 29 found in order)
+[DIFFERS] line 622: $ cargo run -q --release -- halfgates aes lab/circuits/aes_128.txt --seed 20261210  (exit 0; 24 quoted lines, 21 found in order)
+    book:   time        garbling 0.0090 s (before round 1)
+    book:               OTs 9.6202 s (rounds 1 to 3)
+    book:               round 1 to the answer 9.6254 s
+[DIFFERS] line 684: $ cargo run -q --release -- halfgates-speed lab/circuits --runs 9  (exit 0; 14 quoted lines, 9 found in order)
+    book:     garbling (Ananya)  median   40.18 ms (min 39.79, max 40.82)
+    book:     opening (Bhuvan)   median   10.12 ms (min 9.90, max 10.69)
+    book:     garbling (Ananya)  median    9.70 ms (min 9.53, max 10.01)
+    book:     opening (Bhuvan)   median    4.97 ms (min 4.86, max 5.10)
+    book:     median 191.2 ns (min 189.9, max 192.9)
+[DIFFERS] line 752: $ cargo test -q --release -p huddle --lib -- halfgates::  (exit 0; 2 quoted lines, 1 found in order)
+    book: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 0.14s
+5 commands, 3 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch09 (header lines aside)
+results/raw/ch09-aes.txt: 6 lines differ
+    -  time        garbling 0.0090 s (before round 1)
+    -              OTs 9.6202 s (rounds 1 to 3)
+    -              round 1 to the answer 9.6254 s
+    +  time        garbling 0.0105 s (before round 1)
+results/raw/ch09-halfgates-tests.txt: timings only (test counts equal)
+results/raw/ch09-speed.txt: 9 lines differ
+    -    garbling (Ananya)  median   40.18 ms (min 39.79, max 40.82)
+    -    opening (Bhuvan)   median   10.12 ms (min 9.90, max 10.69)
+    +    garbling (Ananya)  median   37.27 ms (min 37.00, max 40.06)
+    +    opening (Bhuvan)   median    9.15 ms (min 8.88, max 10.23)
+results/raw/ch09-tests.txt: timings only (test counts equal)
+results/raw/ch09-two.txt: 4 lines differ
+    -              OTs 4.9093 s (rounds 1 to 3)
+    -              round 1 to the answer 4.9097 s
+    +              OTs 4.3412 s (rounds 1 to 3)
+    +              round 1 to the answer 4.3416 s

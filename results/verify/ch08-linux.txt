@@ -1,0 +1,65 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, the Bristol circuits (SHA-256s checked by the lab script), 2026-12-10
+# Tag ch08 (f393857) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the one-byte AND gate (garble gate 1 1) prints the text's lines exactly; "who earns most?" garbled
+  (97 against 89, --log) sends the same boxes, keys and byte counts and gives the same answer; the garbled AES-128
+  between two processes, with Bhuvan's keys by oblivious transfer on RFC 7919's clock, gives FIPS-197 C.1 with the
+  same byte counts as the text.
+- Only timings differ: the AES run's garbling 0.0373 s, OTs 8.6145 s, opening 0.0094 s, round 1 to the answer
+  8.6256 s (text: 0.0414, 9.5914, 0.0115, 9.6047 s); ch08-speed.txt's medians (AES OTs median 8.6180 s, min
+  8.5690, max 8.7775) and the comparator's (OTs median 4.3148 s).
+- `cargo test -q --release -p huddle --lib -- garble::`: 8 passed, 65 filtered out, as quoted; 102 tests pass in all.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch08-garbled/run.sh
+run.sh exit 0 in 83 s
+ch08: all runs match the book (results/raw/ch08-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch08-aes.txt          | 12 ++++++------
+ results/raw/ch08-garble-tests.txt | 14 +++++++-------
+ results/raw/ch08-speed.txt        | 12 ++++++------
+ results/raw/ch08-tests.txt        |  6 +++---
+ results/raw/ch08-two.txt          | 10 +++++-----
+ 5 files changed, 27 insertions(+), 27 deletions(-)
+== the text's $ commands
+done in 13 s
+== listening on 7500-7509 after the runs
+none
+== wall time 96 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 316: $ cargo run -q --release -- garble gate 1 1  (exit 0; 16 quoted lines, 16 found in order)
+[DIFFERS] line 611: $ cargo run -q --release -- garble who-earns-most 97 89 --seed 20261210 --log  (exit 0; 33 quoted lines, 29 found in order)
+    book:   time        garbling 0.0004 s (before round 1)
+    book:               OTs 4.8089 s (rounds 1 to 3)
+    book:               round 1 to the answer 4.8094 s
+    book:   time        OTs 4.8091 s (rounds 1 to 3)
+[DIFFERS] line 711: $ cargo run -q --release -- garble aes lab/circuits/aes_128.txt --seed 20261210  (exit 0; 18 quoted lines, 15 found in order)
+    book:   time        garbling 0.0414 s (before round 1)
+    book:               OTs 9.5914 s (rounds 1 to 3)
+    book:               round 1 to the answer 9.6047 s
+[DIFFERS] line 762: $ cargo test -q --release -p huddle --lib -- garble::  (exit 0; 2 quoted lines, 1 found in order)
+    book: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.36s
+4 commands, 3 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch08 (header lines aside)
+results/raw/ch08-aes.txt: 6 lines differ
+    -  time        garbling 0.0414 s (before round 1)
+    -              OTs 9.5914 s (rounds 1 to 3)
+    -              round 1 to the answer 9.6047 s
+    +  time        garbling 0.0373 s (before round 1)
+results/raw/ch08-garble-tests.txt: timings only (test counts equal)
+results/raw/ch08-speed.txt: 6 lines differ
+    -    OTs (Ananya's side)         median 4.8482 s (min 4.8119, max 4.8788)
+    +    OTs (Ananya's side)         median 4.3148 s (min 4.3037, max 4.3385)
+    -    round 1 to the answer       median 4.8487 s (min 4.8124, max 4.8792)
+    +    round 1 to the answer       median 4.3151 s (min 4.3040, max 4.3388)
+results/raw/ch08-tests.txt: timings only (test counts equal)
+results/raw/ch08-two.txt: 5 lines differ
+    -  time        garbling 0.0004 s (before round 1)
+    -              OTs 4.8089 s (rounds 1 to 3)
+    -              round 1 to the answer 4.8094 s
+    +  time        garbling 0.0003 s (before round 1)

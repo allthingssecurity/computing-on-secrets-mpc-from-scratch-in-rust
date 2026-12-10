@@ -1,0 +1,26 @@
+# cargo run -q --release -- head --field64 --rounds 137 --seed 20261216
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Pallavi knows x with x · x = 11757073376086067794 on Field64; Vikram sees only the 11757073376086067794
+up to 137 rounds; Pallavi's coins from seed 20261216, Vikram's from 20261217
+
+round 1, in full
+  pieces of x     A 61671295908490969, B 2977381949386615154, C 5127412446750602097  (they add up to 8166465692045708220)
+  random numbers  A 17313156180251170159, B 9930743610134267234, C 10069653892290071421
+  results         A 17223347482275932803, B 7262425371800714885, C 5718044591424004427  (they add up to 11757073376086067794)
+  seal of Ananya  41368051...
+  seal of Bhuvan  5ce9de33...
+  seal of Chitra  f7661088...
+  Vikram picks    Ananya and Bhuvan
+  opens Ananya    piece 61671295908490969, random 17313156180251170159, result 17223347482275932803, salt b653f9d5...
+  opens Bhuvan    piece 2977381949386615154, random 9930743610134267234, result 7262425371800714885, salt b28fc95d...
+  Vikram checks   both seals, Ananya's result, the sum 11757073376086067794: all pass
+
+  round   2  opens Ananya and Bhuvan: all pass
+  round   3  opens Chitra and Ananya: all pass
+  round   4  opens Ananya and Bhuvan: all pass
+  round   5  opens Chitra and Ananya: all pass
+  round   6  opens Ananya and Bhuvan: all pass
+  ...
+  round 137  opens Chitra and Ananya: all pass
+Vikram accepts after 137 rounds: 27537 bytes, 201 per round
+a Pallavi who did not know x would pass all 137 with chance (2/3)^137, 1 in about 1.33 · 10^24

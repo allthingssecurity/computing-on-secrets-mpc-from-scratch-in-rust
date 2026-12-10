@@ -1,0 +1,12 @@
+# Mac (port-free checks only), macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.15.2, 2026-12-10
+# Scope: per the lead, the Mac runs only the port-free checks (byhand.py with and without --answers,
+# check-listings.py --tag ch07, check-chapter.py). No party runs on 127.0.0.1:7500-7509 here: a chapter 16
+# writer was using those ports on the Mac. The writers and the follow-along readers ran every Mac run.
+## python3 code/ch07-circuits/byhand.py (exit 0): 54 lines; --answers (exit 0): 56 lines
+## byhand output equals results/raw/ch07-byhand.txt (header lines aside): MATCH
+## results/raw/ch07-byhand.txt same at tag ch07 and on main
+## python3 code/tools/check-listings.py --tag ch07 ch07-circuits.md
+1 chapter(s), 0 listing problem(s) at ch07
+## python3 code/tools/check-chapter.py ch07-circuits.md
+ch07-circuits.md: 5 prompt(s), 0 problem(s)
+1 chapter(s), 0 problem(s)

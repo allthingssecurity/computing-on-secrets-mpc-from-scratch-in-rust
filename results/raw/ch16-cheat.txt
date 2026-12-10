@@ -1,0 +1,26 @@
+# cargo run -q --release -- head --seed 19 --cheat
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Pallavi says she knows x with x · x = 4 on the 11-hour clock; she does not
+up to 20 rounds; Pallavi's coins from seed 19, Vikram's from 20
+
+round 1, in full
+  pieces of x     A 4, B 6, C 8  (they add up to 7)
+  random numbers  A 8, B 4, C 7
+  changed         Bhuvan's result, by 10, so they add up to 4
+  results         A 2, B 7, C 6  (they add up to 4)
+  seal of Ananya  0ef48a34...
+  seal of Bhuvan  7fb0fae9...
+  seal of Chitra  2f864554...
+  Vikram picks    Ananya and Bhuvan
+  opens Ananya    piece 4, random 8, result 2, salt 91d319af...
+  opens Bhuvan    piece 6, random 4, result 7, salt 866d66f0...
+  Ananya again    4·4 + 2·4·6 + 8 - 4 = 2
+  Vikram checks   both seals, Ananya's result, the sum 4: all pass
+
+  round   2  opens Chitra and Ananya: all pass
+  round   3  opens Bhuvan and Chitra: all pass
+  round   4  opens Bhuvan and Chitra: all pass
+  round   5  opens Bhuvan and Chitra: all pass
+  round   6  opens Chitra and Ananya: all pass
+  round   7  opens Bhuvan and Chitra: Bhuvan's result should be 1, the seal holds 4
+Vikram refuses after 7 rounds

@@ -399,7 +399,7 @@ pub fn compare<N: Net>(
     let c = open(net, "c = u + r", &[add(u, m.r)])?[0];
     // u = c - r. Bit L of a subtraction is c's bit, minus r's bit, minus
     // the borrow from below, on the 2-hour clock. The borrow is chapter
-    // 7's judge: is r's low part bigger than c's? Walk up the bits.
+    // 7's judge: are r's last L bits bigger than c's? Walk up the bits.
     let bit = |i: u32| (c >> i) & 1;
     let mut note = if bit(0) == 0 { m.bits[0] } else { 0 };
     for i in 1..L {

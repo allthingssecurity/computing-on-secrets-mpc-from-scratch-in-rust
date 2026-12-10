@@ -1,0 +1,42 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, 2026-12-10
+# Tag ch05 (b9d4c00) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- run.sh exit 0; the triples on the 11-hour clock (seed 350) and the raise question with Malini as a fourth
+  process print the text's lines exactly.
+- `cargo test -q -p huddle --lib triples`: "running 6 tests", 6 passed, 34 filtered out, as the text; only the
+  "finished in" time differs (a timing).
+- results/raw: only the OS-random masks (ch05-triples-os.txt) and test timings differ.
+- Nothing listens on 7500-7509 after the runs.
+
+## In the VM
+== sh code/ch05-triples/run.sh
+run.sh exit 0 in 5 s
+ch05: all runs match the book (results/raw/ch05-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch05-tests.txt         |  4 ++--
+ results/raw/ch05-triples-os.txt    | 10 +++++-----
+ results/raw/ch05-triples-tests.txt |  6 +++---
+ 3 files changed, 10 insertions(+), 10 deletions(-)
+== the text's $ commands
+done in 0 s
+== listening on 7500-7509 after the runs
+none
+== wall time 5 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 358: $ cargo run -q --release -- triples 3 4 --clock 11 --seed 350  (exit 0; 16 quoted lines, 16 found in order)
+[MATCH] line 386: $ cargo run -q --release -- triples yes yes --seed 20261210  (exit 0; 18 quoted lines, 18 found in order)
+[DIFFERS] line 452: $ cargo test -q -p huddle --lib triples  (exit 0; 2 quoted lines, 1 found in order)
+    book: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.03s
+3 commands, 1 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch05 (header lines aside)
+results/raw/ch05-tests.txt: timings only (test counts equal)
+results/raw/ch05-triples-os.txt: 4 lines differ
+    -  masks       a = 492631773351749604
+    -              b = 9535954199763755119
+    +  masks       a = 5480141196362501172
+    +              b = 58656957658498967
+results/raw/ch05-triples-tests.txt: timings only (test counts equal)

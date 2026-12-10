@@ -1,0 +1,9 @@
+# cargo run -q --release -- leaks seed
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+A Client whose coins come from Random::Seeded(process ID)
+  one diabetes report, 12 November: 232 bytes
+  report id   c0db00cd2877aaac6ef6d34a5426a0b3
+an eavesdropper with the report and the servers' public keys
+  tries seeds 1 to 32768; seed 23117 gives the same id
+  remakes the report with that seed: 0 differs, 1 matches byte for byte
+  the patient's answer: 1 (diabetes), after 23117 tries, 1 ms

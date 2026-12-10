@@ -1,0 +1,292 @@
+# Linux box (huddle-linux: Lima VM, Ubuntu 24.04.4 LTS aarch64, 2 CPUs, 4 GiB), rustc 1.100.1 (20ddd0171 2026-11-25), Python 3.12.3, 2026-12-10
+# Tag ch01 (d460523) checked out in a clone of the repository, copied into the VM by code/lab/linux-box.sh run;
+# then run.sh, every $ command the text quotes, and the checks below, all inside the VM.
+
+## Verdict: PASS
+- Chapter 1 followed from its text with only Rust (rustup) and a terminal: git checkout ch01, cd code, the four
+  $ commands, Your turn 3 (cargo run --example ch01_yourturn as shipped: "not yet: 0 totals, one per friend
+  wanted"; with -- --answers: "average 147 / 5 = 29.4", "right: the average of the ages, and no age read out"),
+  the five friends from the OS (slips 29 31 27 34 26: all five print 147 / 5 = 29.4), spot.txt reproduced exactly
+  (slips 67 81 --seed 5, Bhuvan's block), the optional python3 ch01-slips/byhand.py and --answers (§1.10 lines as
+  in results/raw/ch01-byhand.txt). No repository script, no venv, no download was needed.
+- cargo test: huddle 11 + 3 = 14 tests pass (the 14 the text names); veil's 21 pass too.
+- Seeded outputs (slips, --log bytes, two friends, the i64 overflow error and its exit status 1) equal the text and
+  results/raw exactly. Only the OS-random runs (ch01-os.txt: different slips, the same average 86) and test timings
+  differ, as they should. Names in every output: Ananya, Bhuvan, Chitra (Dev, Esha in the exercise), as the text.
+- Nothing listens on 7500-7509 after the runs (ss -ltn).
+
+## In the VM
+== sh code/ch01-slips/run.sh
+run.sh exit 0 in 0 s
+ch01: all runs match the book (results/raw/ch01-*.txt)
+== results/raw changes other than header lines
+ results/raw/ch01-os.txt    | 6 +++---
+ results/raw/ch01-tests.txt | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+== the text's $ commands
+done in 0 s
+== listening on 7500-7509 after the runs
+none
+== wall time 1 s
+
+## The text's $ commands: each quoted output line ("..." aside) found, in order, in the VM's output
+[MATCH] line 401: $ cargo run -q --release -- slips 92 78 88 --seed 20261210  (exit 0; 29 quoted lines, 29 found in order)
+[MATCH] line 483: $ cargo run -q --release -- slips 92 78 88 --seed 20261210 --log  (exit 0; 6 quoted lines, 6 found in order)
+[MATCH] line 509: $ cargo run -q --release -- slips 92 78 --seed 20261210  (exit 0; 13 quoted lines, 13 found in order)
+[MATCH] line 537: $ cargo run -q --release -- slips 92 78 88 --seed 20261210 --spread 9000000000000000000  (exit 1; 3 quoted lines, 3 found in order)
+4 commands, 0 with lines not found in order
+
+## results/raw as run.sh rewrote it, against the files at tag ch01 (header lines aside)
+results/raw/ch01-os.txt: 2 lines differ
+    -  slips       816 + 664 - 1388 = 92
+    +  slips       822 - 968 + 238 = 92
+    -  slips       919 + 491 - 1318 = 92
+    +  slips       49 - 486 + 529 = 92
+results/raw/ch01-tests.txt: timings only (test counts equal)
+
+## Chapter 1 followed from its text in the VM (git checkout ch01, cd code; the commands as the text gives them)
+$ git checkout -q ch01
+$ cd code
+$ cargo run -q --release -- slips 92 78 88 --seed 20261210
+3 friends on 127.0.0.1, ports 7500 to 7502
+random slips from -1000 to 1000, seed 20261210
+
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  slips       -104 + 230 - 34 = 92
+  keeps       -34
+  sends       -104 to Bhuvan, 230 to Chitra
+  receives    -780 from Bhuvan, -242 from Chitra
+  total       -34 - 780 - 242 = -1056
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 92; slips -780, -242; totals -1056, 1066, 248
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  78
+  slips       -780 - 629 + 1487 = 78
+  keeps       1487
+  sends       -780 to Ananya, -629 to Chitra
+  receives    -104 from Ananya, -317 from Chitra
+  total       1487 - 104 - 317 = 1066
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 78; slips -104, -317; totals -1056, 1066, 248
+
+Chitra (C) on 127.0.0.1:7502
+  own number  88
+  slips       -242 - 317 + 647 = 88
+  keeps       647
+  sends       -242 to Ananya, -317 to Bhuvan
+  receives    230 from Ananya, -629 from Bhuvan
+  total       647 + 230 - 629 = 248
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 88; slips 230, -629; totals -1056, 1066, 248
+$ cargo run -q --release -- slips 92 78 88 --seed 20261210 --log
+3 friends on 127.0.0.1, ports 7500 to 7502
+random slips from -1000 to 1000, seed 20261210
+
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  slips       -104 + 230 - 34 = 92
+  -> Bhuvan slip    -104  [00 00 00 0a 01 00 ff ff ff ff ff ff ff 98]
+  -> Chitra slip     230  [00 00 00 0a 01 00 00 00 00 00 00 00 00 e6]
+  keeps       -34
+  sends       -104 to Bhuvan, 230 to Chitra
+  <- Bhuvan slip    -780  [00 00 00 0a 01 01 ff ff ff ff ff ff fc f4]
+  <- Chitra slip    -242  [00 00 00 0a 01 02 ff ff ff ff ff ff ff 0e]
+  receives    -780 from Bhuvan, -242 from Chitra
+  total       -34 - 780 - 242 = -1056
+  -> Bhuvan total  -1056  [00 00 00 0a 02 00 ff ff ff ff ff ff fb e0]
+  -> Chitra total  -1056  [00 00 00 0a 02 00 ff ff ff ff ff ff fb e0]
+  <- Bhuvan total   1066  [00 00 00 0a 02 01 00 00 00 00 00 00 04 2a]
+  <- Chitra total    248  [00 00 00 0a 02 02 00 00 00 00 00 00 00 f8]
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 92; slips -780, -242; totals -1056, 1066, 248
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  78
+  slips       -780 - 629 + 1487 = 78
+  -> Ananya slip    -780  [00 00 00 0a 01 01 ff ff ff ff ff ff fc f4]
+  -> Chitra slip    -629  [00 00 00 0a 01 01 ff ff ff ff ff ff fd 8b]
+  keeps       1487
+  sends       -780 to Ananya, -629 to Chitra
+  <- Ananya slip    -104  [00 00 00 0a 01 00 ff ff ff ff ff ff ff 98]
+  <- Chitra slip    -317  [00 00 00 0a 01 02 ff ff ff ff ff ff fe c3]
+  receives    -104 from Ananya, -317 from Chitra
+  total       1487 - 104 - 317 = 1066
+  -> Ananya total   1066  [00 00 00 0a 02 01 00 00 00 00 00 00 04 2a]
+  -> Chitra total   1066  [00 00 00 0a 02 01 00 00 00 00 00 00 04 2a]
+  <- Ananya total  -1056  [00 00 00 0a 02 00 ff ff ff ff ff ff fb e0]
+  <- Chitra total    248  [00 00 00 0a 02 02 00 00 00 00 00 00 00 f8]
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 78; slips -104, -317; totals -1056, 1066, 248
+
+Chitra (C) on 127.0.0.1:7502
+  own number  88
+  slips       -242 - 317 + 647 = 88
+  -> Ananya slip    -242  [00 00 00 0a 01 02 ff ff ff ff ff ff ff 0e]
+  -> Bhuvan slip    -317  [00 00 00 0a 01 02 ff ff ff ff ff ff fe c3]
+  keeps       647
+  sends       -242 to Ananya, -317 to Bhuvan
+  <- Ananya slip     230  [00 00 00 0a 01 00 00 00 00 00 00 00 00 e6]
+  <- Bhuvan slip    -629  [00 00 00 0a 01 01 ff ff ff ff ff ff fd 8b]
+  receives    230 from Ananya, -629 from Bhuvan
+  total       647 + 230 - 629 = 248
+  -> Ananya total    248  [00 00 00 0a 02 02 00 00 00 00 00 00 00 f8]
+  -> Bhuvan total    248  [00 00 00 0a 02 02 00 00 00 00 00 00 00 f8]
+  <- Ananya total  -1056  [00 00 00 0a 02 00 ff ff ff ff ff ff fb e0]
+  <- Bhuvan total   1066  [00 00 00 0a 02 01 00 00 00 00 00 00 04 2a]
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 88; slips 230, -629; totals -1056, 1066, 248
+$ cargo run -q --release -- slips 92 78 --seed 20261210
+2 friends on 127.0.0.1, ports 7500 to 7501
+random slips from -1000 to 1000, seed 20261210
+
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  slips       -104 + 196 = 92
+  keeps       196
+  sends       -104 to Bhuvan
+  receives    -780 from Bhuvan
+  total       196 - 780 = -584
+  read out    A -584, B 754
+  sum         -584 + 754 = 170
+  average     170 / 2 = 85
+  has seen    own 92; slips -780; totals -584, 754
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  78
+  slips       -780 + 858 = 78
+  keeps       858
+  sends       -780 to Ananya
+  receives    -104 from Ananya
+  total       858 - 104 = 754
+  read out    A -584, B 754
+  sum         -584 + 754 = 170
+  average     170 / 2 = 85
+  has seen    own 78; slips -104; totals -584, 754
+$ cargo run -q --release -- slips 92 78 88 --seed 20261210 --spread 9000000000000000000
+3 friends on 127.0.0.1, ports 7500 to 7502
+random slips from -9000000000000000000 to 9000000000000000000, seed 20261210
+huddle: error: Bhuvan (B): a sum ran past the largest i64, 9223372036854775807
+exit 1
+$ echo exit 1
+$ python3 ch01-slips/byhand.py
+$ tail -3
+§1.9 10 × (10 - 1) = 10 × 9 = 90
+§1.9 103 × (103 - 1) = 103 × 102 = 10,506
+§1.10 Your turn: its answers print with --answers
+$ python3 ch01-slips/byhand.py --answers
+$ grep -F §1.10 
+§1.10 20 + 31 + 26 + 15 = 92
+§1.10 12 + 19 + 24 + 23 = 78
+§1.10 30 + 11 + 17 + 30 = 88
+§1.10 9 + 22 + 14 + 25 = 70
+§1.10 totals 71, 83, 81, 93: 71 + 83 + 81 + 93 = 328, / 4 = 82
+§1.10 spot the leak: -239 + 387 = 148, 148 - 81 = 67
+§1.10 ages: 29 + 31 + 27 + 34 + 26 = 147, 147 / 5 = 29.4
+$ cargo run -q --release --example ch01_yourturn
+Your totals
+  not yet: 0 totals, one per friend wanted
+
+$ cargo run -q --release --example ch01_yourturn -- --answers
+The book's answer
+  Ananya reads out -775
+  Bhuvan reads out -94
+  Chitra reads out -1589
+  Dev    reads out 1246
+  Esha   reads out 1359
+  average 147 / 5 = 29.4
+  right: the average of the ages, and no age read out
+
+$ cargo run -q --release -- slips 29 31 27 34 26
+5 friends on 127.0.0.1, ports 7500 to 7504
+random slips from -1000 to 1000, random from the OS
+
+Ananya (A) on 127.0.0.1:7500
+  own number  29
+  slips       -649 - 586 + 695 - 194 + 763 = 29
+  keeps       763
+  sends       -649 to Bhuvan, -586 to Chitra, 695 to Dev, -194 to Esha
+  receives    379 from Bhuvan, -126 from Chitra, -111 from Dev, 934 from Esha
+  total       763 + 379 - 126 - 111 + 934 = 1839
+  read out    A 1839, B 1642, C -1488, D -691, E -1155
+  sum         1839 + 1642 - 1488 - 691 - 1155 = 147
+  average     147 / 5 = 29.4
+  has seen    own 29; slips 379, -126, -111, 934; totals 1839, 1642, -1488, -691, -1155
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  31
+  slips       379 - 350 + 26 - 908 + 884 = 31
+  keeps       884
+  sends       379 to Ananya, -350 to Chitra, 26 to Dev, -908 to Esha
+  receives    -649 from Ananya, 896 from Chitra, -157 from Dev, 668 from Esha
+  total       884 - 649 + 896 - 157 + 668 = 1642
+  read out    A 1839, B 1642, C -1488, D -691, E -1155
+  sum         1839 + 1642 - 1488 - 691 - 1155 = 147
+  average     147 / 5 = 29.4
+  has seen    own 31; slips -649, 896, -157, 668; totals 1839, 1642, -1488, -691, -1155
+
+Chitra (C) on 127.0.0.1:7502
+  own number  27
+  slips       -126 + 896 - 717 - 476 + 450 = 27
+  keeps       450
+  sends       -126 to Ananya, 896 to Bhuvan, -717 to Dev, -476 to Esha
+  receives    -586 from Ananya, -350 from Bhuvan, -752 from Dev, -250 from Esha
+  total       450 - 586 - 350 - 752 - 250 = -1488
+  read out    A 1839, B 1642, C -1488, D -691, E -1155
+  sum         1839 + 1642 - 1488 - 691 - 1155 = 147
+  average     147 / 5 = 29.4
+  has seen    own 27; slips -586, -350, -752, -250; totals 1839, 1642, -1488, -691, -1155
+
+Dev (D) on 127.0.0.1:7503
+  own number  34
+  slips       -111 - 157 - 752 + 968 + 86 = 34
+  keeps       86
+  sends       -111 to Ananya, -157 to Bhuvan, -752 to Chitra, 968 to Esha
+  receives    695 from Ananya, 26 from Bhuvan, -717 from Chitra, -781 from Esha
+  total       86 + 695 + 26 - 717 - 781 = -691
+  read out    A 1839, B 1642, C -1488, D -691, E -1155
+  sum         1839 + 1642 - 1488 - 691 - 1155 = 147
+  average     147 / 5 = 29.4
+  has seen    own 34; slips 695, 26, -717, -781; totals 1839, 1642, -1488, -691, -1155
+
+Esha (E) on 127.0.0.1:7504
+  own number  26
+  slips       934 + 668 - 250 - 781 - 545 = 26
+  keeps       -545
+  sends       934 to Ananya, 668 to Bhuvan, -250 to Chitra, -781 to Dev
+  receives    -194 from Ananya, -908 from Bhuvan, -476 from Chitra, 968 from Dev
+  total       -545 - 194 - 908 - 476 + 968 = -1155
+  read out    A 1839, B 1642, C -1488, D -691, E -1155
+  sum         1839 + 1642 - 1488 - 691 - 1155 = 147
+  average     147 / 5 = 29.4
+  has seen    own 26; slips -194, -908, -476, 968; totals 1839, 1642, -1488, -691, -1155
+$ cargo run -q --release -- slips 67 81 --seed 5
+$ sed -n /^Bhuvan/,$p
+$ diff - ch01-slips/spot.txt
+spot.txt matches
+$ echo spot.txt matches
+$ cargo test -q
+$ grep -E ^test result
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+$ ss+ grep :750[0-9] 
+ -ltn
+$ echo nothing listens on 7500-7509nothing listens on 7500-7509
+

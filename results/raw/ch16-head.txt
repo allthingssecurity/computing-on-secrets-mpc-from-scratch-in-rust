@@ -1,0 +1,27 @@
+# cargo run -q --release -- head --seed 20261216
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Pallavi knows x with x · x = 4 on the 11-hour clock; Vikram sees only the 4
+up to 20 rounds; Pallavi's coins from seed 20261216, Vikram's from 20261217
+
+round 1, in full
+  pieces of x     A 8, B 8, C 4  (they add up to 9)
+  random numbers  A 10, B 8, C 6
+  results         A 7, B 9, C 10  (they add up to 4)
+  seal of Ananya  488ff9c8...
+  seal of Bhuvan  129366b1...
+  seal of Chitra  92943aa9...
+  Vikram picks    Ananya and Bhuvan
+  opens Ananya    piece 8, random 10, result 7, salt 8bbe98dd...
+  opens Bhuvan    piece 8, random 8, result 9, salt 6c0657d4...
+  Ananya again    8·8 + 2·8·8 + 10 - 8 = 7
+  Vikram checks   both seals, Ananya's result, the sum 4: all pass
+
+  round   2  opens Ananya and Bhuvan: all pass
+  round   3  opens Chitra and Ananya: all pass
+  round   4  opens Ananya and Bhuvan: all pass
+  round   5  opens Chitra and Ananya: all pass
+  round   6  opens Ananya and Bhuvan: all pass
+  ...
+  round  20  opens Bhuvan and Chitra: all pass
+Vikram accepts after 20 rounds: 4020 bytes, 201 per round
+a Pallavi who did not know x would pass all 20 with chance (2/3)^20, 1 in 3325
