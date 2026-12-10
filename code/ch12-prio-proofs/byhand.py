@@ -144,6 +144,13 @@ for z in allowed:
 for z in (1, P - 1):
     say("12.6", f"  (the client's spot {z}: u × w = {at(lu, z) * at(lw, z) % P}, "
         f"forged g = {at(fg, z)}: drawn in figure 12.4, never picked)")
+for z in (3, 4):
+    uz, wz = at(lu, z), at(lw, z)
+    say("12.6", f"by hand at {z}: u = {lu[0]} + {lu[1]} × {z} = "
+        f"{mod_step(lu[0] + lu[1] * z)}; w = {lw[0]} + {lw[1]} × {z} = "
+        f"{mod_step(lw[0] + lw[1] * z)}; true bend {uz} × {wz} = "
+        f"{mod_step(uz * wz)}; Lalit's {fg[0]} + {fg[1]} × {z} + {fg[2]} × "
+        f"{z * z} = {mod_step(fg[0] + fg[1] * z + fg[2] * z * z)}")
 say("12.6", f"passes at {sum(passes)} of {len(allowed)} spots: "
     f"{[z for z, o in zip(allowed, passes) if o]}")
 for p, name in ((11, "11"), (13, "13"), (101, "101"), (F64, "Field64")):

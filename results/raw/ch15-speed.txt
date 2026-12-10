@@ -1,0 +1,11 @@
+# cargo run -q --release -- dap-speed --runs 1001
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+one report, 1001 runs each, in one process (--release), median (min to max)
+  diabetes  a report 232 bytes
+            Client    179.1 µs (170.5 to 534.3)
+            Leader     57.4 µs (56.0 to 85.1)
+            Helper     57.5 µs (56.3 to 73.8)
+  sugar     a report 512 bytes
+            Client    204.0 µs (202.3 to 236.1)
+            Leader    147.5 µs (135.5 to 233.7)
+            Helper    141.0 µs (128.0 to 169.2)

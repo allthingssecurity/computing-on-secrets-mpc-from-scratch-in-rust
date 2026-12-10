@@ -1,0 +1,24 @@
+# cargo test -p huddle --release --lib -- gcm hkdf x25519 --test-threads 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 20 tests
+test gcm::tests::open_refuses_any_change ... ok
+test gcm::tests::test_case_1_empty ... ok
+test gcm::tests::test_case_2_one_block ... ok
+test gcm::tests::test_case_3_four_blocks ... ok
+test gcm::tests::test_case_4_with_aad ... ok
+test gcm::tests::the_128_bit_clock ... ok
+test gcm::tests::tiny_clock ... ok
+test gcm::tests::tiny_clock_reused_mask ... ok
+test hkdf::tests::rfc4231_cases ... ok
+test hkdf::tests::rfc5869_test_case_1 ... ok
+test hkdf::tests::rfc5869_test_case_2 ... ok
+test hkdf::tests::rfc5869_test_case_3 ... ok
+test x25519::tests::clamping ... ok
+test x25519::tests::field_arithmetic ... ok
+test x25519::tests::rfc7748_5_2 ... ok
+test x25519::tests::rfc7748_5_2_a_million ... ignored, a million X25519s: cargo test --release -- --ignored
+test x25519::tests::rfc7748_5_2_iterated ... ok
+test x25519::tests::rfc7748_6_1 ... ok
+test x25519::tests::two_to_the_255_is_19 ... ok
+test x25519::tests::zero_is_refused ... ok
+test result: ok. 19 passed; 0 failed; 1 ignored; 0 measured; 148 filtered out; finished in 0.04s

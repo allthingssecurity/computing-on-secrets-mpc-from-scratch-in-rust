@@ -80,6 +80,6 @@
 §13.11 a million votes at 9.5 µs each: 9.5 s for one server's first step
 §13.yourturn 1. 6d cf c8 78 dd 3e ac ab read backwards: 0xabac3edd78c8cf6d = 12370331397415030637, below p: True
 §13.yourturn 1. read the wrong way: 0x6dcfc878dd3eacab = 7912763491746753707
-§13.yourturn 2. Count 12 00 00 00 00 01 00 01, Sum 12 00 00 00 00 02 00 01: byte(s) [5] differ
+§13.yourturn 2. Count 12 00 00 00 00 01 00 01, Sum 12 00 00 00 00 02 00 01: byte(s) [6] differ, counting from 1
 §13.yourturn 3. 4 × 16 = 64, 11 × 16 = 176, blind 32: 272
 §13.yourturn 4. one helper piece h = 12345678901234567: Leader pieces 18434398390513349755 and 18434398390513349754, difference 1

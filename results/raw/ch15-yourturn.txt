@@ -1,0 +1,14 @@
+# cargo run -q --release --example ch15_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your age bands: the three hospitals' November
+  1272 reports, 0 rejected, 1272 counted
+  the task  Count
+  answer    [0]
+  in clear  [385, 344, 265, 278]
+not yet: the answer is not the four counts in the clear
+The book's age bands: the three hospitals' November
+  1272 reports, 0 rejected, 1272 counted
+  the task  Histogram { length: 4, chunk: 2 }
+  answer    [385, 344, 265, 278]
+  in clear  [385, 344, 265, 278]
+right: 18-39, 40-59, 60-74 and 75+ hold [385, 344, 265, 278]

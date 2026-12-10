@@ -1,0 +1,74 @@
+# cargo run -q --release -- dap --lalit (random from the OS)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Three hospitals, one month, DAP-shaped, on 127.0.0.1
+roles from draft-ietf-ppm-dap-21, Prio3 from draft-irtf-cfrg-vdaf-22
+the patients: synthetic, seed 20261215; keys and coins: random from the OS
+Ananya's server is the Leader (7500), Chitra's the Helper (7502)
+task diabetes Prio3Count, at least 100 reports a batch
+task sugar    Prio3Sum, 0 to 511, at least 100 reports a batch
+
+Dr Seema, the Collector
+  public key  117ec16aabb476b9... (32 bytes), given to both servers
+
+The Clients
+  Pune        418 patients: 836 reports, 2 tasks
+              asked the Leader and the Helper for their keys
+              a report is 232 bytes (diabetes), 512 (sugar)
+              uploaded 311066 bytes to the Leader in 218 ms
+  Chennai     563 patients: 1126 reports, 2 tasks
+              asked the Leader and the Helper for their keys
+              a report is 232 bytes (diabetes), 512 (sugar)
+              uploaded 418946 bytes to the Leader in 294 ms
+  Hyderabad   291 patients: 582 reports, 2 tasks
+              asked the Leader and the Helper for their keys
+              a report is 232 bytes (diabetes), 512 (sugar)
+              uploaded 216578 bytes to the Leader in 151 ms
+  Lalit's     1 diabetes report, 12 November, 1 added to the Leader's piece
+              report id 6a4f754f66a491a19736c26306d3c3d6
+
+Ananya's server, the Leader (A), 127.0.0.1:7500
+  keys        its public key to 4 Clients
+  uploads     2545 reports from 4 Clients, 946859 bytes
+  sealed      2545 Helper shares held; its own key opens 0
+  job 1       diabetes: 1273 reports, 1272 valid, 1 rejected
+              6a4f754f66a491a19736c26306d3c3d6: vdaf_verify_error
+  job 2       sugar: 1272 reports, 1272 valid, 0 rejected
+  to Helper   394592 bytes for 2 jobs, in 521 ms
+  collect 1   diabetes, 30 November 2026
+              refused: invalidBatchSize, 37 reports, at least 100
+  collect 2   diabetes, 1 to 30 November 2026
+              1272 reports, both shares sealed to Dr Seema
+  collect 3   diabetes, 1 to 30 November 2026
+              refused: batchOverlap, already collected
+  collect 4   sugar, 1 to 30 November 2026
+              1272 reports, both shares sealed to Dr Seema
+  all told    sent 394679 bytes to the Helper, 397 to Dr Seema
+
+Chitra's server, the Helper (C), 127.0.0.1:7502
+  keys        its public key to 4 of 4 Clients
+  verify key  32 bytes, from the Leader with its hello
+  job 1       diabetes: opened its shares, 1272 valid
+  job 2       sugar: opened its shares, 1272 valid
+  agg share   diabetes: sealed to Dr Seema, 24 bytes
+  agg share   sugar: sealed to Dr Seema, 24 bytes
+  all told    sent 48502 bytes to the Leader
+
+Dr Seema, the Collector
+  asks        diabetes, 30 November 2026
+  answer      refused: invalidBatchSize, 37 reports, at least 100
+  asks        diabetes, 1 to 30 November 2026
+  opened      both sealed shares: 1272 reports, 1 to 30 November 2026
+  Leader's    8625521278248972380
+  Helper's    9821222791165612182
+  answer      241 with diabetes
+  asks        diabetes, 1 to 30 November 2026
+  answer      refused: batchOverlap, already collected
+  asks        sugar, 1 to 30 November 2026
+  opened      both sealed shares: 1272 reports, 1 to 30 November 2026
+  Leader's    12992685545722901832
+  Helper's    5454058523691832203
+  answer      fasting blood sugar adds up to 149714 mg/dL
+  average     149714 / 1272 = 117.7 mg/dL
+
+in the clear, the same patients: 1272, 241 with diabetes,
+  sugar 149714, 37 on 30 November

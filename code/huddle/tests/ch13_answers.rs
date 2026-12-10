@@ -26,7 +26,9 @@ fn exercise_2_the_dst_bytes_that_change() {
     let differ: Vec<usize> = (0..c.len()).filter(|&i| c[i] != s[i]).collect();
     assert_eq!(differ, vec![5]);
     assert_eq!((c[5], s[5]), (1, 2));
-    assert!(ANSWERS.contains("byte 5"));
+    // Index 5, counted from 0, is byte 6 counted from 1, as the chapter's
+    // table and the answer count.
+    assert!(ANSWERS.contains("byte 6"));
 }
 
 #[test]

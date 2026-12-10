@@ -1,0 +1,15 @@
+# cargo test -p huddle --release --lib -- dap hpke --nocapture --test-threads 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 11 tests
+test dap::tests::a_bad_report_is_rejected_and_a_replay_too ... ok
+test dap::tests::a_batch_below_the_minimum_is_refused ... ok
+test dap::tests::a_changed_day_cannot_be_opened ... ok
+test dap::tests::a_report_survives_its_bytes ... ok
+test dap::tests::same_answer_as_plain_on_random_months ... 40 random months: 19 answered, 21 refused
+test dap::tests::the_first_of_november_2026 ... ok
+test dap::tests::the_helper_refuses_a_count_that_differs ... ok
+test dap::tests::the_leader_cannot_open_the_helpers_share ... ok
+test hpke::tests::only_the_receiver_opens_and_nothing_may_change ... ok
+test hpke::tests::rfc9180_a_1_1_keys ... ok
+test hpke::tests::rfc9180_a_1_1_seal_and_open ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.48s

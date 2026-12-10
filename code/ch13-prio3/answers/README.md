@@ -27,12 +27,12 @@ would add up nonsense.
 
 For the measurement share (usage 1) and an empty context:
 
-    byte     0   1   2  3  4  5   6  7
+    byte     1   2   3  4  5  6   7  8
     Count   12  00  00 00 00 01  00 01
     Sum     12  00  00 00 00 02  00 01
 
-Only byte 5 changes: the last byte of the algorithm id, 1 for Prio3Count
-and 2 for Prio3Sum. The version (0x12 = 18), the class (0) and the usage
+Only byte 6 changes (counting from 1, as section 13.6's table does): the
+last byte of the algorithm id, 1 for Prio3Count and 2 for Prio3Sum. The version (0x12 = 18), the class (0) and the usage
 (00 01) are the same. Because the id sits inside every stretch, a Count
 seed and a Sum seed never stretch into the same bytes, even when the seed
 is the same.

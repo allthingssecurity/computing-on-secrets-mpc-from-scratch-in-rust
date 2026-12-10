@@ -9,7 +9,8 @@
 //! and `cut-and-choose`; chapter 12 adds `huddle prio`, `prio-speed` and
 //! `prio-trials`; chapter 13 adds `huddle turboshake`, `vdaf-vectors`,
 //! `prio3-walk`, `prio3` and `prio3-speed`; chapter 14 adds `huddle
-//! auction` and `auction-speed`.
+//! auction` and `auction-speed`; chapter 15 adds `huddle dap` and
+//! `dap-speed`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -166,6 +167,12 @@ const USAGE: &str = "usage:
       7502, Malini and the bid box (huddle auction --help for more)
   huddle auction-speed [--runs N]
       the whole auction N times, timed
+  huddle dap [--seed S] [--min-batch N] [--lalit]
+      three hospitals' month, DAP-shaped: a Client per hospital, the
+      Leader (7500), the Helper (7502) and the Collector as processes;
+      --lalit adds a Client whose one report counts twice
+  huddle dap-speed [--runs N]
+      one report's costs for a Client, the Leader and the Helper, timed
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -297,6 +304,8 @@ fn main() -> ExitCode {
         Some("prio3-speed") => huddle::prio3_cmd::speed_command(&args[1..]),
         Some("auction") => huddle::auction_cmd::auction_command(&args[1..]),
         Some("auction-speed") => huddle::auction_cmd::speed_command(&args[1..]),
+        Some("dap") => huddle::dap_cmd::dap_command(&args[1..]),
+        Some("dap-speed") => huddle::dap_cmd::speed_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

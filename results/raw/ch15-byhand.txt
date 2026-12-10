@@ -1,0 +1,44 @@
+# python3 code/ch15-hospitals/byhand.py --answers (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§15.1 418 + 563 + 291 = 1,272 patients in November
+§15.1 Pune, 30 November: 9 patients, 1 with diabetes
+§15.3 reports on 30 November: 37 < 100, refused
+§15.3 with diabetes, 1 to 29 November: 237; 1 to 30: 241; so 30 November: 241 - 237 = 4
+§15.4 the walk of 2 on 23: 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1
+§15.4 Chitra's secret 5: public 2^5 = 32 = 1 × 23 + 9, so 9
+§15.4 the hospital's fresh secret 7: enc = 2^7 = 128 = 5 × 23 + 13, so 13
+§15.4 the hospital: 9^7: 9 × 9 = 81 = 3 × 23 + 12, so 12; 12 × 9 = 108 = 4 × 23 + 16, so 16; 16 × 9 = 144 = 6 × 23 + 6, so 6; 6 × 9 = 54 = 2 × 23 + 8, so 8; 8 × 9 = 72 = 3 × 23 + 3, so 3; 3 × 9 = 27 = 1 × 23 + 4, so 4
+§15.4 Chitra: 13^5: 13 × 13 = 169 = 7 × 23 + 8, so 8; 8 × 13 = 104 = 4 × 23 + 12, so 12; 12 × 13 = 156 = 6 × 23 + 18, so 18; 18 × 13 = 234 = 10 × 23 + 4, so 4
+§15.4 both reach 2^(5 × 7) = 2^35 = 2^(3 × 11 + 2) = 2^2 = 4
+§15.4 sealed: 15 + 4 = 19; Chitra opens: 19 - 4 = 15
+§15.4 the Leader walks for 13: step 7 (of 11 hours on the walk)
+§15.5 metadata: id 16 + time 8 + extensions 2 = 26
+§15.5 the Leader's sealed share: 1 + 2 + 32 + 4 + (2 + 4 + 48) + 16 = 109
+§15.5 the Helper's sealed share: 1 + 2 + 32 + 4 + (2 + 4 + 32) + 16 = 93
+§15.5 a diabetes report: 26 + 4 + 109 + 93 = 232
+§15.5 a sugar report: Leader's share (9 + 32) × 8 = 328; sealed 389; 26 + 4 + 389 + 93 = 512
+§15.5 each seal adds 1 + 2 + 32 + 4 + 16 + 2 + 4 = 61 bytes; two seals 122
+§15.5 chapter 13's vote: (16 + 48) + (16 + 32) = 112 bytes; now 232
+§15.6 a patient: 232 + 512 = 744 bytes
+§15.6 Pune: 418 × 744 = 310,992, + 2 × (32 + 5) = 311,066 bytes
+§15.6 Chennai: 563 × 744 = 418,872, + 2 × (32 + 5) = 418,946 bytes
+§15.6 Hyderabad: 291 × 744 = 216,504, + 2 × (32 + 5) = 216,578 bytes
+§15.6 Lalit: 232 + 32 + 5 = 269
+§15.6 uploads: 311,066 + 418,946 + 216,578 + 269 = 946,859 bytes, 2,545 reports
+§15.6 to the Helper per report: 26 + 4 + 93 + 4 + 32 = 159 (diabetes); 26 + 4 + 93 + 4 + 24 = 151 (sugar)
+§15.6 1,273 × 159 + 38 + 1,272 × 151 + 38 + 37 = 394,592 bytes
+§15.6 the sugar shares: 15,552,936,609,616,248,885 + 2,893,807,459,798,485,150 = 18,446,744,069,414,734,035 = p + 149,714
+§15.6 in the clear: 1,272 patients, 241 with diabetes, sugar 149,714 mg/dL
+§15.6 average: 149,714 / 1,272 = 117.70, so 117.7 mg/dL
+§15.6 in your head: 1,272 × 100 = 127,200 and 1,272 × 120 = 152,640, so the average is a little under 120
+§15.6 diabetes: 241 of 1,272 = 18.9%
+§15.6 the Leader, a million diabetes reports: 1,000,000 × 57.4 µs = 57.4 s
+§15.6 a Client's diabetes report against chapter 13's split: 179.1 / 8.5 = 21.1
+§15.6 the Leader's step against chapter 13's: 57.4 - 9.5 = 47.9 µs for opening its share
+§15.7 from the OS: 12,992,685,545,722,901,832 + 5,454,058,523,691,832,203 = 18,446,744,069,414,734,035, the same as the seeded run's: p + 149,714
+§15.10 1. diabetes: 3587489620358752541 + 14859254449055832021 = 18446744069414584562 = p + 241
+§15.10 1. 15552936609616248885 + 2893807459798485150 = 18446744069414734035 = p + 149714; 149714 / 1272 = 117.70, 117.7 mg/dL
+§15.10 2. average 150 of two, Lalit's own 110: 2 × 150 - 110 = 190
+§15.10 3. age bands 18-39, 40-59, 60-74, 75+: [385, 344, 265, 278], 385 + 344 + 265 + 278 = 1,272
+§15.11 Lalit's padding: 99 fake reports of 100 + 1 real = 100 reports, enough
+§15.11 the sum 10,112 - 99 × 100 = 10,112 - 9,900 = 212
