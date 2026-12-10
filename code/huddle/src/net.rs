@@ -1,0 +1,148 @@
+//! Messages between the friends' processes: a few bytes over TCP, on this
+//! machine only (127.0.0.1).
+
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::thread;
+use std::time::{Duration, Instant};
+
+/// What a message carries: a slip, or a total read out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Slip = 1,
+    Total = 2,
+}
+
+impl Kind {
+    pub fn name(self) -> &'static str {
+        match self {
+            Kind::Slip => "slip",
+            Kind::Total => "total",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Message {
+    pub kind: Kind,
+    /// Who sent it: 0 is Ananya (A), 1 is Bhuvan (B), 2 is Chitra (C), ...
+    pub from: u8,
+    pub value: i64,
+}
+
+impl Message {
+    /// The bytes on the wire: their count (4 bytes, always 10), then the
+    /// kind (1 byte), the sender (1 byte) and the value (8 bytes), every
+    /// number written biggest byte first.
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let mut b = 10u32.to_be_bytes().to_vec();
+        b.push(self.kind as u8);
+        b.push(self.from);
+        b.extend_from_slice(&self.value.to_be_bytes());
+        b
+    }
+
+    /// Reads the 10 bytes after the count; says what was wrong, if anything.
+    pub fn from_bytes(b: &[u8]) -> Result<Message, String> {
+        if b.len() != 10 {
+            return Err(format!("a message is 10 bytes, not {}", b.len()));
+        }
+        let kind = match b[0] {
+            1 => Kind::Slip,
+            2 => Kind::Total,
+            k => return Err(format!("unknown message kind {k}")),
+        };
+        let value = i64::from_be_bytes(b[2..10].try_into().unwrap());
+        Ok(Message {
+            kind,
+            from: b[1],
+            value,
+        })
+    }
+}
+
+/// How long a friend waits for the others before giving up.
+pub const PATIENCE: Duration = Duration::from_secs(10);
+
+/// Sends one message to the friend listening on `port`, on a connection of
+/// its own. The friend may not be listening yet (the processes start at
+/// slightly different moments), so it tries again until PATIENCE runs out.
+pub fn send(port: u16, msg: &Message) -> Result<(), String> {
+    let start = Instant::now();
+    loop {
+        match TcpStream::connect(("127.0.0.1", port)) {
+            Ok(mut s) => {
+                return s
+                    .write_all(&msg.to_bytes())
+                    .map_err(|e| format!("sending to port {port}: {e}"));
+            }
+            Err(e) if start.elapsed() > PATIENCE => {
+                return Err(format!("nobody answers on port {port}: {e}"));
+            }
+            Err(_) => thread::sleep(Duration::from_millis(20)),
+        }
+    }
+}
+
+/// Waits for the next message on the listener (one per connection).
+pub fn receive(listener: &TcpListener) -> Result<Message, String> {
+    let start = Instant::now();
+    listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+    let mut s = loop {
+        match listener.accept() {
+            Ok((s, _)) => break s,
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                if start.elapsed() > PATIENCE {
+                    return Err(format!(
+                        "waited {} s for a message",
+                        PATIENCE.as_secs()
+                    ));
+                }
+                thread::sleep(Duration::from_millis(5));
+            }
+            Err(e) => return Err(e.to_string()),
+        }
+    };
+    s.set_nonblocking(false).map_err(|e| e.to_string())?;
+    s.set_read_timeout(Some(PATIENCE))
+        .map_err(|e| e.to_string())?;
+    let mut len = [0u8; 4];
+    s.read_exact(&mut len).map_err(|e| e.to_string())?;
+    let len = u32::from_be_bytes(len);
+    if len != 10 {
+        return Err(format!("a message says it is {len} bytes; ours are 10"));
+    }
+    let mut body = [0u8; 10];
+    s.read_exact(&mut body).map_err(|e| e.to_string())?;
+    Message::from_bytes(&body)
+}
+
+/// The bytes of a message in hexadecimal, for `--log`.
+pub fn hex(bytes: &[u8]) -> String {
+    let h: Vec<String> = bytes.iter().map(|b| format!("{b:02x}")).collect();
+    h.join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_message_round_trips() {
+        let m = Message {
+            kind: Kind::Slip,
+            from: 0,
+            value: -112,
+        };
+        let b = m.to_bytes();
+        assert_eq!(b.len(), 14);
+        assert_eq!(hex(&b), "00 00 00 0a 01 00 ff ff ff ff ff ff ff 90");
+        assert_eq!(Message::from_bytes(&b[4..]), Ok(m));
+    }
+
+    #[test]
+    fn bad_bytes_are_an_error_not_a_crash() {
+        assert!(Message::from_bytes(&[1, 0]).is_err());
+        assert!(Message::from_bytes(&[9; 10]).is_err());
+    }
+}

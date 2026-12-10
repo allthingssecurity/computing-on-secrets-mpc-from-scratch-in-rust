@@ -1,0 +1,14 @@
+# cargo run -q --release --example ch01_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your totals
+  not yet: 0 totals, one per friend wanted
+
+The book's answer
+  Ananya reads out -775
+  Bhuvan reads out -94
+  Chitra reads out -1589
+  Dev    reads out 1246
+  Esha   reads out 1359
+  average 147 / 5 = 29.4
+  right: the average of the ages, and no age read out
+

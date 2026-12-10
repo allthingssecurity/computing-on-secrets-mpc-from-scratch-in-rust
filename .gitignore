@@ -1,0 +1,16 @@
+# build outputs and local environments
+target/
+.venv/
+__pycache__/
+.DS_Store
+# downloads and scratch files made by the lab and the chapter scripts
+# (rebuilt on demand)
+code/lab/cache/
+code/lab/out/
+# the Bristol Fashion circuits: no licence, so downloaded and hash-checked,
+# never committed
+code/lab/circuits/
+# the CFRG VDAF repository (test vectors and Python reference) at its pinned
+# commit, and the reference's own venv
+code/lab/vdaf/
+code/lab/vdaf-venv/

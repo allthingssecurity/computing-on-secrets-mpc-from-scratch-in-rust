@@ -1,0 +1,40 @@
+# cargo run -q --release -- slips 92 78 88 --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+random slips from -1000 to 1000, seed 20261210
+
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  slips       -104 + 230 - 34 = 92
+  keeps       -34
+  sends       -104 to Bhuvan, 230 to Chitra
+  receives    -780 from Bhuvan, -242 from Chitra
+  total       -34 - 780 - 242 = -1056
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 92; slips -780, -242; totals -1056, 1066, 248
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  78
+  slips       -780 - 629 + 1487 = 78
+  keeps       1487
+  sends       -780 to Ananya, -629 to Chitra
+  receives    -104 from Ananya, -317 from Chitra
+  total       1487 - 104 - 317 = 1066
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 78; slips -104, -317; totals -1056, 1066, 248
+
+Chitra (C) on 127.0.0.1:7502
+  own number  88
+  slips       -242 - 317 + 647 = 88
+  keeps       647
+  sends       -242 to Ananya, -317 to Bhuvan
+  receives    230 from Ananya, -629 from Bhuvan
+  total       647 + 230 - 629 = 248
+  read out    A -1056, B 1066, C 248
+  sum         -1056 + 1066 + 248 = 258
+  average     258 / 3 = 86
+  has seen    own 88; slips 230, -629; totals -1056, 1066, 248

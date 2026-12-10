@@ -1,0 +1,95 @@
+# lab probe, 2026-12-10T15:21Z
+
+## machine
+uname:    Darwin 27.2.0 arm64
+macOS:    27.2.1 (Apple M4 Pro, 12 cores)
+rustc:    rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo:    cargo 1.100.1 (3acc79c0c 2026-11-05)
+python3:  Python 3.15.2 (~/homebrew/bin/python3)
+git:      git version 2.54.0 (Apple Git-157)
+curl:     curl 8.7.1
+limactl:  limactl version 2.2.0
+
+## pins (code/lab/env.sh)
+RUST=1.100.1  PRIO_VERSION=0.18.1  PYCRYPTODOMEX_VERSION=3.23.0
+VDAF_VECTORS_COMMIT=888e4b127b5ba453a010c522c49a178941064919
+VDAF_COMMIT=e1d1e1c3854a34589c0c2d9b899a48533cac9004 (draft-irtf-cfrg-vdaf-22)
+VDAF_VECTORS_MANIFEST_SHA256=23765c60183499a2413a4d721bcef0004e040dd8639b536e459f1e188048396d
+RFC9861_SHA256=ce6d2bc42c4f69e435fec1c3f237e100181c35c188fc672736c92d764e65899d
+SWANKY_COMMIT=753061ec30811bc318b0a93b0cead1f21dc6a2fe (optional)
+MPSPDZ_URL=https://github.com/data61/MP-SPDZ/releases/download/v0.4.4/mp-spdz-0.4.4.tar.xz (optional, not downloaded)
+MPSPDZ_SHA256=73d6473526101b4433999fc4f7521fdfdc53ddf018e5f64480518d6293f62760
+
+## setup.sh (every check it makes)
+setup: ok      code/lab/vdaf at draft-irtf-cfrg-vdaf-22 (e1d1e1c3854a345...)
+setup: ok      test_vec/: same as 888e4b127b5ba45..., 35 files, every sha256 checked
+setup: ok      code/lab/vdaf-venv: Python 3.15.2, pycryptodomex 3.23.0
+setup: test    the VDAF reference's unit tests
+setup: ok      Ran 88 tests in 1.754s (OK)
+setup: ok      code/lab/circuits/aes_128.txt (sha256 40423a0cdaf5d4d...)
+setup: ok      code/lab/circuits/sha256.txt (sha256 bd0a91bb7e97bb6...)
+setup: ok      code/lab/circuits/adder64.txt (sha256 2af215910deb166...)
+setup: ok      code/lab/circuits/sub64.txt (sha256 101ddefa1df1d65...)
+setup: ok      code/lab/circuits/mult64.txt (sha256 f8de307ac237572...)
+setup: ok      code/lab/circuits/zero_equal.txt (sha256 e942f8054c30b3b...)
+setup: ok      code/lab/circuits/comparator_32bit_unsigned_lt.txt (sha256 0d2e8e466adb525...)
+aes_128.txt: Bristol Fashion, inputs 128,128 -> 128, AND 6,400 XOR 28,176 INV 2,087, AND depth 60
+  FIPS-197 C.1: key 000102..0f, plaintext 00112233..ff -> 69c4e0d86a7b0430d8cdb78070b4c55a  OK
+sha256.txt: Bristol Fashion, inputs 512,256 -> 256, AND 22,573 XOR 110,644 INV 1,856, AND depth 1607
+  compression("abc" padded, IV) = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  OK
+adder64.txt: Bristol Fashion, inputs 64,64 -> 64, AND 63 XOR 313, AND depth 63
+  0xdeadbeef12345678 + 0xfedcba987654321 mod 2^64 = 0xee9b8a9899999999  OK
+  0xcb20 + 0xee48 mod 2^64 = 0x1b968  OK
+  0xffffffffffffffff + 0x1 mod 2^64 = 0x0  OK
+  0x0 + 0x1 mod 2^64 = 0x1  OK
+sub64.txt: Bristol Fashion, inputs 64,64 -> 64, AND 63 XOR 313 INV 63, AND depth 63
+  0xdeadbeef12345678 - 0xfedcba987654321 mod 2^64 = 0xcebff3458acf1357  OK
+  0xcb20 - 0xee48 mod 2^64 = 0xffffffffffffdcd8  OK
+  0xffffffffffffffff - 0x1 mod 2^64 = 0xfffffffffffffffe  OK
+  0x0 - 0x1 mod 2^64 = 0xffffffffffffffff  OK
+mult64.txt: Bristol Fashion, inputs 64,64 -> 64, AND 4,033 XOR 9,642, AND depth 63
+  0xdeadbeef12345678 * 0xfedcba987654321 mod 2^64 = 0x2e80340c70b88d78  OK
+  0xcb20 * 0xee48 mod 2^64 = 0xbd10e100  OK
+  0xffffffffffffffff * 0x1 mod 2^64 = 0xffffffffffffffff  OK
+  0x0 * 0x1 mod 2^64 = 0x0  OK
+zero_equal.txt: Bristol Fashion, inputs 64 -> 1, AND 63 INV 64, AND depth 6
+  0x0 == 0 -> 1  OK
+  0x1 == 0 -> 0  OK
+  0x8000000000000000 == 0 -> 0  OK
+  0xffffffffffffffff == 0 -> 0  OK
+comparator_32bit_unsigned_lt.txt: old Bristol Format, inputs 32,32 -> 1, AND 150 INV 150, AND depth 22
+  a < b, unsigned 32-bit, on 205 pairs (52000 < 61000 first): 205 right  OK
+bristol.py: 7 circuits, every answer right
+setup: ok      code/lab/cache/rfc9861.txt (sha256 ce6d2bc42c4f69e...)
+setup: ok      code/lab/rfc9861-turboshake.txt: 31 vectors, the same as the RFC's section 5
+setup: test    code/referee: prio 0.18.1 smoke test (niced, 2 jobs)
+
+running 2 tests
+prio 0.18.1: Prio3Count, 2 aggregators, [yes, no, yes] -> 2
+.prio 0.18.1: its 35 vector files are byte-identical to the lab's test_vec/
+.
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+setup: done:  32M in code/lab
+(setup.sh took 3 s)
+
+## the VDAF clone
+HEAD: e1d1e1c3854a34589c0c2d9b899a48533cac9004 2026-08-14 Address preliminary shepherd comments
+test_vec/ at 888e4b127b5ba453a010c522c49a178941064919: 2025-12-12 Add test vector for Prio3 with a degree 3 gadget (#600)
+reference venv: Python 3.15.2, pycryptodomex 3.23.0
+Field64.MODULUS = 18446744069414584321 = 2^64 - 2^32 + 1: True
+Field128.MODULUS = 340282366920938462946865773367900766209
+Prio3Count_0.json sha256: 0701925266d136d90df37dc7e447d91c885ecf2e26ba62ec98811283fd56a4d3 (env.sh: 0701925266d136d90df37dc7e447d91c885ecf2e26ba62ec98811283fd56a4d3)
+
+## TurboSHAKE: the RFC 9861 extract recomputed with pycryptodomex
+rfc9861.py: 31 of 31 TurboSHAKE vectors agree with pycryptodomex
+
+## party ports 7500-7509 on 127.0.0.1
+free: nothing listens on 7500-7509
+
+## disk
+ 32M	code/lab
+1.6M	code/lab/vdaf
+ 25M	code/lab/vdaf-venv
+4.6M	code/lab/circuits
+136M	code/target/referee

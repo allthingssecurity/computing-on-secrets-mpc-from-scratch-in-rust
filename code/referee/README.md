@@ -1,0 +1,41 @@
+# The referee
+
+Tests that check huddle against **divviup's `prio` crate** (libprio-rs, the
+Rust implementation of Prio3 that Divvi Up and Firefox's DAP aggregation run
+on), one test file per chapter that needs it (`tests/chNN_*.rs`). huddle and
+prio exchange only bytes and numbers (a report's shares, an aggregate, a
+verdict on a bad report), never shared Rust types.
+
+This is a separate cargo workspace on purpose: prio is a dev-dependency here
+and nowhere else, so building huddle never fetches it and no huddle build
+ever contains it (`sh code/tools/huddle-check.sh` checks that huddle depends
+on nothing but veil).
+
+The crate is pinned exactly, as research/facts.md (§2.3) recommends, and
+`Cargo.lock` holds its crates.io checksum:
+
+    prio = { version = "=0.18.1", features = ["test-util"] }
+
+For now there is one test file, the lab's smoke test (`tests/lab_smoke.rs`,
+run by `sh code/lab/setup.sh referee`): Prio3Count with two aggregators over
+yes, no, yes gives 2, and prio's own copy of the 35 vector files is
+byte-identical to the lab's (`VDAF_VECTORS`, commit 888e4b1). Chapter 13
+(Prio3, byte for byte) adds huddle as a path dependency and the first
+chapter tests.
+
+`PRIO_VERSION` in `code/lab/env.sh` names the same version. prio 0.18.1
+implements draft-irtf-cfrg-vdaf-18; its vendored test vectors are
+byte-identical to the CFRG vectors the book pins (commit 888e4b1). Licence:
+MPL-2.0 (the crate's field lists MPL-2.0 AND Apache-2.0 AND MIT). It is used
+as a referee only; its code is never copied into huddle.
+
+The main referee is not here: it is the CFRG VDAF test vectors themselves
+(JSON files, downloaded into `code/lab/vdaf/`), which huddle's own tests
+read. This crate is the second opinion.
+
+Build and run it into the project's ignored target folder:
+
+    cd code/referee
+    CARGO_TARGET_DIR=../target/referee nice -n 19 cargo test -j 2
+
+or `sh code/tools/huddle-check.sh --referee`.

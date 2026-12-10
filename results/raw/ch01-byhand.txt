@@ -1,0 +1,62 @@
+# python3 code/ch01-slips/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§1.1 salaries 92, 78, 88 (thousands of rupees a month)
+§1.1 92 + 78 = 170, 170 + 88 = 258
+§1.1 258 / 3 = 86
+§1.1 a lakh is 1,00,000 = 100,000; Ananya's 92,000 a month is 12 × 92,000 = 1,104,000 a year = 11,04,000, 11.04 lakh
+§1.2 Ananya 92: 92 - 40 = 52, 52 - 35 = 17, keeps 17
+§1.2 Bhuvan 78: 78 - 22 = 56, 56 - 25 = 31, keeps 31
+§1.2 Chitra 88: 88 - 51 = 37, 37 - 18 = 19, keeps 19
+§1.2 check: 17 + 40 = 57, 57 + 35 = 92
+§1.2 check: 22 + 31 = 53, 53 + 25 = 78
+§1.2 check: 51 + 18 = 69, 69 + 19 = 88
+§1.2 Ananya holds 17, 22, 51: 17 + 22 = 39, 39 + 51 = 90
+§1.2 Bhuvan holds 40, 31, 18: 40 + 31 = 71, 71 + 18 = 89
+§1.2 Chitra holds 35, 25, 19: 35 + 25 = 60, 60 + 19 = 79
+§1.2 totals read out: 90 + 89 = 179, 179 + 79 = 258
+§1.2 average 258 / 3 = 86
+§1.2 slips handed over: 3 friends × 2 slips = 6
+§1.2 Bhuvan's total 89 holds Ananya's 40: 89 - 40 = 49
+§1.2 Bhuvan: 86 - 78 = 8 below the average; Ananya: 92 - 86 = 6 above it
+§1.3 Chitra's slip to Ananya, 51: with positive slips, 51 + 18 + 19 = 88, so Chitra earns more than 51
+§1.3 what if Chitra had split 88 as 80 + 5 + 3: 80 + 5 = 85, 85 + 3 = 88; Bhuvan earns 78, and 80 > 78
+§1.3 negative slips allowed: 80 + 18 + (-10) = 88
+§1.3 a negative slip: 92 = 140 + (-83) + 35: 140 - 83 = 57, 57 + 35 = 92
+§1.3 the kept slip is the salary minus two random slips from -1000 to 1000, so it stays within 1,000 + 1,000 = 2,000 of the salary
+§1.4 two friends: 92 + 78 = 170, 170 / 2 = 85
+§1.4 Bhuvan: 2 × 85 = 170, 170 - 78 = 92
+§1.4 Ananya: 2 × 85 = 170, 170 - 92 = 78
+§1.4 three friends: 3 × 86 = 258
+§1.4 Ananya alone: 258 - 92 = 166, 166 / 2 = 83 (the others' average)
+§1.4 Ananya and Bhuvan together: 258 - 92 = 166, 166 - 78 = 88
+§1.7 Ananya: slips add to 92, holds add to -1056
+§1.7 Bhuvan: slips add to 78, holds add to 1066
+§1.7 Chitra: slips add to 88, holds add to 248
+§1.7 totals: -1056 + 1066 = 10, 10 + 248 = 258, / 3 = 86
+§1.7 messages: 3 × 2 = 6 slips, 3 × 2 = 6 totals, 12 in all
+§1.7 bytes: 4 + 1 + 1 + 8 = 14 a message, 12 × 14 = 168
+§1.7 hexadecimal counts in sixteens: 0a = 10, ff = 255
+§1.7 -104 as 8 bytes: ff ff ff ff ff ff ff 98
+§1.7 box: -1 is all ff; -104 is 103 steps below: 255 - 103 = 152 = 0x98; 9 × 16 = 144, 144 + 8 = 152
+§1.7 box: -1056 - (-780) = -276; her kept slip 92 - (-104) - 230 = -34 holds +104; -276 - 104 = -380
+§1.7 box: 92 + (-242) - 230 = -380
+§1.7 box: -380 - 2000 = -2380, -380 + 2000 = 1620, a window 4,000 wide
+§1.7 box: the answer gives 258 - 78 = 180 for Ananya and Chitra
+§1.7 box: slips from -10 to 10: the two differ by -20 to 20, a window 20 + 20 = 40 wide
+§1.8 run: -584 + 754 = 170, / 2 = 85
+§1.8 Bhuvan: 2 × 85 = 170, 170 - 78 = 92
+§1.8 largest i64: 2^63 - 1 = 9,223,372,036,854,775,807
+§1.8 two slips of 9,000,000,000,000,000,000: 18,000,000,000,000,000,000 > 9,223,372,036,854,775,807
+§1.9 3 × (3 - 1) = 3 × 2 = 6
+§1.9 10 × (10 - 1) = 10 × 9 = 90
+§1.9 103 × (103 - 1) = 103 × 102 = 10,506
+§1.10 Your turn: its answers print with --answers
+# python3 code/ch01-slips/byhand.py --answers | grep -F '§1.10 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§1.10 20 + 31 + 26 + 15 = 92
+§1.10 12 + 19 + 24 + 23 = 78
+§1.10 30 + 11 + 17 + 30 = 88
+§1.10 9 + 22 + 14 + 25 = 70
+§1.10 totals 71, 83, 81, 93: 71 + 83 + 81 + 93 = 328, / 4 = 82
+§1.10 spot the leak: -239 + 387 = 148, 148 - 81 = 67
+§1.10 ages: 29 + 31 + 27 + 34 + 26 = 147, 147 / 5 = 29.4

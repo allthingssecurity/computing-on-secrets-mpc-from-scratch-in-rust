@@ -1,0 +1,16 @@
+[package]
+name = "huddle"
+version = "0.1.0"
+description = "Computing on secrets (MPC) from scratch, for learning: never for real secrets"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# No cryptography crates, ever (WRITERS.md, huddle: the design). The only
+# dependency is the vendored veil, for random bytes from the OS (and, in
+# later chapters, SHA-256 and AES-128).
+# The prio crate is never a dependency of huddle: it lives only in the
+# referee's tests (../referee). code/tools/huddle-check.sh checks both rules.
+[dependencies]
+veil = { path = "../veil" }

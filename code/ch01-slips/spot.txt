@@ -1,0 +1,11 @@
+Bhuvan (B) on 127.0.0.1:7501
+  own number  81
+  slips       -533 + 614 = 81
+  keeps       614
+  sends       -533 to Ananya
+  receives    -227 from Ananya
+  total       614 - 227 = 387
+  read out    A -239, B 387
+  sum         -239 + 387 = 148
+  average     148 / 2 = 74
+  has seen    own 81; slips -227; totals -239, 387

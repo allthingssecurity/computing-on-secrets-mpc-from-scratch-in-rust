@@ -1,0 +1,6 @@
+# swanky 753061ec30811bc318b0a93b0cead1f21dc6a2fe, fancy-garbling bench 'circuits', filter aes128
+# 2026-12-10T15:14Z, Darwin arm64, rustc 1.100.0 (0ef1bc386 2026-11-09)
+# build + bench wall time: 74 s
+new::aes128             time:   [2.8304 ms 2.8360 ms 2.8419 ms]
+garble::aes128          time:   [127.60 µs 128.48 µs 129.91 µs]
+eval::aes128            time:   [104.60 µs 104.84 µs 105.23 µs]

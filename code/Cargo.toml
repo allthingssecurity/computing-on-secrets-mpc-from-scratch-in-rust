@@ -1,0 +1,19 @@
+# huddle: computing on secrets, built from scratch (a huddle: a few people
+# put their heads together and come out with one answer). Two crates in this
+# workspace:
+#   veil    five modules of the TLS book's library, vendored (veil/NOTE.md)
+#   huddle  the MPC library the book builds, and its `huddle` command
+# The referee (referee/) is a separate workspace on purpose: it pulls in
+# divviup's `prio` crate for tests, and building huddle must never fetch it.
+[workspace]
+resolver = "3"
+members = ["veil", "huddle"]
+exclude = ["referee"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+
+[profile.release]
+debug = "line-tables-only"

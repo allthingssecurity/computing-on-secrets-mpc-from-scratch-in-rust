@@ -1,0 +1,64 @@
+# cargo run -q --release -- slips 29 31 27 34 26 --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+5 friends on 127.0.0.1, ports 7500 to 7504
+random slips from -1000 to 1000, seed 20261210
+
+Ananya (A) on 127.0.0.1:7500
+  own number  29
+  slips       -104 + 230 - 884 - 179 + 966 = 29
+  keeps       966
+  sends       -104 to Bhuvan, 230 to Chitra, -884 to Dev, -179 to Esha
+  receives    -780 from Bhuvan, -242 from Chitra, 589 from Dev, -410 from Esha
+  total       966 - 780 - 242 + 589 - 410 = 123
+  read out    A 123, B 957, C 3443, D -1266, E -3110
+  sum         123 + 957 + 3443 - 1266 - 3110 = 147
+  average     147 / 5 = 29.4
+  has seen    own 29; slips -780, -242, 589, -410; totals 123, 957, 3443, -1266, -3110
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  31
+  slips       -780 - 629 + 707 - 551 + 1284 = 31
+  keeps       1284
+  sends       -780 to Ananya, -629 to Chitra, 707 to Dev, -551 to Esha
+  receives    -104 from Ananya, -317 from Chitra, -694 from Dev, 788 from Esha
+  total       1284 - 104 - 317 - 694 + 788 = 957
+  read out    A 123, B 957, C 3443, D -1266, E -3110
+  sum         123 + 957 + 3443 - 1266 - 3110 = 147
+  average     147 / 5 = 29.4
+  has seen    own 31; slips -104, -317, -694, 788; totals 123, 957, 3443, -1266, -3110
+
+Chitra (C) on 127.0.0.1:7502
+  own number  27
+  slips       -242 - 317 - 887 - 792 + 2265 = 27
+  keeps       2265
+  sends       -242 to Ananya, -317 to Bhuvan, -887 to Dev, -792 to Esha
+  receives    230 from Ananya, -629 from Bhuvan, 618 from Dev, 959 from Esha
+  total       2265 + 230 - 629 + 618 + 959 = 3443
+  read out    A 123, B 957, C 3443, D -1266, E -3110
+  sum         123 + 957 + 3443 - 1266 - 3110 = 147
+  average     147 / 5 = 29.4
+  has seen    own 27; slips 230, -629, 618, 959; totals 123, 957, 3443, -1266, -3110
+
+Dev (D) on 127.0.0.1:7503
+  own number  34
+  slips       589 - 694 + 618 - 560 + 81 = 34
+  keeps       81
+  sends       589 to Ananya, -694 to Bhuvan, 618 to Chitra, -560 to Esha
+  receives    -884 from Ananya, 707 from Bhuvan, -887 from Chitra, -283 from Esha
+  total       81 - 884 + 707 - 887 - 283 = -1266
+  read out    A 123, B 957, C 3443, D -1266, E -3110
+  sum         123 + 957 + 3443 - 1266 - 3110 = 147
+  average     147 / 5 = 29.4
+  has seen    own 34; slips -884, 707, -887, -283; totals 123, 957, 3443, -1266, -3110
+
+Esha (E) on 127.0.0.1:7504
+  own number  26
+  slips       -410 + 788 + 959 - 283 - 1028 = 26
+  keeps       -1028
+  sends       -410 to Ananya, 788 to Bhuvan, 959 to Chitra, -283 to Dev
+  receives    -179 from Ananya, -551 from Bhuvan, -792 from Chitra, -560 from Dev
+  total       -1028 - 179 - 551 - 792 - 560 = -3110
+  read out    A 123, B 957, C 3443, D -1266, E -3110
+  sum         123 + 957 + 3443 - 1266 - 3110 = 147
+  average     147 / 5 = 29.4
+  has seen    own 26; slips -179, -551, -792, -560; totals 123, 957, 3443, -1266, -3110

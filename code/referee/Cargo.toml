@@ -1,0 +1,26 @@
+# The referee: tests that check huddle against divviup's `prio` crate (an
+# independent Rust implementation of Prio3), in one process, exchanging only
+# bytes and numbers. Its own workspace (not a member of ../Cargo.toml), so
+# building huddle never fetches prio.
+#
+# prio is a dev-dependency here and nowhere else: it is compiled only for
+# `cargo test`, and no huddle build ever contains it. The chapter that first
+# needs it (chapter 13) adds its own tests; the lab pinned it (README.md).
+[package]
+name = "referee"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+# PRIO_VERSION in code/lab/env.sh names the same pin; Cargo.lock pins its
+# checksum. Chapter 13 adds huddle = { path = "../huddle" } beside it.
+prio = { version = "=0.18.1", features = ["test-util"] }
+
+# Tests only: no debug info keeps code/target/referee small.
+[profile.dev]
+debug = 0

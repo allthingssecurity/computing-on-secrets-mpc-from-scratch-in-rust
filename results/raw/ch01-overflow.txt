@@ -1,0 +1,6 @@
+# cargo run -q --release -- slips 92 78 88 --seed 20261210 --spread 9000000000000000000
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+random slips from -9000000000000000000 to 9000000000000000000, seed 20261210
+huddle: error: Bhuvan (B): a sum ran past the largest i64, 9223372036854775807
+(exit status 1)
