@@ -4,7 +4,8 @@
 //! chapter 6 adds `huddle ot`, `ot-triples`, `ot-views` and `ot-speed`;
 //! chapter 7 adds `huddle bristol`, `gmw` and `gmw-speed`; chapter 8 adds
 //! `huddle garble` and `garble-speed`; chapter 9 adds `huddle halfgates`
-//! and `halfgates-speed`.
+//! and `halfgates-speed`; chapter 10 adds `huddle psi`, `psi-lists`,
+//! `psi-crack` and `psi-views`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -100,6 +101,21 @@ const USAGE: &str = "usage:
       chapter 8's two processes with free XOR and half-gates
   huddle halfgates-speed DIR [--runs N]
       garbling and opening AES-128 in one process, timed
+  huddle psi CHITRA_FILE BHUVAN_FILE [--tiny] [--seed S] [--keep-order]
+         [--log]
+      the contacts on both lists, and nothing else: Chitra (port 7502)
+      and Bhuvan, each with her own file, one contact per line
+  huddle psi --me C FILE [...] / huddle psi --me B FILE [...]
+      one friend only, in a terminal of her own (start Chitra first)
+  huddle psi-lists N_C N_B --shared K --out DIR [--seed S]
+      made-up ten-digit phone numbers, two lists with K in common
+  huddle psi-crack FILE --prefix DIGITS
+      Bhuvan's shortcut (SHA-256 of each contact) reversed, by hashing
+      every ten-digit number that starts with DIGITS
+  huddle psi-views [--seed S]
+      the bytes for different overlaps, and where a shared contact sits
+  huddle psi-speed
+      one lock on RFC 7919's clock, with a long key and a 256-bit one
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -213,6 +229,11 @@ fn main() -> ExitCode {
         Some("halfgates-speed") => {
             huddle::halfgates_cmd::speed_command(&args[1..])
         }
+        Some("psi") => huddle::psi_cmd::psi_command(&args[1..]),
+        Some("psi-lists") => huddle::psi_cmd::lists_command(&args[1..]),
+        Some("psi-crack") => huddle::psi_cmd::crack_command(&args[1..]),
+        Some("psi-speed") => huddle::psi_cmd::speed_command(&args[1..]),
+        Some("psi-views") => huddle::psi_cmd::views_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

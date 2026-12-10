@@ -1,0 +1,98 @@
+# python3 code/ch10-psi/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§10 1,000 × 1,000 = 1,000,000 equality tests
+§10 1,000,000 × 63 = 63,000,000 AND gates
+§10 63,000,000 × 32 = 2,016,000,000 bytes
+§10.1 Malini announces: the shared contacts, and each list's size
+§10.2 tiny phone book 980 to 989: first 4 hex digits of SHA-256
+§10.2   980  3887
+§10.2   981  aaf5
+§10.2   982  dff1
+§10.2   983  fbe1
+§10.2   984  7280
+§10.2   985  70d4
+§10.2   986  2c3f
+§10.2   987  55c8
+§10.2   988  ba9c
+§10.2   989  926a
+§10.2 Bhuvan sends fbe1 and 55c8: 983 and 987
+§10.2 ten-digit numbers: 10^10 = 10,000,000,000
+§10.2 starting 98: 10^8 = 100,000,000 numbers
+§10.2 10,000,000,000 / 3,320,000 = 3,012 s, 50.2 minutes
+§10.4 2's walk: 1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18
+§10.4 squares of 1 to 22: 1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18 (the walk)
+§10.4 5 × 5 = 25 = 1 × 23 + 2, so 2; 7 × 7 = 49 = 2 × 23 + 3, so 3
+§10.4 Deepa: first byte 33; 33 = 1 × 22 + 11, plus 1 is 12; 12 × 12 = 144 = 6 × 23 + 6, so 6
+§10.4 Isha: first byte 212; 212 = 9 × 22 + 14, plus 1 is 15; 15 × 15 = 225 = 9 × 23 + 18, so 18
+§10.4 Kabir: first byte 217; 217 = 9 × 22 + 19, plus 1 is 20; 20 × 20 = 400 = 17 × 23 + 9, so 9
+§10.4 Meera: first byte 152; 152 = 6 × 22 + 20, plus 1 is 21; 21 × 21 = 441 = 19 × 23 + 4, so 4
+§10.4 Sanjay: first byte 62; 62 = 2 × 22 + 18, plus 1 is 19; 19 × 19 = 361 = 15 × 23 + 16, so 16
+§10.4 Chitra: Deepa 6, Isha 18, Kabir 9, Meera 4
+§10.4 Bhuvan: Isha 18, Meera 4, Sanjay 16
+§10.4 Chitra locks Deepa: 6^3: 6 × 6 = 36 = 1 × 23 + 13, so 13; 13 × 6 = 78 = 3 × 23 + 9, so 9
+§10.4 Chitra locks Isha: 18^3: 18 × 18 = 324 = 14 × 23 + 2, so 2; 2 × 18 = 36 = 1 × 23 + 13, so 13
+§10.4 Chitra locks Kabir: 9^3: 9 × 9 = 81 = 3 × 23 + 12, so 12; 12 × 9 = 108 = 4 × 23 + 16, so 16
+§10.4 Chitra locks Meera: 4^3: 4 × 4 = 16; 16 × 4 = 64 = 2 × 23 + 18, so 18
+§10.4 Bhuvan locks Isha: 18^5: 18 × 18 = 324 = 14 × 23 + 2, so 2; 2 × 18 = 36 = 1 × 23 + 13, so 13; 13 × 18 = 234 = 10 × 23 + 4, so 4; 4 × 18 = 72 = 3 × 23 + 3, so 3
+§10.4 Bhuvan locks Meera: 4^5: 4 × 4 = 16; 16 × 4 = 64 = 2 × 23 + 18, so 18; 18 × 4 = 72 = 3 × 23 + 3, so 3; 3 × 4 = 12
+§10.4 Bhuvan locks Sanjay: 16^5: 16 × 16 = 256 = 11 × 23 + 3, so 3; 3 × 16 = 48 = 2 × 23 + 2, so 2; 2 × 16 = 32 = 1 × 23 + 9, so 9; 9 × 16 = 144 = 6 × 23 + 6, so 6
+§10.4 Bhuvan locks Chitra's Deepa again: 9^5: 9 × 9 = 81 = 3 × 23 + 12, so 12; 12 × 9 = 108 = 4 × 23 + 16, so 16; 16 × 9 = 144 = 6 × 23 + 6, so 6; 6 × 9 = 54 = 2 × 23 + 8, so 8
+§10.4 Bhuvan locks Chitra's Isha again: 13^5: 13 × 13 = 169 = 7 × 23 + 8, so 8; 8 × 13 = 104 = 4 × 23 + 12, so 12; 12 × 13 = 156 = 6 × 23 + 18, so 18; 18 × 13 = 234 = 10 × 23 + 4, so 4
+§10.4 Bhuvan locks Chitra's Kabir again: 16^5: 16 × 16 = 256 = 11 × 23 + 3, so 3; 3 × 16 = 48 = 2 × 23 + 2, so 2; 2 × 16 = 32 = 1 × 23 + 9, so 9; 9 × 16 = 144 = 6 × 23 + 6, so 6
+§10.4 Bhuvan locks Chitra's Meera again: 18^5: 18 × 18 = 324 = 14 × 23 + 2, so 2; 2 × 18 = 36 = 1 × 23 + 13, so 13; 13 × 18 = 234 = 10 × 23 + 4, so 4; 4 × 18 = 72 = 3 × 23 + 3, so 3
+§10.4 Chitra locks Bhuvan's Isha again: 3^3: 3 × 3 = 9; 9 × 3 = 27 = 1 × 23 + 4, so 4
+§10.4 Chitra locks Bhuvan's Meera again: 12^3: 12 × 12 = 144 = 6 × 23 + 6, so 6; 6 × 12 = 72 = 3 × 23 + 3, so 3
+§10.4 Chitra locks Bhuvan's Sanjay again: 6^3: 6 × 6 = 36 = 1 × 23 + 13, so 13; 13 × 6 = 78 = 3 × 23 + 9, so 9
+§10.4 double-locked, Chitra's: Deepa 8, Isha 4, Kabir 6, Meera 3
+§10.4 double-locked, Bhuvan's: Isha 4, Meera 3, Sanjay 9
+§10.4 shared: Isha, Meera
+§10.4 3 × 5 = 15; 15 - 11 = 4, so raising to 15 is raising to 4: 6^4 = 8, 18^4 = 4, 9^4 = 6, 4^4 = 3, 16^4 = 9
+§10.4 Chitra sends, shuffled: 9 13 18 16
+§10.4 Bhuvan sends, shuffled: 12 3 6
+§10.4 Chitra sends back his, in his order: 3 4 9
+§10.4 Bhuvan sends back hers, in her order: 8 4 3 6
+§10.5 a guess needs Chitra's key: 10 keys to try on this clock
+§10.6 2,048 bits = 256 bytes per hour
+§10.6 8 SHA-256 blocks of 32 bytes = 256 bytes
+§10.6 a 256-bit key: 2,048 / 256 = 8 times fewer squarings
+§10.6 a key of at least 225 bits for ffdhe2048 (RFC 7919, A.1)
+§10.6 1,000 contacts: 1,000 locks of hers + 1,000 of his = 2,000 locks per friend
+§10.6 19.97 / 2.50 = 8.0 times faster
+§10.6 2,000 × 2.50 ms = 5.00 s
+§10.8 1,000 × 256 = 256,000 bytes, plus 5 = 256,005
+§10.8 two messages each way: 2 × 256,005 = 512,010 bytes sent by each friend
+§10.8 10,000 × 256 = 2,560,000 bytes, plus 5 = 2,560,005
+§10.8 two messages each way: 2 × 2,560,005 = 5,120,010 bytes sent by each friend
+§10.8 2,016,000,000 / 512,010 = 3,937 times fewer
+§10.8 5 runs of 1,000: median 5.15 s, min 5.13, max 5.22
+§10.8 3 runs of 10,000: median 51.44 s, min 51.14, max 51.61
+§10.8 four messages at 50 ms: 4 × 50 = 200 ms
+§10.8 512,010 × 8 / 10,000,000 = 0.41 s
+§10.9 2,000,000 × 2.50 ms = 5,000 s, 83 minutes
+§10.9 2,000,000 × 256 = 512,000,000 bytes
+§10.9 2^20 = 1,048,576
+§10.9 KKRT, 2^24: 58,567 / 13,529 = 4.33
+§10.10 undo key 3 with key 4: 3 × 4 = 12 = 1 × 11 + 1; Isha's 13, to the power 4: 13 × 13 = 169 = 7 × 23 + 8, so 8; 8 × 13 = 104 = 4 × 23 + 12, so 12; 12 × 13 = 156 = 6 × 23 + 18, so 18: back to 18
+§10.10 Google: 2 bytes = 16 bits, 2^16 = 65,536 prefixes
+§10.10 Apple: 15 bits, 2^15 = 32,768 buckets
+§10.10 Apple: 1,500,000,000 / 32,768 = 45,776 passwords per bucket
+§10.11 100 × 256 = 25,600 bytes per message
+§10.12 Your turn: its answers print with --answers
+# python3 code/ch10-psi/byhand.py --answers | grep -F '§10.12 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§10.12 Varun: hour 8; Nisha: hour 4
+§10.12 Varun: Chitra (7) then Bhuvan (2): 12, then 6; Bhuvan then Chitra: 18, then 6
+§10.12 Nisha: Chitra (7) then Bhuvan (2): 8, then 18; Bhuvan then Chitra: 16, then 18
+§10.12 12 × 12 = 144 = 6 × 23 + 6, so 6
+§10.12 tiny phone book 970 to 979: first 4 hex digits of SHA-256
+§10.12   970  ce7d
+§10.12   971  9896
+§10.12   972  3658
+§10.12   973  c24c
+§10.12   974  51cf
+§10.12   975  0aa5
+§10.12   976  3cb6
+§10.12   977  3837
+§10.12   978  759b
+§10.12   979  8590
+§10.12 Bhuvan sends c24c and 759b: 973 and 978

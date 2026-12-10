@@ -1,0 +1,8 @@
+# cargo run -q --release -- psi-crack lab/out/ch10/1000/bhuvan.txt --prefix 98 (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Bhuvan's shortcut: the SHA-256 of each of his 1000 contacts
+Chitra tries every ten-digit number starting 98: 100000000 numbers
+  hashed      100000000 numbers in 30.15 s, 3.32 million a second, one core
+  found       25 of his contacts: 9803106182, 9805503170, 9817041863, ...
+  his list    has 25 numbers starting 98: every one found
+  every ten-digit number, 10^10 of them, at this speed: 3015 s (50.2 minutes)

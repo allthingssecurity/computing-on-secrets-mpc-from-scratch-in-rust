@@ -1,0 +1,47 @@
+# cargo run -q --release -- psi ch10-psi/chitra-tiny.txt ch10-psi/bhuvan-tiny.txt --tiny --seed 38
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+private set intersection, Chitra on 127.0.0.1:7502
+on the 23-hour clock (its walk: 11 hours)
+seed 38
+
+Chitra (C) on 127.0.0.1:7502, 4 contacts
+  hashed      Deepa 6, Isha 18, Kabir 9, Meera 4
+  her key     3 (kept)
+  locked      Deepa Isha Meera Kabir: 9 13 18 16
+  sent        4 locked contacts, shuffled: 9 bytes
+  received    3 locked values from Bhuvan: 8 bytes
+  received    Bhuvan's, locked once: 12 3 6
+  locked      Bhuvan's again: 3 4 9
+  sent        Bhuvan's 3, double-locked, in his order: 8 bytes
+  received    4 double-locked values from Bhuvan: 9 bytes
+  received    her own, double-locked: 8 4 3 6
+  shared      2 of her contacts: Isha, Meera
+  has seen    the size of Bhuvan's list (3), and which of
+              her own contacts are on it
+  counted     4 messages, 17 bytes sent, 17 received, 0.00 s
+
+Bhuvan (B), 3 contacts
+  hashed      Isha 18, Meera 4, Sanjay 16
+  his key     5 (kept)
+  locked      Meera Isha Sanjay: 12 3 6
+  received    4 locked values from Chitra: 9 bytes
+  sent        3 locked contacts, shuffled: 8 bytes
+  received    Chitra's, locked once: 9 13 18 16
+  locked      Chitra's again: 8 4 3 6
+  received    3 double-locked values from Chitra: 8 bytes
+  sent        Chitra's 4, double-locked, in her order: 9 bytes
+  received    his own, double-locked: 3 4 9
+  shared      2 of his contacts: Isha, Meera
+  has seen    the size of Chitra's list (4), and which of
+              his own contacts are on it
+  counted     4 messages, 17 bytes sent, 17 received, 0.01 s
+# cargo run -q --release -- psi ch10-psi/chitra-tiny.txt ch10-psi/bhuvan-tiny.txt --tiny --seed 38 --keep-order (locked lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Chitra (C) on 127.0.0.1:7502, 4 contacts
+  locked      Deepa Isha Kabir Meera: 9 13 16 18
+  locked      Bhuvan's again: 4 3 9
+  shared      2 of her contacts: Isha, Meera
+Bhuvan (B), 3 contacts
+  locked      Isha Meera Sanjay: 3 12 6
+  locked      Chitra's again: 8 4 6 3
+  shared      2 of his contacts: Isha, Meera

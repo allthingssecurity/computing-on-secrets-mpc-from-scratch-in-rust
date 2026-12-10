@@ -1,0 +1,28 @@
+# cargo run -q --release -- psi lab/out/ch10/1000/chitra.txt lab/out/ch10/1000/bhuvan.txt --seed 20261210, 5 runs (counted lines; timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Chitra (C) on 127.0.0.1:7502, 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.15 s
+Bhuvan (B), 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.16 s
+Chitra (C) on 127.0.0.1:7502, 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.14 s
+Bhuvan (B), 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.14 s
+Chitra (C) on 127.0.0.1:7502, 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.13 s
+Bhuvan (B), 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.13 s
+Chitra (C) on 127.0.0.1:7502, 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.22 s
+Bhuvan (B), 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.22 s
+Chitra (C) on 127.0.0.1:7502, 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.16 s
+Bhuvan (B), 1000 contacts
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.17 s
+# cargo run -q --release -- psi lab/out/ch10/1000/chitra.txt lab/out/ch10/1000/bhuvan.txt (random from the OS; shared and counted lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  shared      25 of her contacts: 6153518437, 6258118134, 6561793540, ...
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.32 s
+  shared      25 of his contacts: 6153518437, 6258118134, 6561793540, ...
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.33 s

@@ -23,6 +23,8 @@ pub mod ot;
 pub mod ot_cmd;
 pub mod ot_ext;
 pub mod ot_triples;
+pub mod psi;
+pub mod psi_cmd;
 pub mod random;
 pub mod shamir;
 pub mod share;

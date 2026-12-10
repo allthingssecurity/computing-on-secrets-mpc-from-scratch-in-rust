@@ -1,0 +1,18 @@
+# cargo test -q --release -p huddle --lib -- psi::
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 9 tests
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 0.45s
+test psi::tests::bad_bytes_are_an_error_not_a_crash ... ok
+test psi::tests::tiny_clock ... ok
+test psi::tests::small_clock_is_safe ... ok
+test psi::tests::the_order_of_the_locks_does_not_matter ... ok
+test psi::tests::the_counts_do_not_depend_on_the_overlap ... ok
+test psi::tests::the_intersection_is_right_on_rfc_7919s_clock ... ok
+test psi::tests::the_shuffle_hides_where_a_shared_contact_sits ... ok
+test psi::tests::the_intersection_is_right_on_random_lists ... ok
+test psi::tests::every_hash_lands_on_the_walk ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 0.43s
+# cargo test -q --release -p huddle --test ch10_answers
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 4 tests
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,7 @@
+# cargo run -q --release --example ch10_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Only the count: lists of 100 and 100, 10 shared
+  not yet: no reply (my_reply returned None)
+Only the count: lists of 100 and 100, 10 shared
+  Chitra counts 10 shared contacts
+  right: she counts 10, and the order says nothing

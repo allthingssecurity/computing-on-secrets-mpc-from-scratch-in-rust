@@ -1,0 +1,13 @@
+# cargo run -q --release -- psi-lists 1000 1000 --shared 25 --seed 20261210 --out lab/out/ch10/1000
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+made-up lists in lab/out/ch10/1000: chitra.txt (1000), bhuvan.txt (1000), shared.txt (25)
+# cargo run -q --release -- psi-lists 10000 10000 --shared 250 --seed 20261210 --out lab/out/ch10/10000
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+made-up lists in lab/out/ch10/10000: chitra.txt (10000), bhuvan.txt (10000), shared.txt (250)
+# first lines of lab/out/ch10/1000/chitra.txt and lab/out/ch10/1000/shared.txt
+6000056283
+6013190089
+6019386399
+6153518437
+6258118134
+6561793540

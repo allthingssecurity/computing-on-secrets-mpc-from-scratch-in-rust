@@ -1,0 +1,41 @@
+# cargo run -q --release -- psi lab/out/ch10/10000/chitra.txt lab/out/ch10/10000/bhuvan.txt --seed 20261210, 3 runs (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+private set intersection, Chitra on 127.0.0.1:7502
+on RFC 7919's ffdhe2048 clock, 256-bit keys
+seed 20261210
+
+Chitra (C) on 127.0.0.1:7502, 10000 contacts
+  hashed      10000 contacts onto g's walk: 0.10 s
+  her key     256 bits (kept)
+  locked      10000 contacts: 25.16 s
+  sent        10000 locked contacts, shuffled: 2560005 bytes
+  received    10000 locked values from Bhuvan: 2560005 bytes
+  locked      Bhuvan's 10000 again: 25.21 s
+  sent        Bhuvan's 10000, double-locked, in his order: 2560005 bytes
+  received    10000 double-locked values from Bhuvan: 2560005 bytes
+  shared      250 of her contacts: 6013190089, 6019386399, 6072988272, ...
+  has seen    the size of Bhuvan's list (10000), and which of
+              her own contacts are on it
+  counted     4 messages, 5120010 bytes sent, 5120010 received, 51.44 s
+
+Bhuvan (B), 10000 contacts
+  hashed      10000 contacts onto g's walk: 0.10 s
+  his key     256 bits (kept)
+  locked      10000 contacts: 25.71 s
+  received    10000 locked values from Chitra: 2560005 bytes
+  sent        10000 locked contacts, shuffled: 2560005 bytes
+  locked      Chitra's 10000 again: 25.62 s
+  received    10000 double-locked values from Chitra: 2560005 bytes
+  sent        Chitra's 10000, double-locked, in her order: 2560005 bytes
+  shared      250 of his contacts: 6013190089, 6019386399, 6072988272, ...
+  has seen    the size of Chitra's list (10000), and which of
+              his own contacts are on it
+  counted     4 messages, 5120010 bytes sent, 5120010 received, 51.45 s
+Chitra (C) on 127.0.0.1:7502, 10000 contacts
+  counted     4 messages, 5120010 bytes sent, 5120010 received, 51.14 s
+Bhuvan (B), 10000 contacts
+  counted     4 messages, 5120010 bytes sent, 5120010 received, 51.14 s
+Chitra (C) on 127.0.0.1:7502, 10000 contacts
+  counted     4 messages, 5120010 bytes sent, 5120010 received, 51.61 s
+Bhuvan (B), 10000 contacts
+  counted     4 messages, 5120010 bytes sent, 5120010 received, 51.61 s

@@ -1,0 +1,33 @@
+# cargo run -q --release -- psi lab/out/ch10/1000/chitra.txt lab/out/ch10/1000/bhuvan.txt --seed 20261210 (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+private set intersection, Chitra on 127.0.0.1:7502
+on RFC 7919's ffdhe2048 clock, 256-bit keys
+seed 20261210
+
+Chitra (C) on 127.0.0.1:7502, 1000 contacts
+  hashed      1000 contacts onto g's walk: 0.01 s
+  her key     256 bits (kept)
+  locked      1000 contacts: 2.55 s
+  sent        1000 locked contacts, shuffled: 256005 bytes
+  received    1000 locked values from Bhuvan: 256005 bytes
+  locked      Bhuvan's 1000 again: 2.55 s
+  sent        Bhuvan's 1000, double-locked, in his order: 256005 bytes
+  received    1000 double-locked values from Bhuvan: 256005 bytes
+  shared      25 of her contacts: 6153518437, 6258118134, 6561793540, ...
+  has seen    the size of Bhuvan's list (1000), and which of
+              her own contacts are on it
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.11 s
+
+Bhuvan (B), 1000 contacts
+  hashed      1000 contacts onto g's walk: 0.01 s
+  his key     256 bits (kept)
+  locked      1000 contacts: 2.52 s
+  received    1000 locked values from Chitra: 256005 bytes
+  sent        1000 locked contacts, shuffled: 256005 bytes
+  locked      Chitra's 1000 again: 2.53 s
+  received    1000 double-locked values from Chitra: 256005 bytes
+  sent        Chitra's 1000, double-locked, in her order: 256005 bytes
+  shared      25 of his contacts: 6153518437, 6258118134, 6561793540, ...
+  has seen    the size of Chitra's list (1000), and which of
+              his own contacts are on it
+  counted     4 messages, 512010 bytes sent, 512010 received, 5.12 s

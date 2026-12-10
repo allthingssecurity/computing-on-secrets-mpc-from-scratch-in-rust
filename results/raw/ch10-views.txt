@@ -1,0 +1,15 @@
+# cargo run -q --release -- psi-views --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+What the bytes say: lists of 100 and 100, RFC 7919's clock
+  shared   message 1  message 2  message 3  message 4  found
+       0       25600      25600      25600      25600      0
+      10       25600      25600      25600      25600     10
+      50       25600      25600      25600      25600     50
+     100       25600      25600      25600      25600    100
+  (message bytes without the 5 of length and tag)
+
+Where Chitra's first contact, the one Bhuvan has, sits in what
+she sends: 10 contacts, 10000 runs (a 63-bit clock, for speed)
+  place            0     1     2     3     4     5     6     7     8     9
+  shuffled       961  1011   987   978   969  1029   994  1063  1014   994
+  in order     10000     0     0     0     0     0     0     0     0     0

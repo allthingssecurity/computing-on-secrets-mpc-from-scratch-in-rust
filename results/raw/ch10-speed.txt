@@ -1,0 +1,5 @@
+# cargo run -q --release -- psi-speed (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One lock on RFC 7919's clock, one core, 5 runs of 20 locks
+  long key  2046 bits: median 19.97 ms a lock (min 19.91, max 22.86)
+  short key  256 bits: median 2.50 ms a lock (min 2.47, max 2.50)
