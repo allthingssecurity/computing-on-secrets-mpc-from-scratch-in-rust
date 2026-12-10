@@ -4,9 +4,13 @@
 use crate::field::Clock;
 use crate::net::{self, Kind, Message};
 use crate::random::Random;
+use crate::shamir;
 use crate::share;
 use crate::slips::{add_up, split, written};
+use std::io::Write;
 use std::net::TcpListener;
+use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant};
 
 /// The friends' names, in party order: A, B, C, ... (ports 7500 to 7509).
 pub const NAMES: [&str; 10] = [
@@ -239,6 +243,209 @@ impl Friend {
         Ok(ClockEvening { story, sum })
     }
 
+    /// The evening with pieces on a line (chapter 4): any `t` of the
+    /// friends can finish. Friend k's x is k + 1. Each friend sends every
+    /// other the height of her own line at that friend's x, adds the
+    /// heights she holds, and reads her total out; the totals are points
+    /// on the line of the sum, and any t of them find it at the wall.
+    /// With `dies`, her laptop dies right after her pieces are sent: she
+    /// prints what she has done and waits to be stopped.
+    pub fn run_shamir(
+        &self,
+        clock: &Clock,
+        t: usize,
+        dies: bool,
+        coins: &mut Random,
+    ) -> Result<ClockEvening, String> {
+        let fail = |e: String| format!("{}: {e}", self.name(self.me));
+        let n = self.friends;
+        let x = u64::try_from(self.secret)
+            .map_err(|_| fail(format!("{} is below 0", self.secret)))?;
+        shamir::check_plan(clock, t, n).map_err(|e| fail(e.to_string()))?;
+        let curve = shamir::random_curve(clock, x, t, coins)
+            .map_err(|e| fail(e.to_string()))?;
+        let at = |k: usize| shamir::height(clock, &curve, k as u64 + 1);
+        let listener = TcpListener::bind(("127.0.0.1", self.port(self.me)))
+            .map_err(|e| fail(format!("port {}: {e}", self.port(self.me))))?;
+        let mut story = vec![format!(
+            "{} on 127.0.0.1:{}, x = {}",
+            self.name(self.me),
+            self.port(self.me),
+            self.me + 1
+        )];
+        story.push(format!("  own number  {x}"));
+        let shape = if t == 2 { "line " } else { "curve" };
+        story.push(format!("  {shape}       {}", shamir::written(&curve)));
+
+        // Step 1: the height at each friend's x goes to that friend; the
+        // height at her own x she keeps. Each message goes out on its own
+        // thread, so that a friend who has gone delays nobody.
+        let mut posts = Vec::new();
+        let mut head = "  pieces     ";
+        for k in self.others() {
+            let h = at(k);
+            story.push(format!("{head} {h} to {} (x = {})", NAMES[k], k + 1));
+            head = "             ";
+            posts.push(self.post(k, Kind::Slip, h, &mut story));
+        }
+        let kept = at(self.me);
+        story.push(format!("{head} {kept} kept (x = {})", self.me + 1));
+        if dies {
+            // Her pieces are out (every send finished) before it dies.
+            for p in posts {
+                let _ = p.join();
+            }
+            story.push("  her laptop dies here".to_string());
+            let mut out = std::io::stdout().lock();
+            for line in &story {
+                let _ = writeln!(out, "{line}");
+            }
+            let _ = out.flush();
+            drop(out);
+            // The launcher stops this process now. Run alone, it gives
+            // up after a minute.
+            thread::sleep(Duration::from_secs(60));
+            return Err(fail("her laptop was meant to die".into()));
+        }
+
+        let mut mailbox = Vec::new();
+        let pieces_in = self.collect(&listener, &mut mailbox, Kind::Slip)?;
+        let mut held = vec![kept];
+        let mut head = "  receives   ";
+        for m in &pieces_in {
+            held.push(m.value as u64);
+            let who = NAMES[m.from as usize];
+            story.push(format!("{head} {} from {who}", m.value as u64));
+            head = "             ";
+            self.log_in_hour(m, &mut story);
+        }
+        let total = share::add_up(clock, &held);
+        story.push(format!("  total       {total}"));
+
+        // Step 2: read the total out. A friend who does not answer is not
+        // waited for long: any t totals are enough.
+        for k in self.others() {
+            posts.push(self.post(k, Kind::Total, total, &mut story));
+        }
+        let mut totals = vec![None; n];
+        totals[self.me] = Some(total);
+        let start = Instant::now();
+        while totals.iter().any(|h| h.is_none())
+            || mailbox.iter().any(|m| m.kind == Kind::Total)
+        {
+            let left = SHORT.saturating_sub(start.elapsed());
+            if let Some(i) = mailbox.iter().position(|m| m.kind == Kind::Total)
+            {
+                let m = mailbox.remove(i);
+                self.log_in_hour(&m, &mut story);
+                totals[m.from as usize] = Some(m.value as u64);
+                continue;
+            }
+            if left.is_zero() {
+                break;
+            }
+            match net::receive_within(&listener, left) {
+                Ok(m)
+                    if (m.from as usize) < n && m.from as usize != self.me =>
+                {
+                    mailbox.push(m)
+                }
+                Ok(m) => return Err(fail(format!("a stray message: {m:?}"))),
+                Err(_) => break,
+            }
+        }
+        // Every send has finished or given up (within SHORT) by now.
+        for p in posts {
+            let _ = p.join();
+        }
+        let mut head = "  read out   ";
+        for (k, h) in totals.iter().enumerate() {
+            let what = match h {
+                Some(h) => format!("{h} (x = {})", k + 1),
+                None => "nothing: no total came".to_string(),
+            };
+            story.push(format!("{head} {} {what}", letter(k)));
+            head = "             ";
+        }
+        let points: Vec<(u64, u64)> = (totals.iter().enumerate())
+            .filter_map(|(k, h)| h.map(|h| (k as u64 + 1, h)))
+            .collect();
+        if points.len() < t {
+            return Err(fail(format!(
+                "{} totals, and any {t} are needed",
+                points.len()
+            )));
+        }
+        // The first t points find the sum at the wall.
+        let first = &points[..t];
+        let xs: Vec<u64> = first.iter().map(|&(x, _)| x).collect();
+        let w = shamir::weights(clock, &xs).map_err(|e| fail(e.to_string()))?;
+        let mut head = "  weights    ";
+        for (&(x, _), wj) in first.iter().zip(&w) {
+            let who = letter(x as usize - 1);
+            story.push(format!("{head} {wj} for {who}"));
+            head = "             ";
+        }
+        let sum =
+            shamir::recover(clock, first).map_err(|e| fail(e.to_string()))?;
+        story.push(format!("  sum         {sum} on the clock"));
+        // Ananya's check: every other point lies on the same line (or
+        // curve). Swap it in for the last of the t: the wall must not move.
+        for &extra in &points[t..] {
+            let mut pts = points[..t - 1].to_vec();
+            pts.push(extra);
+            let again = shamir::recover(clock, &pts)
+                .map_err(|e| fail(e.to_string()))?;
+            let who = letter(extra.0 as usize - 1);
+            let verdict = if again == sum { "lies" } else { "does NOT lie" };
+            story.push(format!("  check       {who}'s point {verdict} on it"));
+            if again != sum {
+                return Err(fail(format!("{who}'s total is off the line")));
+            }
+        }
+        if let Ok(s) = i64::try_from(sum) {
+            story.push(format!("  average     {}", average(s, n)));
+        }
+        let list = |v: &[u64]| {
+            let s: Vec<String> = v.iter().map(|h| h.to_string()).collect();
+            s.join(", ")
+        };
+        let got: Vec<u64> = pieces_in.iter().map(|m| m.value as u64).collect();
+        story.push(format!("  has seen    own {x}"));
+        story.push(format!("              pieces {}", list(&got)));
+        let heard: Vec<u64> = points.iter().map(|&(_, h)| h).collect();
+        for (i, chunk) in heard.chunks(2).enumerate() {
+            let head = if i == 0 { "totals" } else { "      " };
+            let more = (i + 1) * 2 < heard.len();
+            let comma = if more { "," } else { "" };
+            story.push(format!("              {head} {}{comma}", list(chunk)));
+        }
+        Ok(ClockEvening { story, sum })
+    }
+
+    /// Sends an hour to friend k on a thread of its own, giving up after
+    /// SHORT if nobody answers.
+    fn post(
+        &self,
+        k: usize,
+        kind: Kind,
+        hour: u64,
+        story: &mut Vec<String>,
+    ) -> JoinHandle<Result<(), String>> {
+        let msg = Message {
+            kind,
+            from: self.me as u8,
+            value: hour as i64,
+        };
+        if self.log {
+            let what = if kind == Kind::Slip { "piece" } else { "total" };
+            story.push(format!("  -> {:<6} {what} {hour}", NAMES[k]));
+            story.push(format!("     [{}]", net::hex(&msg.to_bytes())));
+        }
+        let port = self.port(k);
+        thread::spawn(move || net::send_within(port, &msg, SHORT))
+    }
+
     /// Waits until a message of `kind` has come from every other friend,
     /// and takes those out of the mailbox, in party order. Slips and
     /// totals all come in on the one port, and a quick friend's total can
@@ -336,6 +543,9 @@ impl Friend {
         net::send(self.port(k), &msg)
     }
 }
+
+/// How long a friend waits for a total that may never come (chapter 4).
+pub const SHORT: Duration = Duration::from_secs(2);
 
 /// "258 / 3 = 86", or "147 / 5 = 29.4" when it does not come out whole.
 pub fn average(sum: i64, n: usize) -> String {

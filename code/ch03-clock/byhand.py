@@ -5,10 +5,8 @@ One line per step, labelled with its section, in the order the chapter
 shows them. "on 7" means "on the 7-hour clock".
 
     python3 ch03-clock/byhand.py              (from the code folder)
-    python3 ch03-clock/byhand.py --answers    (adds the §3.12 Your turn answers)
     python3 ch03-clock/byhand.py | grep -F '§3.5'
 """
-import sys
 from fractions import Fraction
 from itertools import product
 
@@ -276,10 +274,6 @@ check(998 % 3 == 2 and 1995 == 3 * 665 and pow(3, -1, 997) == 665, "665")
 say("3.7", f"  check: 3 × 665 = 1995, {laps(1995, 997)}")
 say("3.7", f"258 × 665 = {258 * 665}, {laps(258 * 665, 997)}: 258 / 3 = 86")
 check(258 * 665 % 997 == 86, "258/3")
-say("3.7", f"258 = 3 × 86: the sum divides exactly")
-check(257 * 665 % 997 == 418 and 3 * 418 % 997 == 257, "257/3")
-say("3.7", f"257 × 665 = {g(257 * 665)}, {laps(257 * 665, 997)}: 418, "
-           f"and 3 × 418 = {laps(3 * 418, 997)}: not 85.67")
 P = 2**64 - 2**32 + 1
 check(is_prime(P), "Field64 prime")
 say("3.7", f"2^64 = {g(2**64)}")
@@ -345,10 +339,4 @@ for who, t, th in zip(("Ananya", "Bhuvan", "Chitra"), (ta, tb, tc), thirds):
     say("3.12", f"3. {who}: {t} × one third = {th}")
 say("3.12", f"   the thirds add up to {sum(thirds) % P}")
 
-# The Your turn answers (§3.12) print only with --answers, so that running
-# this script while reading the chapter does not give them away.
-if "--answers" in sys.argv[1:]:
-    print("\n".join(out))
-else:
-    print("\n".join(x for x in out if not x.startswith("§3.12 ")))
-    print("§3.12 Your turn: its answers print with --answers")
+print("\n".join(out))

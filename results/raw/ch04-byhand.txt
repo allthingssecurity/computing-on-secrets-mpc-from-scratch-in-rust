@@ -1,0 +1,126 @@
+# python3 code/ch04-shamir/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§4.0 chapter 3's totals on 997: 965, 268, 22; Chitra's kept piece 853
+§4.0 without Chitra: 965 + 268 = 1233, past 997, so 1233 - 997 = 236
+§4.0 Bhuvan's shortcut average: 236 / 3 = 78.67; the true one 86
+§4.0 drand quicknet, 2023: any 12 of 22 nodes (League of Entropy)
+§4.1 Chitra's total rebuilt from 873 (Ananya's), 290 (Bhuvan's) and the copy 853: 873 + 290 = 1163, past 997, so 166; 166 + 853 = 1019, past 997, so 22
+§4.1 Ananya then holds 506 and 853 of Chitra's 88, Bhuvan 723
+§4.1 3 friends, any 2: 3 pieces of each salary, 2 in each friend's hands
+§4.1 5 friends, any 3: 10 pieces of each salary, 6 in each friend's hands
+§4.1 10 friends, any 4: 120 pieces of each salary, 84 in each friend's hands
+§4.2 school line 7 + 3x at x = 0, 1, 2, 3: 7, 10, 13, 16
+§4.2 fan through (1, 10): wall height s needs slope 10 - s: 0:10, 1:9, 2:8, 3:7, 4:6, 5:5, 6:4, 7:3, 8:2, 9:1, 10:0
+§4.2 on 11: 7 + 3 × 1 = 10
+§4.2 on 11: 7 + 3 × 2 = 13, and 13 = 1 × 11 + 2, so 2
+§4.2 on 11: 7 + 3 × 3 = 16, and 16 = 1 × 11 + 5, so 5
+§4.2 Ananya (1, 10), Bhuvan (2, 2), Chitra (3, 5)
+§4.2 7 + 3x on 11 at x = 0..10: 7, 10, 2, 5, 8, 0, 3, 6, 9, 1, 4
+§4.2 table: secret 0, slope 10, line 0 + 10x, at x = 2: 9, at x = 3: 8
+§4.2 table: secret 1, slope 9, line 1 + 9x, at x = 2: 8, at x = 3: 6
+§4.2 table: secret 2, slope 8, line 2 + 8x, at x = 2: 7, at x = 3: 4
+§4.2 table: secret 3, slope 7, line 3 + 7x, at x = 2: 6, at x = 3: 2
+§4.2 table: secret 4, slope 6, line 4 + 6x, at x = 2: 5, at x = 3: 0
+§4.2 table: secret 5, slope 5, line 5 + 5x, at x = 2: 4, at x = 3: 9
+§4.2 table: secret 6, slope 4, line 6 + 4x, at x = 2: 3, at x = 3: 7
+§4.2 table: secret 7, slope 3, line 7 + 3x, at x = 2: 2, at x = 3: 5
+§4.2 table: secret 8, slope 2, line 8 + 2x, at x = 2: 1, at x = 3: 3
+§4.2 table: secret 9, slope 1, line 9 + 1x, at x = 2: 0, at x = 3: 1
+§4.2 table: secret 10, slope 0, line 10 + 0x, at x = 2: 10, at x = 3: 10
+§4.2 for every secret and every x from 1 to 10, the 11 slopes give every height once
+§4.2 slope 1 (Bhuvan's shortcut): Ananya's point (1, 8) gives 8 - 1 = 7
+§4.2 row 4: climb 10 - 4 = 6; 4 + 6 + 6 = 16, and 16 = 1 × 11 + 5, so 5; 16 + 6 = 22, and 22 = 2 × 11 + 0, so 0
+§4.3 on 11: 7 + 3 × 1 + 5 × 1 = 15, and 15 = 1 × 11 + 4, so 4
+§4.3 table: x = 1: 3 × 1 = 3, 5 × 1 = 5, 7 + 3 + 5 = 15; 15 - 11 = 4 (1 lap of 11)
+§4.3 on 11: 7 + 3 × 2 + 5 × 4 = 33, and 33 = 3 × 11 + 0, so 0
+§4.3 table: x = 2: 3 × 2 = 6, 5 × 4 = 20, 7 + 6 + 20 = 33; 33 - 33 = 0 (3 laps of 11)
+§4.3 on 11: 7 + 3 × 3 + 5 × 9 = 61, and 61 = 5 × 11 + 6, so 6
+§4.3 table: x = 3: 3 × 3 = 9, 5 × 9 = 45, 7 + 9 + 45 = 61; 61 - 55 = 6 (5 laps of 11)
+§4.3 on 11: 7 + 3 × 4 + 5 × 16 = 99, and 99 = 9 × 11 + 0, so 0
+§4.3 table: x = 4: 3 × 4 = 12, 5 × 16 = 80, 7 + 12 + 80 = 99; 99 - 99 = 0 (9 laps of 11)
+§4.3 on 11: 7 + 3 × 5 + 5 × 25 = 147, and 147 = 13 × 11 + 4, so 4
+§4.3 table: x = 5: 3 × 5 = 15, 5 × 25 = 125, 7 + 15 + 125 = 147; 147 - 143 = 4 (13 laps of 11)
+§4.3 Ananya (1, 4), Bhuvan (2, 0), Chitra (3, 6), Dev (4, 0), Esha (5, 4)
+§4.3 7 + 3x + 5x^2 on 11 at x = 0..10: 7, 4, 0, 6, 0, 4, 7, 9, 10, 10, 9
+§4.3 two points of a bend: the 11 × 11 = 121 bends give every pair of heights once, for every secret
+§4.3 school bend through (1, 4), (2, 0) meeting the wall at 0: 0 + (8)x + (-4)x^2
+§4.3 school bend through (1, 4), (2, 0) meeting the wall at 4: 4 + (2)x + (-2)x^2
+§4.3 school bend through (1, 4), (2, 0) meeting the wall at 7: 7 + (-5/2)x + (-1/2)x^2
+§4.3 school bend through (1, 4), (2, 0) meeting the wall at 10: 10 + (-7)x + (1)x^2
+§4.3 degree: a line 1, the bend 2; any t of n: degree t - 1
+§4.4 A and B: climb from x = 1 to 2: 2 - 10 = -8, and -8 + 11 = 3
+§4.4 A and B: one step back from 10: 10 - 3 = 7
+§4.4 A and C: climb over two steps: 5 - 10 = -5, and -5 + 11 = 6
+§4.4 one half on 11 is 6: 2 × 6 = 12 = 1 × 11 + 1
+§4.4 A and C: one step is 6 × 6 = 36, and 36 = 3 × 11 + 3, so 3
+§4.4 A and C: one step back from 10: 10 - 3 = 7
+§4.4 B and C: climb from x = 2 to 3: 5 - 2 = 3; two steps back from 2: 2 - 3 - 3 = -4, and -4 + 11 = 7
+§4.4 A and B folded: A - (B - A) = 2 × A - 1 × B
+§4.4 A and B as a mix: secret = 2 × 10 - 2 = 18, and 18 = 1 × 11 + 7, so 7
+§4.4 A and C folded: A - 1/2 × (C - A) = A + 1/2 × A - 1/2 × C = 3/2 × A - 1/2 × C
+§4.4 on 11: 3/2 = 3 × 6 = 18, and 18 = 1 × 11 + 7, so 7; -1/2 = 0 - 6, and 11 - 6 = 5
+§4.4 A and C as a mix: 3/2 × 10 - 1/2 × 5 = 15 - 5/2 = 25/2; on 11: 7 × 10 + 5 × 5 = 70 + 25 = 95, and 95 = 8 × 11 + 7, so 7
+§4.4 B and C as a mix: 3 × 2 - 2 × 5 = 6 - 10 = -4, so 7; on 11: 3 × 2 + 9 × 5 = 6 + 45 = 51, and 51 = 4 × 11 + 7, so 7
+§4.4 weights for A and B (x = 1, 2): 2, -1; add up to 1; on 11: 2, 10
+§4.4 weights for A and C (x = 1, 3): 3/2, -1/2; add up to 1; on 11: 7, 5
+§4.4 weights for B and C (x = 2, 3): 3, -2; add up to 1; on 11: 3, 9
+§4.4 weights for A and B and C (x = 1, 2, 3): 3, -3, 1; add up to 1; on 11: 3, 8, 1
+§4.4 weight recipe for A with C: 3 / (3 - 1) = 3/2; for C with A: 1 / (1 - 3) = -1/2
+§4.4 weight for A with B and C: 2/(2 - 1) × 3/(3 - 1) = 2 × 3/2 = 3
+§4.4 weight for B with A and C: 1/(1 - 2) × 3/(3 - 2) = -1 × 3 = -3
+§4.4 weight for C with A and B: 1/(1 - 3) × 2/(2 - 3) = -1/2 × -2 = 1
+§4.4 the bend from A, B, C: 3 × 4 - 3 × 0 + 1 × 6 = 12 - 0 + 6 = 18, and 18 = 1 × 11 + 7, so 7
+§4.4 the bend's (1, 4), (2, 0) read as a line: 2 × 4 - 0 = 8, not 7
+§4.5 Ananya's line 92 + 412x at x = 1: 92 + 412 = 504
+§4.5 Ananya's line 92 + 412x at x = 2: 92 + 824 = 916
+§4.5 Ananya's line 92 + 412x at x = 3: 92 + 1236 = 1328, and 1328 = 1 × 997 + 331, so 331
+§4.5 Bhuvan's line 78 + 655x at x = 1: 78 + 655 = 733
+§4.5 Bhuvan's line 78 + 655x at x = 2: 78 + 1310 = 1388, and 1388 = 1 × 997 + 391, so 391
+§4.5 Bhuvan's line 78 + 655x at x = 3: 78 + 1965 = 2043, and 2043 = 2 × 997 + 49, so 49
+§4.5 Chitra's line 88 + 506x at x = 1: 88 + 506 = 594
+§4.5 Chitra's line 88 + 506x at x = 2: 88 + 1012 = 1100, and 1100 = 1 × 997 + 103, so 103
+§4.5 Chitra's line 88 + 506x at x = 3: 88 + 1518 = 1606, and 1606 = 1 × 997 + 609, so 609
+§4.5 Ananya (x = 1) holds 504, 733, 594: 504 + 733 = 1237, past 997, so 1237 - 997 = 240; then 240 + 594 = 834
+§4.5 Bhuvan (x = 2) holds 916, 391, 103: 916 + 391 = 1307, past 997, so 1307 - 997 = 310; then 310 + 103 = 413
+§4.5 Chitra (x = 3) holds 331, 49, 609: 331 + 49 = 380; then 380 + 609 = 989
+§4.5 the sum's slope: 412 + 655 = 1067, so 70; 70 + 506 = 576
+§4.5 258 + 576 × 1 = 834
+§4.5 258 + 576 × 2 = 1410, and 1410 = 1 × 997 + 413, so 413
+§4.5 258 + 576 × 3 = 1986, and 1986 = 1 × 997 + 989, so 989
+§4.5 A and B: 2 × 834 = 1668, and 1668 - 413 = 1255, past 997, so 1255 - 997 = 258
+§4.5 average 258 / 3 = 86
+§4.5 A and C, walking: 989 - 834 = 155 over two steps; half of 155: (155 + 997) / 2 = 1152 / 2 = 576; 834 - 576 = 258
+§4.5 B and C: 3 × 413 = 1239, 2 × 989 = 1978; 1239 - 1978 = -739, and -739 + 997 = 258
+§4.5 Ananya and Bhuvan together hold Chitra's (1, 594) and (2, 103): 2 × 594 = 1188, 1188 - 103 = 1085, and 1085 - 997 = 88
+§4.5 what the answer gives away: 3 × 86 - 92 = 166 for the other two
+§4.7 Ananya's total: 16548333439187698966 + 12218867425214556403 + 11447387345804869143 on Field64 = 3321100071377955870
+§4.7 2 × 3321100071377955870 = 6,642,200,142,755,911,740; minus 6,642,200,142,755,911,482 = 258
+§4.7 the weight for B, -1 on Field64: 18446744069414584321 - 1 = 18446744069414584320
+§4.7 A and C, and B and C, also give 258: Chitra's point lies on the line
+§4.7 messages: 3 × 2 = 6 pieces, 3 × 2 = 6 totals: 12 messages of 14 bytes, 12 × 14 = 168 bytes
+§4.7 laptop dies: Chitra's 2 pieces arrive, totals 2 (A to B, B to A)
+§4.8 1,000 splits and 3 edge cases = 1,003 splits; 3 read-backs each = 3,009, checked twice: 6,018
+§4.8 6,426 heights + 3,009 + 3,009 = 12,444 answers
+§4.11 4 + 2x on 11: 4 + 2 = 6, 4 + 4 = 8, 4 + 6 = 10
+§4.11 x = 1: 10 × 6 = 60, and 60 = 5 × 11 + 5, so 5
+§4.11 x = 2: 2 × 8 = 16, and 16 = 1 × 11 + 5, so 5
+§4.11 x = 3: 5 × 10 = 50, and 50 = 4 × 11 + 6, so 6
+§4.11 7 × 4 = 28, and 28 = 2 × 11 + 6, so 6
+§4.11 A and B: 2 × 5 - 5 = 5, not 6
+§4.11 A and C: 7 × 5 + 5 × 6 = 35 + 30 = 65, and 65 = 5 × 11 + 10, so 10, not 6
+§4.11 B and C: 3 × 5 + 9 × 6 = 15 + 54 = 69, and 69 = 6 × 11 + 3, so 3, not 6
+§4.11 the products as heights 5, 5, 6 climb 0, then 1: not a line
+§4.11 A, B and C: 3 × 5 + 8 × 5 + 1 × 6 = 15 + 40 + 6 = 61, and 61 = 5 × 11 + 6, so 6
+§4.11 (7 + 3x)(4 + 2x) = 28 + 14x + 12x + 6x^2 = 28 + 26x + 6x^2; on 11: 6 + 4x + 6x^2
+§4.11 6 + 4 × 1 + 6 × 1 = 16, and 16 = 1 × 11 + 5, so 5
+§4.11 6 + 4 × 2 + 6 × 4 = 38, and 38 = 3 × 11 + 5, so 5
+§4.11 6 + 4 × 3 + 6 × 9 = 72, and 72 = 6 × 11 + 6, so 6
+§4.11 its x^2 part: 3 × 2 = 6, the two hidden slopes multiplied
+§4.11 degrees: line × line = 2 (3 points); × a third line = 3 (4 points)
+§4.10 Your turn: its answers print with --answers
+# python3 code/ch04-shamir/byhand.py --answers | grep -F '§4.10 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§4.10 exercise 1: 5 + 4x on 11: (1, 9); 5 + 8 = 13 = 1 × 11 + 2, (2, 2); 5 + 12 = 17 = 1 × 11 + 6, (3, 6)
+§4.10 exercise 1: 2 × 9 = 18, 18 - 2 = 16, and 16 = 1 × 11 + 5, so 5
+§4.10 exercise 2, Bhuvan's (2, 2): secret:slope 0:1, 1:6, 2:0, 3:5, 4:10, 5:4, 6:9, 7:3, 8:8, 9:2, 10:7
+§4.10 exercise 3: any 3 of 5: 10 groups of three, 10 pairs

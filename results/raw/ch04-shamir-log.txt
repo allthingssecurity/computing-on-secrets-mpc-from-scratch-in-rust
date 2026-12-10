@@ -1,0 +1,119 @@
+# cargo run -q --release -- shamir 92 78 88 --seed 20261210 --log
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+pieces on a line, any 2 of 3 finish, seed 20261210
+on Field64, a clock of 18446744069414584321 hours
+
+Ananya (A) on 127.0.0.1:7500, x = 1
+  own number  92
+  line        92 + 16548333439187698874x
+  pieces      14649922808960813519 to Bhuvan (x = 2)
+  -> Bhuvan piece 14649922808960813519
+     [00 00 00 0a 01 00 cb 4e fb 2d 17 00 89 cf]
+              12751512178733928072 to Chitra (x = 3)
+  -> Chitra piece 12751512178733928072
+     [00 00 00 0a 01 00 b0 f6 78 c4 22 80 ce 88]
+              16548333439187698966 kept (x = 1)
+  receives    12218867425214556403 from Bhuvan
+  <- Bhuvan piece 12218867425214556403
+     [00 00 00 0a 01 01 a9 92 23 2f 55 81 68 f3]
+              11447387345804869143 from Chitra
+  <- Chitra piece 11447387345804869143
+     [00 00 00 0a 01 02 9e dd 4a 23 e1 00 3e 17]
+  total       3321100071377955870
+  -> Bhuvan total 3321100071377955870
+     [00 00 00 0a 02 00 2e 16 ea eb 42 01 ec 1e]
+  -> Chitra total 3321100071377955870
+     [00 00 00 0a 02 00 2e 16 ea eb 42 01 ec 1e]
+  <- Bhuvan total 6642200142755911482
+     [00 00 00 0a 02 01 5c 2d d5 d6 84 03 d7 3a]
+  <- Chitra total 9963300214133867094
+     [00 00 00 0a 02 02 8a 44 c0 c1 c6 05 c2 56]
+  read out    A 3321100071377955870 (x = 1)
+              B 6642200142755911482 (x = 2)
+              C 9963300214133867094 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 92
+              pieces 12218867425214556403, 11447387345804869143
+              totals 3321100071377955870, 6642200142755911482,
+                     9963300214133867094
+
+Bhuvan (B) on 127.0.0.1:7501, x = 2
+  own number  78
+  line        78 + 12218867425214556325x
+  pieces      12218867425214556403 to Ananya (x = 1)
+  -> Ananya piece 12218867425214556403
+     [00 00 00 0a 01 01 a9 92 23 2f 55 81 68 f3]
+              18209858206229084732 to Chitra (x = 3)
+  -> Chitra piece 18209858206229084732
+     [00 00 00 0a 01 01 fc b6 69 8f 00 84 3a 3c]
+              5990990781014528407 kept (x = 2)
+  receives    14649922808960813519 from Ananya
+  <- Ananya piece 14649922808960813519
+     [00 00 00 0a 01 00 cb 4e fb 2d 17 00 89 cf]
+              4448030622195153877 from Chitra
+  <- Chitra piece 4448030622195153877
+     [00 00 00 0a 01 02 3d ba 94 48 c2 00 7b d5]
+  total       6642200142755911482
+  -> Ananya total 6642200142755911482
+     [00 00 00 0a 02 01 5c 2d d5 d6 84 03 d7 3a]
+  -> Chitra total 6642200142755911482
+     [00 00 00 0a 02 01 5c 2d d5 d6 84 03 d7 3a]
+  <- Ananya total 3321100071377955870
+     [00 00 00 0a 02 00 2e 16 ea eb 42 01 ec 1e]
+  <- Chitra total 9963300214133867094
+     [00 00 00 0a 02 02 8a 44 c0 c1 c6 05 c2 56]
+  read out    A 3321100071377955870 (x = 1)
+              B 6642200142755911482 (x = 2)
+              C 9963300214133867094 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 78
+              pieces 14649922808960813519, 4448030622195153877
+              totals 3321100071377955870, 6642200142755911482,
+                     9963300214133867094
+
+Chitra (C) on 127.0.0.1:7502, x = 3
+  own number  88
+  line        88 + 11447387345804869055x
+  pieces      11447387345804869143 to Ananya (x = 1)
+  -> Ananya piece 11447387345804869143
+     [00 00 00 0a 01 02 9e dd 4a 23 e1 00 3e 17]
+              4448030622195153877 to Bhuvan (x = 2)
+  -> Bhuvan piece 4448030622195153877
+     [00 00 00 0a 01 02 3d ba 94 48 c2 00 7b d5]
+              15895417968000022932 kept (x = 3)
+  receives    12751512178733928072 from Ananya
+  <- Ananya piece 12751512178733928072
+     [00 00 00 0a 01 00 b0 f6 78 c4 22 80 ce 88]
+              18209858206229084732 from Bhuvan
+  <- Bhuvan piece 18209858206229084732
+     [00 00 00 0a 01 01 fc b6 69 8f 00 84 3a 3c]
+  total       9963300214133867094
+  -> Ananya total 9963300214133867094
+     [00 00 00 0a 02 02 8a 44 c0 c1 c6 05 c2 56]
+  -> Bhuvan total 9963300214133867094
+     [00 00 00 0a 02 02 8a 44 c0 c1 c6 05 c2 56]
+  <- Ananya total 3321100071377955870
+     [00 00 00 0a 02 00 2e 16 ea eb 42 01 ec 1e]
+  <- Bhuvan total 6642200142755911482
+     [00 00 00 0a 02 01 5c 2d d5 d6 84 03 d7 3a]
+  read out    A 3321100071377955870 (x = 1)
+              B 6642200142755911482 (x = 2)
+              C 9963300214133867094 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 88
+              pieces 12751512178733928072, 18209858206229084732
+              totals 3321100071377955870, 6642200142755911482,
+                     9963300214133867094

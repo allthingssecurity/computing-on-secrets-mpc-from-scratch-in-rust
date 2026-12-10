@@ -1,0 +1,71 @@
+# cargo run -q --release -- shamir 92 78 88 --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+pieces on a line, any 2 of 3 finish, seed 20261210
+on Field64, a clock of 18446744069414584321 hours
+
+Ananya (A) on 127.0.0.1:7500, x = 1
+  own number  92
+  line        92 + 16548333439187698874x
+  pieces      14649922808960813519 to Bhuvan (x = 2)
+              12751512178733928072 to Chitra (x = 3)
+              16548333439187698966 kept (x = 1)
+  receives    12218867425214556403 from Bhuvan
+              11447387345804869143 from Chitra
+  total       3321100071377955870
+  read out    A 3321100071377955870 (x = 1)
+              B 6642200142755911482 (x = 2)
+              C 9963300214133867094 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 92
+              pieces 12218867425214556403, 11447387345804869143
+              totals 3321100071377955870, 6642200142755911482,
+                     9963300214133867094
+
+Bhuvan (B) on 127.0.0.1:7501, x = 2
+  own number  78
+  line        78 + 12218867425214556325x
+  pieces      12218867425214556403 to Ananya (x = 1)
+              18209858206229084732 to Chitra (x = 3)
+              5990990781014528407 kept (x = 2)
+  receives    14649922808960813519 from Ananya
+              4448030622195153877 from Chitra
+  total       6642200142755911482
+  read out    A 3321100071377955870 (x = 1)
+              B 6642200142755911482 (x = 2)
+              C 9963300214133867094 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 78
+              pieces 14649922808960813519, 4448030622195153877
+              totals 3321100071377955870, 6642200142755911482,
+                     9963300214133867094
+
+Chitra (C) on 127.0.0.1:7502, x = 3
+  own number  88
+  line        88 + 11447387345804869055x
+  pieces      11447387345804869143 to Ananya (x = 1)
+              4448030622195153877 to Bhuvan (x = 2)
+              15895417968000022932 kept (x = 3)
+  receives    12751512178733928072 from Ananya
+              18209858206229084732 from Bhuvan
+  total       9963300214133867094
+  read out    A 3321100071377955870 (x = 1)
+              B 6642200142755911482 (x = 2)
+              C 9963300214133867094 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 88
+              pieces 12751512178733928072, 18209858206229084732
+              totals 3321100071377955870, 6642200142755911482,
+                     9963300214133867094

@@ -1,0 +1,44 @@
+# cargo run -q --release -- shamir 92 78 88 (random from the OS), twice: Ananya's block
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya (A) on 127.0.0.1:7500, x = 1
+  own number  92
+  line        92 + 6226047561298012788x
+  pieces      12452095122596025668 to Bhuvan (x = 2)
+              231398614479454135 to Chitra (x = 3)
+              6226047561298012880 kept (x = 1)
+  receives    4160096802725347882 from Bhuvan
+              12315034610480841928 from Chitra
+  total       4254434905089618369
+  read out    A 4254434905089618369 (x = 1)
+              B 8508869810179236480 (x = 2)
+              C 12763304715268854591 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 92
+              pieces 4160096802725347882, 12315034610480841928
+              totals 4254434905089618369, 8508869810179236480,
+                     12763304715268854591
+Ananya (A) on 127.0.0.1:7500, x = 1
+  own number  92
+  line        92 + 9716633095570472007x
+  pieces      986522121726359785 to Bhuvan (x = 2)
+              10703155217296831792 to Chitra (x = 3)
+              9716633095570472099 kept (x = 1)
+  receives    13921544811421179969 from Bhuvan
+              15180249195822334199 from Chitra
+  total       1924938963984817625
+  read out    A 1924938963984817625 (x = 1)
+              B 3849877927969634992 (x = 2)
+              C 5774816891954452359 (x = 3)
+  weights     2 for A
+              18446744069414584320 for B
+  sum         258 on the clock
+  check       C's point lies on it
+  average     258 / 3 = 86
+  has seen    own 92
+              pieces 13921544811421179969, 15180249195822334199
+              totals 1924938963984817625, 3849877927969634992,
+                     5774816891954452359

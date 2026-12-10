@@ -12,6 +12,7 @@ pub mod field;
 pub mod friend;
 pub mod net;
 pub mod random;
+pub mod shamir;
 pub mod share;
 pub mod slips;
 

@@ -1,7 +1,7 @@
 # Chapter 3, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch03_answers.rs`
-checks every answer here, and `python3 ch03-clock/byhand.py --answers | grep -F '§3.12'`
+checks every answer here, and `python3 ch03-clock/byhand.py | grep -F '§3.12'`
 prints the by-hand ones.
 
 ## 1. A salary in three pieces on the 7-hour clock
@@ -46,7 +46,7 @@ on its own is as random-looking as the total it came from.
 
 `cargo run -q --release --example ch03_yourturn -- --answers` runs this
 answer; add `| lab/vdaf-venv/bin/python ch03-clock/referee.py` and the
-CFRG reference code checks its six lines of arithmetic.
+CFRG reference code checks its five lines of arithmetic.
 
 This works because the average here is a whole number. If the sum were not
 a multiple of 3, the clock would still answer "which hour times 3 gives

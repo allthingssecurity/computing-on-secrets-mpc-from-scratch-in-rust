@@ -1,12 +1,15 @@
 //! The `huddle` command. Chapter 1 adds `huddle slips`; chapter 2 adds
-//! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`.
+//! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`;
+//! chapter 4 adds `huddle shamir`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
 use huddle::friend::{Friend, NAMES, letter};
 use huddle::random::Random;
-use std::io::Write;
+use huddle::shamir;
+use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, Command, ExitCode, Stdio};
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
@@ -30,6 +33,17 @@ const USAGE: &str = "usage:
   huddle clock --values N [--seed S]
       sums, differences, products and inverses on Field64 for N random
       pairs (and some edge cases), one per line, for a referee to check
+  huddle shamir NUMBER... [--threshold T] [--clock HOURS] [--seed S]
+         [--kill A..J] [--log]
+      pieces on a line (any 2 of the friends finish, unless --threshold
+      says), Field64 unless --clock says; --kill C stops Chitra's process
+      once her pieces are sent, as if her laptop died
+  huddle shamir --me A --friends N NUMBER [--threshold T] [--clock HOURS]
+         [--seed S] [--dies-after-pieces] [--log]
+      one friend only, in a terminal of her own
+  huddle shamir --values N [--seed S]
+      N random splits on Field64 and their read-backs, one per line, for
+      a referee to check
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -42,6 +56,9 @@ struct Options {
     seed: Option<u64>,
     spread: Option<i64>,
     clock: Option<u64>,
+    threshold: Option<usize>,
+    kill: Option<usize>,
+    dies: bool,
     log: bool,
 }
 
@@ -53,6 +70,9 @@ fn parse(args: &[String]) -> Result<Options, String> {
         seed: None,
         spread: None,
         clock: None,
+        threshold: None,
+        kill: None,
+        dies: false,
         log: false,
     };
     let mut it = args.iter();
@@ -65,11 +85,12 @@ fn parse(args: &[String]) -> Result<Options, String> {
             "--spread" => o.spread = Some(number(&value("--spread")?)?),
             "--clock" => o.clock = Some(number(&value("--clock")?)?),
             "--friends" => o.friends = Some(number(&value("--friends")?)?),
-            "--me" => {
-                let v = value("--me")?;
-                let k = (0..NAMES.len()).find(|&k| v == letter(k).to_string());
-                o.me = Some(k.ok_or(format!("--me {v}: a letter, A to J"))?);
+            "--me" => o.me = Some(party(&value("--me")?)?),
+            "--kill" => o.kill = Some(party(&value("--kill")?)?),
+            "--threshold" => {
+                o.threshold = Some(number(&value("--threshold")?)?)
             }
+            "--dies-after-pieces" => o.dies = true,
             "--log" => o.log = true,
             _ => o.numbers.push(number(a)?),
         }
@@ -78,6 +99,12 @@ fn parse(args: &[String]) -> Result<Options, String> {
         return Err("--spread must be 0 or more".into());
     }
     Ok(o)
+}
+
+/// A party letter, A to J, as a friend's number: 0 for A.
+fn party(v: &str) -> Result<usize, String> {
+    let k = (0..NAMES.len()).find(|&k| v == letter(k).to_string());
+    k.ok_or(format!("{v}: a party letter, A to J"))
 }
 
 fn number<T: std::str::FromStr>(s: &str) -> Result<T, String> {
@@ -114,6 +141,18 @@ fn main() -> ExitCode {
             }
         }),
         Some("clock") => clock_command(&args[1..]),
+        Some("shamir") if args.iter().any(|a| a == "--values") => {
+            values_command(&args[1..])
+        }
+        Some("shamir") => parse(&args[1..]).and_then(|o| {
+            if o.spread.is_some() {
+                return Err("shamir: no --spread on a clock".into());
+            }
+            match o.me {
+                Some(me) => one_friend(&o, me, "shamir"),
+                None => launch(&o, "shamir"),
+            }
+        }),
         _ => Err(USAGE.to_string()),
     };
     match result {
@@ -147,6 +186,14 @@ fn one_friend(o: &Options, me: usize, what: &str) -> Result<(), String> {
         Some(s) => Random::Seeded(s + me as u64),
         None => Random::Os,
     };
+    if what == "shamir" {
+        let t = o.threshold.unwrap_or(2);
+        let evening = friend.run_shamir(&clock(o)?, t, o.dies, &mut coins)?;
+        for line in evening.story {
+            println!("{line}");
+        }
+        return Ok(());
+    }
     if what == "pieces" {
         let evening = friend.run_on_clock(&clock(o)?, &mut coins)?;
         for line in evening.story {
@@ -168,8 +215,9 @@ fn clock(o: &Options) -> Result<Clock, String> {
 }
 
 /// Starts one process per number, each given only its own number, and
-/// prints what each printed, friend by friend. `what` is "slips" or
-/// "pieces".
+/// prints what each printed, friend by friend. `what` is "slips",
+/// "pieces" or "shamir". With --kill, one friend's process is stopped
+/// (SIGKILL, as `kill -9` sends) as soon as she says her pieces are out.
 fn launch(o: &Options, what: &str) -> Result<(), String> {
     let n = o.numbers.len();
     if !(2..=NAMES.len()).contains(&n) {
@@ -185,7 +233,23 @@ fn launch(o: &Options, what: &str) -> Result<(), String> {
         None => "random from the OS".to_string(),
     };
     let mut flags = Vec::new();
-    if what == "pieces" {
+    if o.kill.is_some() && what != "shamir" {
+        return Err("--kill is for huddle shamir".into());
+    }
+    if o.kill.is_some_and(|k| k >= n) {
+        return Err("--kill: no such friend".into());
+    }
+    if what == "shamir" {
+        let c = clock(o)?;
+        let t = o.threshold.unwrap_or(2);
+        shamir::check_plan(&c, t, n).map_err(|e| e.to_string())?;
+        let name = if c == FIELD64 { "Field64, " } else { "" };
+        let shape = if t == 2 { "a line" } else { "a curve" };
+        println!("pieces on {shape}, any {t} of {n} finish, {coins}");
+        println!("on {name}a clock of {} hours", c.hours());
+        flags.extend(["--clock".to_string(), c.hours().to_string()]);
+        flags.extend(["--threshold".to_string(), t.to_string()]);
+    } else if what == "pieces" {
         let c = clock(o)?;
         let name = if c == FIELD64 { "Field64, " } else { "" };
         println!("pieces on {name}a clock of {} hours, {coins}", c.hours());
@@ -204,11 +268,15 @@ fn launch(o: &Options, what: &str) -> Result<(), String> {
     }
     let mut children: Vec<Child> = Vec::new();
     for (k, x) in o.numbers.iter().enumerate() {
-        let child = Command::new(&me)
-            .arg(what)
+        let mut cmd = Command::new(&me);
+        cmd.arg(what)
             .args(["--me", &letter(k).to_string()])
             .args(["--friends", &n.to_string()])
-            .args(&flags)
+            .args(&flags);
+        if o.kill == Some(k) {
+            cmd.arg("--dies-after-pieces");
+        }
+        let child = cmd
             .arg(x.to_string())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -221,10 +289,38 @@ fn launch(o: &Options, what: &str) -> Result<(), String> {
             }
         }
     }
+    // The friend whose laptop dies: read what she prints as she prints
+    // it, and stop her process when she says it dies.
+    let dying: Option<(usize, Arc<Mutex<Vec<String>>>)> = o.kill.map(|k| {
+        let lines = Arc::new(Mutex::new(Vec::new()));
+        let out = children[k].stdout.take();
+        let keep = Arc::clone(&lines);
+        thread::spawn(move || {
+            if let Some(out) = out {
+                for line in BufReader::new(out).lines().map_while(Result::ok) {
+                    keep.lock().unwrap().push(line);
+                }
+            }
+        });
+        (k, lines)
+    });
+    let mut killed = false;
     // Wait for all; if one fails, the others would wait for her in vain.
     loop {
         let mut done = 0;
-        for c in children.iter_mut() {
+        if let Some((k, lines)) = &dying {
+            let said = lines.lock().unwrap().iter().any(|l| l.contains("dies"));
+            if said && !killed {
+                let _ = children[*k].kill();
+                let _ = children[*k].wait();
+                killed = true;
+            }
+        }
+        for (k, c) in children.iter_mut().enumerate() {
+            if killed && dying.as_ref().is_some_and(|d| d.0 == k) {
+                done += 1;
+                continue;
+            }
             match c.try_wait() {
                 Ok(Some(s)) if !s.success() => {
                     let msg = output(c.stderr.take());
@@ -244,8 +340,19 @@ fn launch(o: &Options, what: &str) -> Result<(), String> {
         }
         thread::sleep(Duration::from_millis(5));
     }
-    for c in children.iter_mut() {
-        print!("\n{}", output(c.stdout.take()));
+    for (k, c) in children.iter_mut().enumerate() {
+        match &dying {
+            Some((d, lines)) if *d == k => {
+                // Give the reader thread a moment to take the last lines.
+                thread::sleep(Duration::from_millis(50));
+                println!();
+                for line in lines.lock().unwrap().iter() {
+                    println!("{line}");
+                }
+                println!("  (stopped by the launcher, as kill -9 would)");
+            }
+            _ => print!("\n{}", output(c.stdout.take())),
+        }
     }
     Ok(())
 }
@@ -487,6 +594,81 @@ fn clock_command(args: &[String]) -> Result<(), String> {
                 Some(i) => writeln!(out, "inv {a} = {i}")?,
                 None => writeln!(out, "inv {a} = none")?,
             }
+        }
+        out.flush()
+    })();
+    Ok(())
+}
+
+/// `huddle shamir --values N`: N random splits on Field64 (with the edge
+/// secrets 0, 1 and the last hour first), each followed by read-backs
+/// from three groups of t friends. code/ch04-shamir/referee.py checks
+/// every line with the CFRG reference code's own interpolation. Lines:
+///   split T N | secret c1 c2 ... | y1 y2 ... yN
+///   recover x1 x2 ... | y1 y2 ... | secret
+fn values_command(args: &[String]) -> Result<(), String> {
+    let (mut values, mut seed) = (None, None);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        let mut value = |name: &str| {
+            it.next().cloned().ok_or(format!("{name} needs a value"))
+        };
+        match a.as_str() {
+            "--values" => values = Some(number::<u32>(&value("--values")?)?),
+            "--seed" => seed = Some(number::<u64>(&value("--seed")?)?),
+            _ => return Err(format!("shamir --values: unknown argument {a}")),
+        }
+    }
+    let count = values.ok_or("shamir: --values N")?;
+    let mut coins = seed.map_or(Random::Os, Random::Seeded);
+    let f = FIELD64;
+    let p = f.hours();
+    let list = |v: &[u64]| {
+        let s: Vec<String> = v.iter().map(|h| h.to_string()).collect();
+        s.join(" ")
+    };
+    let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+    let mut lines = vec![format!("# Field64, {count} splits and 3 edge cases")];
+    for i in 0..count as u64 + 3 {
+        let secret = match i {
+            0 => 0,
+            1 => 1,
+            2 => p - 1,
+            _ => coins.below(p),
+        };
+        // t from 1 to 5, n from t to 10, chosen by the coins too.
+        let t = 1 + coins.below(5) as usize;
+        let n = t + coins.below(11 - t as u64) as usize;
+        let curve = shamir::random_curve(&f, secret, t, &mut coins)
+            .map_err(|e| e.to_string())?;
+        let ys: Vec<u64> = (1..=n as u64)
+            .map(|x| shamir::height(&f, &curve, x))
+            .collect();
+        lines.push(format!("split {t} {n} | {} | {}", list(&curve), list(&ys)));
+        // The first t friends, the last t, and t picked by the coins.
+        let mut picked: Vec<usize> = (0..n).collect();
+        for j in 0..t {
+            let r = j + coins.below((n - j) as u64) as usize;
+            picked.swap(j, r);
+        }
+        let groups = [
+            (0..t).collect::<Vec<_>>(),
+            (n - t..n).collect(),
+            picked[..t].to_vec(),
+        ];
+        for g in groups {
+            let pts: Vec<(u64, u64)> =
+                g.iter().map(|&k| (k as u64 + 1, ys[k])).collect();
+            let s = shamir::recover(&f, &pts).map_err(|e| e.to_string())?;
+            let xs: Vec<u64> = pts.iter().map(|&(x, _)| x).collect();
+            let hs: Vec<u64> = pts.iter().map(|&(_, h)| h).collect();
+            lines.push(format!("recover {} | {} | {s}", list(&xs), list(&hs)));
+        }
+    }
+    // Written by hand, so that a pipe into `head` stops quietly.
+    let _ = (|| -> std::io::Result<()> {
+        for l in lines {
+            writeln!(out, "{l}")?;
         }
         out.flush()
     })();

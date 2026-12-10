@@ -1,0 +1,14 @@
+# cargo run -q --release --example ch04_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your pieces of 92, any 3 of 5 (seed 20261210)
+  not yet: 0 pieces, one per friend wanted
+The book's pieces of 92, any 3 of 5 (seed 20261210)
+  Ananya  x = 1  5427009294466381215
+  Bhuvan  x = 2  7058114368904711157
+  Chitra  x = 3  4893315223314989918
+  Dev     x = 4  17379355927111801819
+  Esha    x = 5  7622748341465978218
+  any 3 of the 5: 10 of 10 groups find 92
+  any 2 of the 5: 0 of 10 pairs find 92
+  right: every three find the salary, no two do, and
+  other coins give other pieces

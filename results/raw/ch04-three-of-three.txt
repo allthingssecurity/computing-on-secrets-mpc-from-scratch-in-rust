@@ -1,0 +1,7 @@
+# cargo run -q --release -- shamir 92 78 88 --threshold 3 --seed 20261210 --kill C (exit status 1)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+pieces on a curve, any 3 of 3 finish, seed 20261210
+on Field64, a clock of 18446744069414584321 hours
+huddle: error: Ananya (A): 2 totals, and any 3 are needed
+(exit status 1)

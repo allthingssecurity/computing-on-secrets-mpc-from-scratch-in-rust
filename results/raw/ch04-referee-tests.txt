@@ -1,0 +1,4 @@
+# cargo test -q --test ch04_shamir in code/referee (CARGO_TARGET_DIR=code/target/referee, VDAF_VECTORS from env.sh)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s

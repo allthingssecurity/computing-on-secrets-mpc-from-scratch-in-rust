@@ -68,6 +68,16 @@ pub const PATIENCE: Duration = Duration::from_secs(10);
 /// its own. The friend may not be listening yet (the processes start at
 /// slightly different moments), so it tries again until PATIENCE runs out.
 pub fn send(port: u16, msg: &Message) -> Result<(), String> {
+    send_within(port, msg, PATIENCE)
+}
+
+/// `send`, giving up after `patience` (chapter 4: a friend whose laptop
+/// has died is not waited for as long).
+pub fn send_within(
+    port: u16,
+    msg: &Message,
+    patience: Duration,
+) -> Result<(), String> {
     let start = Instant::now();
     loop {
         match TcpStream::connect(("127.0.0.1", port)) {
@@ -76,7 +86,7 @@ pub fn send(port: u16, msg: &Message) -> Result<(), String> {
                     .write_all(&msg.to_bytes())
                     .map_err(|e| format!("sending to port {port}: {e}"));
             }
-            Err(e) if start.elapsed() > PATIENCE => {
+            Err(e) if start.elapsed() > patience => {
                 return Err(format!("nobody answers on port {port}: {e}"));
             }
             Err(_) => thread::sleep(Duration::from_millis(20)),
@@ -86,16 +96,24 @@ pub fn send(port: u16, msg: &Message) -> Result<(), String> {
 
 /// Waits for the next message on the listener (one per connection).
 pub fn receive(listener: &TcpListener) -> Result<Message, String> {
+    receive_within(listener, PATIENCE)
+}
+
+/// `receive`, giving up after `patience`.
+pub fn receive_within(
+    listener: &TcpListener,
+    patience: Duration,
+) -> Result<Message, String> {
     let start = Instant::now();
     listener.set_nonblocking(true).map_err(|e| e.to_string())?;
     let mut s = loop {
         match listener.accept() {
             Ok((s, _)) => break s,
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                if start.elapsed() > PATIENCE {
+                if start.elapsed() > patience {
                     return Err(format!(
                         "waited {} s for a message",
-                        PATIENCE.as_secs()
+                        patience.as_secs()
                     ));
                 }
                 thread::sleep(Duration::from_millis(5));
