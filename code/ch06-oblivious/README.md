@@ -9,9 +9,7 @@
 - `run.sh`: for verifiers; rebuilds huddle, reruns byhand.py, every run
   the chapter quotes, the timings and the tests into
   `results/raw/ch06-*.txt`, and checks the seeded numbers. About two
-  minutes on the author's Mac, one line of progress per step. It
-  rewrites the book's copies of those files (only the timings and dates
-  change); `git checkout results` puts them back.
+  minutes on the author's Mac.
 
 There is no outside referee for oblivious transfer: nobody publishes
 known answers for it (research/facts.md, section 2.6). huddle checks

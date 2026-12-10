@@ -1,0 +1,33 @@
+# cargo run -q --release -- gmw who-earns-most 89 97 --seed 20261210 (answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya (A) on 127.0.0.1:7500
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+Bhuvan (B) on 127.0.0.1:7501
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+# cargo run -q --release -- gmw who-earns-most 97 97 --seed 20261210 (answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya (A) on 127.0.0.1:7500
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+Bhuvan (B) on 127.0.0.1:7501
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+# cargo run -q --release -- gmw who-earns-most 88 89 97 --seed 20261210 (answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya (A) on 127.0.0.1:7500
+  answer      winner 2: Chitra earns most
+Bhuvan (B) on 127.0.0.1:7501
+  answer      winner 2: Chitra earns most
+Chitra (C) on 127.0.0.1:7502
+  answer      winner 2: Chitra earns most
+# cargo run -q --release -- gmw who-earns-most 89 97 88 --seed 20261210 (answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya (A) on 127.0.0.1:7500
+  answer      winner 1: Bhuvan earns most
+Bhuvan (B) on 127.0.0.1:7501
+  answer      winner 1: Bhuvan earns most
+Chitra (C) on 127.0.0.1:7502
+  answer      winner 1: Bhuvan earns most
+# cargo run -q --release -- gmw who-earns-most 97 89 88 (random from the OS; answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  answer      winner 0: Ananya earns most
+  answer      winner 0: Ananya earns most
+  answer      winner 0: Ananya earns most

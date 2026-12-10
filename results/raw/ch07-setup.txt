@@ -1,0 +1,37 @@
+# sh lab/setup.sh circuits
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+setup: ok      code/lab/circuits/aes_128.txt (sha256 40423a0cdaf5d4d...)
+setup: ok      code/lab/circuits/sha256.txt (sha256 bd0a91bb7e97bb6...)
+setup: ok      code/lab/circuits/adder64.txt (sha256 2af215910deb166...)
+setup: ok      code/lab/circuits/sub64.txt (sha256 101ddefa1df1d65...)
+setup: ok      code/lab/circuits/mult64.txt (sha256 f8de307ac237572...)
+setup: ok      code/lab/circuits/zero_equal.txt (sha256 e942f8054c30b3b...)
+setup: ok      code/lab/circuits/comparator_32bit_unsigned_lt.txt (sha256 0d2e8e466adb525...)
+aes_128.txt: Bristol Fashion, inputs 128,128 -> 128, AND 6,400 XOR 28,176 INV 2,087, AND depth 60
+  FIPS-197 C.1: key 000102..0f, plaintext 00112233..ff -> 69c4e0d86a7b0430d8cdb78070b4c55a  OK
+sha256.txt: Bristol Fashion, inputs 512,256 -> 256, AND 22,573 XOR 110,644 INV 1,856, AND depth 1607
+  compression("abc" padded, IV) = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  OK
+adder64.txt: Bristol Fashion, inputs 64,64 -> 64, AND 63 XOR 313, AND depth 63
+  0xdeadbeef12345678 + 0xfedcba987654321 mod 2^64 = 0xee9b8a9899999999  OK
+  0xcb20 + 0xee48 mod 2^64 = 0x1b968  OK
+  0xffffffffffffffff + 0x1 mod 2^64 = 0x0  OK
+  0x0 + 0x1 mod 2^64 = 0x1  OK
+sub64.txt: Bristol Fashion, inputs 64,64 -> 64, AND 63 XOR 313 INV 63, AND depth 63
+  0xdeadbeef12345678 - 0xfedcba987654321 mod 2^64 = 0xcebff3458acf1357  OK
+  0xcb20 - 0xee48 mod 2^64 = 0xffffffffffffdcd8  OK
+  0xffffffffffffffff - 0x1 mod 2^64 = 0xfffffffffffffffe  OK
+  0x0 - 0x1 mod 2^64 = 0xffffffffffffffff  OK
+mult64.txt: Bristol Fashion, inputs 64,64 -> 64, AND 4,033 XOR 9,642, AND depth 63
+  0xdeadbeef12345678 * 0xfedcba987654321 mod 2^64 = 0x2e80340c70b88d78  OK
+  0xcb20 * 0xee48 mod 2^64 = 0xbd10e100  OK
+  0xffffffffffffffff * 0x1 mod 2^64 = 0xffffffffffffffff  OK
+  0x0 * 0x1 mod 2^64 = 0x0  OK
+zero_equal.txt: Bristol Fashion, inputs 64 -> 1, AND 63 INV 64, AND depth 6
+  0x0 == 0 -> 1  OK
+  0x1 == 0 -> 0  OK
+  0x8000000000000000 == 0 -> 0  OK
+  0xffffffffffffffff == 0 -> 0  OK
+comparator_32bit_unsigned_lt.txt: old Bristol Format, inputs 32,32 -> 1, AND 150 INV 150, AND depth 22
+  a < b, unsigned 32-bit, on 205 pairs (52000 < 61000 first): 205 right  OK
+bristol.py: 7 circuits, every answer right
+setup: done:  76K in code/lab

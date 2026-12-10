@@ -1,0 +1,48 @@
+# cargo run -q --release -- gmw who-earns-most 97 89 --seed 20261210 --log
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+
+2 friends on 127.0.0.1, ports 7500 and 7501, and Malini
+GMW on the circuit a > b: AND 64, XOR 190, AND depth 64
+seed 20261210
+
+Malini, the dealer, the day before
+  dealt       64 triples of bits (a, b, c = a AND b),
+              in pieces, to each of 2 friends
+  sent        70 bytes in all
+  has seen    the circuit (public); no friend's input
+
+Ananya (A) on 127.0.0.1:7500
+  own input   97, as 64 bits (wire 0 the lowest)
+  from Malini 64 triples of bits
+  round 1     a piece of each of her 64 bits to Bhuvan
+  rounds 2-65 one layer of AND gates each, 64 gates in all:
+              d and e pieces read out, d and e opened
+    layer 1   d = 0, e = 0
+    layer 2   d = 1, e = 1
+    layer 3   d = 1, e = 0
+    layer 4   d = 1, e = 1
+  round 66    pieces of the answer read out
+  answer      Ananya's > Bhuvan's: 1, Ananya earns more
+  counted     66 rounds, 66 messages and 403 bytes sent,
+              0.0034 s from the first round to the answer
+  has seen    her own input; random pieces of the others' bits;
+              128 opened bits (d and e, each under a fresh mask);
+              the answer
+
+Bhuvan (B) on 127.0.0.1:7501
+  own input   89, as 64 bits (wire 0 the lowest)
+  from Malini 64 triples of bits
+  round 1     a piece of each of his 64 bits to Ananya
+  rounds 2-65 one layer of AND gates each, 64 gates in all:
+              d and e pieces read out, d and e opened
+    layer 1   d = 0, e = 0
+    layer 2   d = 1, e = 1
+    layer 3   d = 1, e = 0
+    layer 4   d = 1, e = 1
+  round 66    pieces of the answer read out
+  answer      Ananya's > Bhuvan's: 1, Ananya earns more
+  counted     66 rounds, 66 messages and 403 bytes sent,
+              0.0054 s from the first round to the answer
+  has seen    his own input; random pieces of the others' bits;
+              128 opened bits (d and e, each under a fresh mask);
+              the answer

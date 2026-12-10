@@ -1,0 +1,57 @@
+# cargo run -q --release -- gmw who-earns-most 97 89 88 --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+
+3 friends on 127.0.0.1, ports 7500 to 7502, and Malini
+GMW on the circuit who earns most: AND 193, XOR 509, INV 1, AND depth 130
+seed 20261210
+
+Malini, the dealer, the day before
+  dealt       193 triples of bits (a, b, c = a AND b),
+              in pieces, to each of 3 friends
+  sent        258 bytes in all
+  has seen    the circuit (public); no friend's input
+
+Ananya (A) on 127.0.0.1:7500
+  own input   97, as 64 bits (wire 0 the lowest)
+  from Malini 193 triples of bits
+  round 1     a piece of each of her 64 bits to Bhuvan and Chitra
+  rounds 2-131
+              one layer of AND gates each, 193 gates in all:
+              d and e pieces read out, d and e opened
+  round 132   pieces of the answer read out
+  answer      winner 0: Ananya earns most
+  counted     132 rounds, 264 messages and 1628 bytes sent,
+              0.0381 s from the first round to the answer
+  has seen    her own input; random pieces of the others' bits;
+              386 opened bits (d and e, each under a fresh mask);
+              the answer
+
+Bhuvan (B) on 127.0.0.1:7501
+  own input   89, as 64 bits (wire 0 the lowest)
+  from Malini 193 triples of bits
+  round 1     a piece of each of his 64 bits to Ananya and Chitra
+  rounds 2-131
+              one layer of AND gates each, 193 gates in all:
+              d and e pieces read out, d and e opened
+  round 132   pieces of the answer read out
+  answer      winner 0: Ananya earns most
+  counted     132 rounds, 264 messages and 1628 bytes sent,
+              0.0110 s from the first round to the answer
+  has seen    his own input; random pieces of the others' bits;
+              386 opened bits (d and e, each under a fresh mask);
+              the answer
+
+Chitra (C) on 127.0.0.1:7502
+  own input   88, as 64 bits (wire 0 the lowest)
+  from Malini 193 triples of bits
+  round 1     a piece of each of her 64 bits to Ananya and Bhuvan
+  rounds 2-131
+              one layer of AND gates each, 193 gates in all:
+              d and e pieces read out, d and e opened
+  round 132   pieces of the answer read out
+  answer      winner 0: Ananya earns most
+  counted     132 rounds, 264 messages and 1628 bytes sent,
+              0.0110 s from the first round to the answer
+  has seen    her own input; random pieces of the others' bits;
+              386 opened bits (d and e, each under a fresh mask);
+              the answer

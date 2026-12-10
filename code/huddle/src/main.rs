@@ -1,7 +1,8 @@
 //! The `huddle` command. Chapter 1 adds `huddle slips`; chapter 2 adds
 //! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`;
 //! chapter 4 adds `huddle shamir`; chapter 5 adds `huddle triples`;
-//! chapter 6 adds `huddle ot`, `ot-triples`, `ot-views` and `ot-speed`.
+//! chapter 6 adds `huddle ot`, `ot-triples`, `ot-views` and `ot-speed`;
+//! chapter 7 adds `huddle bristol`, `gmw` and `gmw-speed`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -65,6 +66,20 @@ const USAGE: &str = "usage:
       what Ananya sees in N OTs for each choice, counted
   huddle ot-speed [--runs N] [--count M] [--seed S]
       slow (clock-trick) and fast (extended) OTs, timed
+  huddle bristol check DIR
+      huddle's own circuits and the downloaded Bristol Fashion files in
+      DIR (lab/circuits), each run in the clear against known answers
+  huddle bristol run FILE HEX... [--wrong-order]
+      one downloaded circuit on the given inputs (big-endian hex)
+  huddle bristol own greater-than-2|greater-than-64|who-earns-most-64
+      one of huddle's own circuits, as a Bristol Fashion file
+  huddle gmw who-earns-most A B [C] [--seed S] [--log]
+      GMW among 2 or 3 friends (ports 7500 and up), each a process
+      given only her own salary, with Malini's triples of bits
+  huddle gmw aes FILE [--seed S]  |  huddle gmw sha256 FILE [--seed S]
+      the AES-128 or SHA-256 circuit on shared bits, 2 friends
+  huddle gmw-speed DIR [--runs N] [--seed S]
+      AES-128 and SHA-256 under GMW, timed
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -167,6 +182,9 @@ fn main() -> ExitCode {
         Some("ot-triples") => huddle::ot_cmd::triples_command(&args[1..]),
         Some("ot-views") => huddle::ot_cmd::views_command(&args[1..]),
         Some("ot-speed") => huddle::ot_cmd::speed_command(&args[1..]),
+        Some("bristol") => huddle::gmw_cmd::bristol_command(&args[1..]),
+        Some("gmw") => huddle::gmw_cmd::gmw_command(&args[1..]),
+        Some("gmw-speed") => huddle::gmw_cmd::speed_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

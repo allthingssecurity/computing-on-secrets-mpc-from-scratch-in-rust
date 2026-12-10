@@ -210,7 +210,9 @@ impl Link {
         }
     }
 
-    fn over(stream: TcpStream) -> Result<Link, String> {
+    /// A link over a connection already made (chapter 7: friends who
+    /// take several calls on one port).
+    pub fn over(stream: TcpStream) -> Result<Link, String> {
         stream.set_nonblocking(false).map_err(|e| e.to_string())?;
         // Base OTs on RFC 7919's clock take seconds: wait up to a minute.
         stream

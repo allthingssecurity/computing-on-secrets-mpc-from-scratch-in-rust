@@ -1,6 +1,5 @@
 # python3 code/ch06-oblivious/byhand.py (Python 3.15.2)
 # macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
-§6.3 2^0 = 1: no steps, still at 1
 §6.3 the walk of 2 on 23: 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1
 §6.3 Ananya's a = 3: A = 2^3 = 2 × 2 × 2 = 8
 §6.3 Bhuvan's b = 4: B = 2^4 = 2 × 2 × 2 × 2 = 16
@@ -102,9 +101,6 @@
 §6.10 per triple per friend: 2,109,173 / 1,000 = 2,109 bytes = 2.06 KiB
 §6.10 the slow OTs, bytes each friend sends: 37,135
 §6.10 product pieces 9679048574946120077 + 8767695494468464245 = 18446744069414584322 = 1 × Field64 + 1
-§6.12 Your turn: its answers print with --answers
-# python3 code/ch06-oblivious/byhand.py --answers | grep -F '§6.12 ' (the Your turn answers)
-# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §6.12 exercise 1: A = 2^5 = 32 = 1 × 23 + 9, so 9
 §6.12 exercise 1, choice 0: B = 4, Bhuvan's key 9^2 = 81 = 3 × 23 + 12, so 12; Ananya's keys 12 and 13
 §6.12 exercise 1, choice 1: B = 13, Bhuvan's key 9^2 = 81 = 3 × 23 + 12, so 12; Ananya's keys 4 and 12

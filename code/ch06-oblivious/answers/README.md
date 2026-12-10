@@ -1,7 +1,7 @@
 # Chapter 6, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch06_answers.rs`
-checks every answer here, and `python3 ch06-oblivious/byhand.py --answers | grep -F '§6.12'`
+checks every answer here, and `python3 ch06-oblivious/byhand.py | grep -F '§6.12'`
 prints the by-hand ones. All on the 23-hour clock, where 2's walk is
 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1.
 

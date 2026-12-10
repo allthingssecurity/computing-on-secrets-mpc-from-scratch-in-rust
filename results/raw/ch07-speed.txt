@@ -1,0 +1,18 @@
+# cargo run -q --release -- gmw-speed lab/circuits --runs 5 --seed 20261210 (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+GMW, 2 friends and Malini as processes on 127.0.0.1, 5 runs each
+(time: Ananya's process, from the first round to the answer)
+
+  aes_128.txt  AND 6400, XOR 28176, INV 2087, AND depth 60
+    ciphertext 69c4e0d86a7b0430d8cdb78070b4c55a
+    FIPS-197 C.1: right
+    62 rounds, 62 messages and 1942 bytes sent,
+    median 0.0038 s (min 0.0034, max 0.0050)
+    61.3 µs per round (62 rounds)
+
+  sha256.txt  AND 22573, XOR 110644, INV 1856, AND depth 1607
+    ba7816bf8f01cfea414140de5dae2223...
+    SHA-256("abc"), FIPS 180-4: right
+    1609 rounds, 1609 messages and 14771 bytes sent,
+    median 0.0393 s (min 0.0381, max 0.0434)
+    24.4 µs per round (1609 rounds)

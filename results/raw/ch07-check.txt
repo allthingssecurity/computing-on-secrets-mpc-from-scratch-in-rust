@@ -1,0 +1,40 @@
+# cargo run -q --release -- bristol check lab/circuits
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+huddle's own circuits, run in the clear
+  greater-than, 2 bits    inputs 2,2 -> 1
+    AND 2, XOR 4, AND depth 2
+    a > b for all 16 pairs of 2-bit numbers: 16 right
+  greater-than, 64 bits   inputs 64,64 -> 1
+    AND 64, XOR 190, AND depth 64
+    97 > 89: 1   89 > 97: 0   97 > 97: 0
+    1000 pairs: 1000 right
+  who earns most, 64 bits inputs 64,64,64 -> 2
+    AND 193, XOR 509, INV 1, AND depth 130
+    300 sets of three salaries: 300 right
+
+the downloaded circuits in lab/circuits, SHA-256 of each file checked
+  aes_128.txt  inputs 128,128 -> 128
+    AND 6400, XOR 28176, INV 2087, AND depth 60
+    FIPS-197 C.1: key 000102...0f, plaintext 00112233...ff
+    gives 69c4e0d86a7b0430d8cdb78070b4c55a  right
+  sha256.txt  inputs 512,256 -> 256
+    AND 22573, XOR 110644, INV 1856, AND depth 1607
+    "abc", padded to one block, from SHA-256's start
+    gives ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+    SHA-256("abc"), FIPS 180-4: right
+  adder64.txt  inputs 64,64 -> 64
+    AND 63, XOR 313, AND depth 63
+    97 + 89 = 186; 1000 pairs: 1000 right
+  sub64.txt  inputs 64,64 -> 64
+    AND 63, XOR 313, INV 63, AND depth 63
+    97 - 89 = 8; 1000 pairs: 1000 right
+  mult64.txt  inputs 64,64 -> 64
+    AND 4033, XOR 9642, AND depth 63
+    97 * 89 = 8633; 1000 pairs: 1000 right
+  zero_equal.txt  inputs 64 -> 1
+    AND 63, XOR 0, INV 64, AND depth 6
+    is it zero? 0, 1, 97, 2^63, 2^64-1: right
+  comparator_32bit_unsigned_lt.txt (old format)  inputs 32,32 -> 1
+    AND 150, XOR 0, INV 150, AND depth 22
+    89 < 97: 1; 1003 pairs: 1003 right
+every answer right

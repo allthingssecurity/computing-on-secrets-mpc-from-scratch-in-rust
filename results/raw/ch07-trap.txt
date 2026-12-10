@@ -1,0 +1,10 @@
+# cargo run -q --release -- bristol run lab/circuits/aes_128.txt 000102030405060708090a0b0c0d0e0f 00112233445566778899aabbccddeeff
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+lab/circuits/aes_128.txt: inputs 128,128 -> 128
+  bits in     wire 0 = the lowest bit of the last byte
+  output 0    69c4e0d86a7b0430d8cdb78070b4c55a
+# cargo run -q --release -- bristol run lab/circuits/aes_128.txt 000102030405060708090a0b0c0d0e0f 00112233445566778899aabbccddeeff --wrong-order
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+lab/circuits/aes_128.txt: inputs 128,128 -> 128
+  bits in     wire 0 = the top bit of the first byte (the wrong order)
+  output 0    aa7c280633c9a87bbe4293d7161a02f8

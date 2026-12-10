@@ -7,10 +7,13 @@
 
 #![forbid(unsafe_code)]
 
+pub mod bristol;
 pub mod cards;
 pub mod dh;
 pub mod field;
 pub mod friend;
+pub mod gmw;
+pub mod gmw_cmd;
 pub mod net;
 pub mod ot;
 pub mod ot_cmd;
