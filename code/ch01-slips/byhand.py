@@ -59,6 +59,8 @@ say("1.2", f"average {s} / 3 = {Fraction(s, 3)}")
 check(s == A + B + C, "totals add to the salaries")
 say("1.2", f"slips handed over: 3 friends × 2 slips = {3 * 2}")
 say("1.2", f"Bhuvan's total 89 holds Ananya's 40: 89 - 40 = {89 - 40}")
+say("1.2", f"Bhuvan: 86 - {B} = {86 - B} below the average; "
+    f"Ananya: {A} - 86 = {A - 86} above it")
 
 # §1.3 what a slip gives away
 say("1.3", f"Chitra's slip to Ananya, 51: with positive slips, 51 + 18 + 19 = 88,"
@@ -71,7 +73,7 @@ say("1.3", f"a negative slip: 92 = 140 + (-83) + 35: 140 - 83 = {140 - 83}, "
     f"{140 - 83} + 35 = {140 - 83 + 35}")
 check(140 - 83 + 35 == A, "negative slip")
 say("1.3", f"the kept slip is the salary minus two random slips from -1000 to "
-    f"1000, so it stays within 1000 + 1000 = {1000 + 1000:,} of the salary")
+    f"1000, so it stays within 1,000 + 1,000 = {1000 + 1000:,} of the salary")
 
 # §1.4 what the answer gives away
 say("1.4", f"two friends: {A} + {B} = {A + B}, {A + B} / 2 = {(A + B) // 2}")
@@ -99,13 +101,19 @@ say("1.7", f"bytes: 4 + 1 + 1 + 8 = {4 + 1 + 1 + 8} a message, "
     f"12 × 14 = {12 * 14}")
 say("1.7", f"hexadecimal counts in sixteens: 0a = {0x0a}, ff = {0xff}")
 say("1.7", f"-104 as 8 bytes: {(-104).to_bytes(8, 'big', signed=True).hex(' ')}")
+say("1.7", f"box: -1 is all ff; -104 is 103 steps below: 255 - 103 = "
+    f"{255 - 103} = 0x{255 - 103:02x}; 9 × 16 = {9 * 16}, {9 * 16} + 8 = "
+    f"{9 * 16 + 8}")
+check((-104).to_bytes(8, "big", signed=True)[-1] == 255 - 103, "last byte")
 # For the curious: what Bhuvan can squeeze out of Ananya's total
-step = -1056 - (-780) + (-104)
-say("1.7", f"box: -1056 - (-780) = {-1056 + 780}, {-1056 + 780} + (-104) = "
-    f"{step}")
+step = -1056 - (-780) - 104
+say("1.7", f"box: -1056 - (-780) = {-1056 + 780}; her kept slip "
+    f"92 - (-104) - 230 = {92 + 104 - 230} holds +104; "
+    f"{-1056 + 780} - 104 = {step}")
 say("1.7", f"box: 92 + (-242) - 230 = {92 - 242 - 230}")
 check(step == 92 + (-242) - 230, "Bhuvan's sum")
-say("1.7", f"box: {step} - 2000 = {step - 2000}, {step} + 2000 = {step + 2000}")
+say("1.7", f"box: {step} - 2000 = {step - 2000}, {step} + 2000 = {step + 2000}"
+    f", a window {(step + 2000) - (step - 2000):,} wide")
 say("1.7", f"box: the answer gives 258 - 78 = {258 - 78} for Ananya and Chitra")
 say("1.7", "box: slips from -10 to 10: the two differ by -20 to 20, "
     f"a window 20 + 20 = {20 + 20} wide")
@@ -135,9 +143,5 @@ say("1.10", f"spot the leak: -239 + 387 = {-239 + 387}, "
 ages = [29, 31, 27, 34, 26]
 say("1.10", f"ages: {' + '.join(map(str, ages))} = {sum(ages)}, "
     f"{sum(ages)} / 5 = {sum(ages) / 5}")
-
-# §1.11 the wall: yes is 1, no is 0, and the slips give the sum
-for a, b in ((1, 1), (0, 0), (1, 0)):
-    say("1.11", f"{a} + {b} = {a + b}")
 
 print("\n".join(out))

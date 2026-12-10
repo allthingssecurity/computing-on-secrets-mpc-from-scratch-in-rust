@@ -18,8 +18,11 @@ publish = false
 
 [dev-dependencies]
 # PRIO_VERSION in code/lab/env.sh names the same pin; Cargo.lock pins its
-# checksum. Chapter 13 adds huddle = { path = "../huddle" } beside it.
+# checksum.
 prio = { version = "=0.18.1", features = ["test-util"] }
+# huddle itself, from chapter 3 on: tests/ch03_field.rs checks its clock
+# against the CFRG reference code (code/ch03-clock/referee.py).
+huddle = { path = "../huddle" }
 
 # Tests only: no debug info keeps code/target/referee small.
 [profile.dev]

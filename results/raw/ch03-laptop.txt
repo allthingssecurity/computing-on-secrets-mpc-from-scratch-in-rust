@@ -1,0 +1,4 @@
+# pieces --me A --friends 3 92 and --me B --friends 3 78, seed 20261210, no Chitra
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+huddle: error: Ananya (A): nobody answers on port 7502: Connection refused (os error 61)
+huddle: error: Bhuvan (B): nobody answers on port 7502: Connection refused (os error 61)

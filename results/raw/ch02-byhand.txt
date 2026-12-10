@@ -56,9 +56,6 @@
 §2.7 four pairs of answers × 10,000 = 40,000 games
 §2.7 ten circles: 5 × 4 = 20, halved: 20 / 2 = 10
 §2.8 one cut: ♠ ♥ ♠ ♠ ♥ -> cut 4 -> ♥ ♠ ♥ ♠ ♠; turned back by 4: ♠ ♥ ♠ ♠ ♥; Bhuvan's pair ♠ ♥, heart outside: yes
-§2.10 Your turn: its answers print with --answers
-# python3 code/ch02-cards/byhand.py --answers | grep -F '§2.10 ' (the Your turn answers)
-# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §2.10 by hand, yes,no, turned by 0: ♥ ♠ ♠ ♥ ♠
 §2.10 by hand, yes,no, turned by 1: ♠ ♠ ♥ ♠ ♥
 §2.10 by hand, yes,no, turned by 2: ♠ ♥ ♠ ♥ ♠

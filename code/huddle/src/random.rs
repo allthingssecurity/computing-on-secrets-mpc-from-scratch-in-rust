@@ -49,6 +49,22 @@ impl Random {
             }
         }
     }
+
+    /// An hour on a clock of `n` hours: a whole number from 0 to n - 1,
+    /// every one of them equally likely (n at least 1).
+    pub fn below(&mut self, n: u64) -> u64 {
+        assert!(n >= 1, "below: a clock needs at least one hour");
+        // As in `between`: draws past the last whole multiple of n are
+        // thrown away, so that no hour comes up more often than another.
+        // For Field64 that throws away 1 draw in about 4 billion.
+        let zone = (1u128 << 64) / n as u128 * n as u128;
+        loop {
+            let v = self.next_u64();
+            if (v as u128) < zone {
+                return v % n;
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -75,6 +91,20 @@ mod tests {
         let mut r = Random::Seeded(2);
         let x = r.between(i64::MIN, i64::MAX); // the widest range works too
         let _ = x;
+    }
+
+    #[test]
+    fn below_gives_every_hour_equally_often() {
+        // 70,000 draws on the 7-hour clock: about 10,000 per hour.
+        let mut r = Random::Seeded(20261210);
+        let mut count = [0u32; 7];
+        for _ in 0..70_000 {
+            count[r.below(7) as usize] += 1;
+        }
+        assert!(count.iter().all(|&c| (9_600..=10_400).contains(&c)));
+        let p = 0xffff_ffff_0000_0001; // Field64's hours
+        assert!((0..1000).all(|_| r.below(p) < p));
+        assert_eq!(r.below(1), 0);
     }
 
     #[test]

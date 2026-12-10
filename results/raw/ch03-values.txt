@@ -1,0 +1,8 @@
+# cargo run -q --release -- clock --values 10000 --seed 20261210 | head -6
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+# clock 18446744069414584321 (Field64), 10081 pairs
+add 0 0 = 0
+sub 0 0 = 0
+mul 0 0 = 0
+inv 0 = none
+add 0 1 = 1

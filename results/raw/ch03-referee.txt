@@ -1,0 +1,8 @@
+# cargo run -q --release -- clock --values 10000 --seed 20261210 | lab/vdaf-venv/bin/python ch03-clock/referee.py (draft-irtf-cfrg-vdaf-22, Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the CFRG reference code: Field64, 18446744069414584321 hours
+  add   10081 checked
+  sub   10081 checked
+  mul   10081 checked
+  inv   10081 checked
+all 40324 answers agree

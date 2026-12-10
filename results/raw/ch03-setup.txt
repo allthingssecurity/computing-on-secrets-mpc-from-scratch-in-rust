@@ -1,0 +1,8 @@
+# sh lab/setup.sh vdaf
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+setup: ok      code/lab/vdaf at draft-irtf-cfrg-vdaf-22 (e1d1e1c3854a345...)
+setup: ok      test_vec/: same as 888e4b127b5ba45..., 35 files, every sha256 checked
+setup: ok      code/lab/vdaf-venv: Python 3.15.2, pycryptodomex 3.23.0
+setup: test    the VDAF reference's unit tests
+setup: ok      Ran 88 tests in 1.687s (OK)
+setup: done: 3.1M in code/lab

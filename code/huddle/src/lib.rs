@@ -8,9 +8,11 @@
 #![forbid(unsafe_code)]
 
 pub mod cards;
+pub mod field;
 pub mod friend;
 pub mod net;
 pub mod random;
+pub mod share;
 pub mod slips;
 
 /// The library's version: `0.N.0` at the tag `chNN`.

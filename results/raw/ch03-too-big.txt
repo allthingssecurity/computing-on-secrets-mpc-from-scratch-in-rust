@@ -1,0 +1,6 @@
+# cargo run -q --release -- pieces 92 78 105 --clock 101 --seed 20261210 (exit status 1)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+pieces on a clock of 101 hours, seed 20261210
+huddle: error: Chitra (C): 105 does not fit on a clock of 101 hours (0 to 100)
+(exit status 1)

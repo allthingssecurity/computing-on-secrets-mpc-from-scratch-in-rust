@@ -1,0 +1,136 @@
+# python3 code/ch03-clock/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§3.0 Ananya reads out 99; Ananya's salary 92 is 7 away
+§3.0 Bhuvan reads out 67; Bhuvan's salary 78 is 11 away
+§3.0 Chitra reads out 92; Chitra's salary 88 is 4 away
+§3.0 a total moves its salary by at most 4 slips × 10 = 40
+§3.0 Ananya's 99: her salary is from 99 - 40 = 59 to 99 + 40 = 139
+§3.0 Bhuvan's 67: his salary is from 67 - 40 = 27 to 67 + 40 = 107
+§3.0 chapter 1: Bhuvan 86 - 78 = 8 below the average
+§3.0 Boston's limit 2^32 - 1 = 4,294,967,295
+§3.0 Boston's bigger range 2^40 = 1,099,511,627,776
+§3.1 12-hour clock: 9 + 5 = 14, and 14 = 1 × 12 + 2, so 2
+§3.1 on 7: 5 + 4 = 9, and 9 = 1 × 7 + 2, so 2
+§3.1 on 7: 2 - 5: 2 + 7 = 9, and 9 - 5 = 4; check 4 + 5 = 9, which is 2
+§3.1 on 7: 3 × 4 = 12, and 12 = 1 × 7 + 5, so 5
+§3.1 997 is prime: none of 2, 3, 5, ..., 31 divides it (32 × 32 = 1024)
+§3.1 salaries under 300: three add up to under 3 × 300 = 900, below 997
+§3.2 Ananya 92: 412 to Bhuvan, 873 to Chitra; 92 - 412 = -320, below 0, so -320 + 997 = 677; 677 - 873 = -196, below 0, so -196 + 997 = 801: keeps 801
+§3.2   check: 412 + 873 = 1285, past 997: 1285 - 997 = 288; 288 + 801 = 1089, past 997: 1089 - 997 = 92
+§3.2 Bhuvan 78: 655 to Ananya, 290 to Chitra; 78 - 655 = -577, below 0, so -577 + 997 = 420; 420 - 290 = 130: keeps 130
+§3.2   check: 655 + 290 = 945; 945 + 130 = 1075, past 997: 1075 - 997 = 78
+§3.2 Chitra 88: 506 to Ananya, 723 to Bhuvan; 88 - 506 = -418, below 0, so -418 + 997 = 579; 579 - 723 = -144, below 0, so -144 + 997 = 853: keeps 853
+§3.2   check: 506 + 723 = 1229, past 997: 1229 - 997 = 232; 232 + 853 = 1085, past 997: 1085 - 997 = 88
+§3.2 pieces cross the table: 3 × 2 = 6
+§3.2 Ananya holds 801, 655, 506: 801 + 655 = 1456, past 997: 1456 - 997 = 459; 459 + 506 = 965
+§3.2 Bhuvan holds 412, 130, 723: 412 + 130 = 542; 542 + 723 = 1265, past 997: 1265 - 997 = 268
+§3.2 Chitra holds 873, 290, 853: 873 + 290 = 1163, past 997: 1163 - 997 = 166; 166 + 853 = 1019, past 997: 1019 - 997 = 22
+§3.2 the totals 965, 268, 22: 965 + 268 = 1233, past 997: 1233 - 997 = 236; 236 + 22 = 258
+§3.2 258 / 3 = 86
+§3.3 on 7, salary s, piece r handed away, kept piece s - r:
+§3.3   s\r  0 1 2 3 4 5 6
+§3.3   0    0 6 5 4 3 2 1
+§3.3   1    1 0 6 5 4 3 2
+§3.3   2    2 1 0 6 5 4 3
+§3.3   3    3 2 1 0 6 5 4
+§3.3   4    4 3 2 1 0 6 5
+§3.3   5    5 4 3 2 1 0 6
+§3.3   6    6 5 4 3 2 1 0
+§3.3 every row and every column holds each hour once: 7 × 7 = 49 cells
+§3.3 salary 5, piece 3 handed away: 5 - 3 = 2 kept
+§3.3 salary 5, piece 4: 1 kept; piece 6: 5 - 6 = -1, -1 + 7 = 6 kept
+§3.3   kept 2 from salary 0: spinner at 5 (and nowhere else)
+§3.3   kept 2 from salary 1: spinner at 6 (and nowhere else)
+§3.3   kept 2 from salary 2: spinner at 0 (and nowhere else)
+§3.3   kept 2 from salary 3: spinner at 1 (and nowhere else)
+§3.3   kept 2 from salary 4: spinner at 2 (and nowhere else)
+§3.3   kept 2 from salary 5: spinner at 3 (and nowhere else)
+§3.3   kept 2 from salary 6: spinner at 4 (and nowhere else)
+§3.3 each kept hour, whatever the salary: chance 1/7
+§3.3 chapter 1's kept slip: salary minus two slips from -1000 to 1000, at most 1,000 + 1,000 = 2,000 away
+§3.3 Bhuvan holds 412: for each salary s from 0 to 996 one pair of other pieces fits, 997 salaries, 997 fits
+§3.4 Ananya with one friend: pad 412, 92 - 412 = -320, -320 + 997 = 677
+§3.4   check: 412 + 677 = 1089, 1089 - 997 = 92
+§3.4 the same pad on 78: 78 - 412 = -334, -334 + 997 = 663
+§3.4   677 - 663 = 14 = 92 - 78: the pad cancels
+§3.5 Ananya 3 on 7: 2 to Bhuvan, 6 to Chitra: 3 - 2 = 1, 1 - 6 below 0, 1 + 7 - 6 = 2: keeps 2
+§3.5   check: 2 + 6 = 8, 8 + 2 = 10, 10 = 1 × 7 + 3, so 3
+§3.5 the answer on 7 is 6; Bhuvan b, Chitra 6 - 3 - b:
+§3.5   b = 0: Chitra 3
+§3.5   b = 1: Chitra 2
+§3.5   b = 2: Chitra 1
+§3.5   b = 3: Chitra 0
+§3.5   b = 4: Chitra 6
+§3.5   b = 5: Chitra 5
+§3.5   b = 6: Chitra 4
+§3.5 ways for Bhuvan's and Chitra's pieces: 7 × 7 × 7 × 7 = 2401
+§3.5 what Ananya can see (2 pieces, Bhuvan's total): 7 × 7 × 7 = 343
+§3.5 one page: 1 in 7, three times over: 1 in 7 × 7 × 7 = 1 in 343
+§3.5 each view: 2401 / 343 = 7 times
+§3.5 the view: 4 from Bhuvan, 1 from Chitra; her total 2 + 4 + 1 = 7, which is 0; Bhuvan reads out 5; Chitra 6 - 0 - 5 = 1
+§3.5   b = 0: 343 views, each 7 times; the view above 7 times
+§3.5   b = 1: 343 views, each 7 times; the view above 7 times
+§3.5   b = 2: 343 views, each 7 times; the view above 7 times
+§3.5   b = 3: 343 views, each 7 times; the view above 7 times
+§3.5   b = 4: 343 views, each 7 times; the view above 7 times
+§3.5   b = 5: 343 views, each 7 times; the view above 7 times
+§3.5   b = 6: 343 views, each 7 times; the view above 7 times
+§3.5 real evening: chance of the view 1/343; Malini's three random hours: 1/343
+§3.5 Ananya and Bhuvan together: Chitra's total 22 minus 873 and 290: 22 - 873 = -851, -851 + 997 = 146; 146 - 290 = -144, -144 + 997 = 853
+§3.5   506 + 723 = 1229, 1229 - 997 = 232; 232 + 853 = 1085, 1085 - 997 = 88: Chitra's 88
+§3.5   (as the text writes it) 22 + 997 - 873 = 146, then 146 + 997 - 290 = 853; 506 + 723 + 853 = 2,082, and 2,082 - 997 - 997 = 88
+§3.5   from the answer alone: 258 - 92 = 166, 166 - 78 = 88
+§3.6 101-hour clock: 92 + 78 = 170, 170 - 101 = 69; 69 + 88 = 157, 157 - 101 = 56
+§3.6   258 = 2 × 101 + 56: the clock lost two laps
+§3.6   56 / 3 = 18.67, not 86
+§3.6 Chitra's 105 on 101: 105 = 1 × 101 + 4, so it would sit at 4
+§3.6   92 + 78 + 105 = 275, 275 = 2 × 101 + 73; 92 + 78 + 4 = 174, 174 = 1 × 101 + 73: the clock cannot tell
+§3.6 Boston: 2^32 - 1 = 4,294,967,295; at least 2^32 = 4,294,967,296
+§3.6 Field64 holds totals up to 18,446,744,069,414,584,320
+§3.7 doubling on 7: 2 × 0 = 0, 2 × 1 = 2, 2 × 2 = 4, 2 × 3 = 6, 2 × 4 = 1, 2 × 5 = 3, 2 × 6 = 5
+§3.7 doubling on 12: 0, 2, 4, 6, 8, 10, 0, 2, 4, 6, 8, 10
+§3.7 on 7: 2 × 4 = 8, 8 = 1 × 7 + 1: half of 1 is 4
+§3.7   check: 4 + 4 = 8, which is 1
+§3.7 on 7: 2 × 5 = 10, 10 = 1 × 7 + 3: half of 3 is 5
+§3.7 on 12: half of 4 is 2 (2 × 2 = 4) and 8 (2 × 8 = 16 = 12 + 4)
+§3.7 on 12: half of 1: none, doubling lands only on 0, 2, 4, 6, 8, 10
+§3.7 12 = 2 × 6; 7 has no such split
+§3.7 primes: 2, 3, 5, 7, 11, 13, ..., 101, 997
+§3.7 1,000 = 2 × 500: not prime, halving breaks as on 12
+§3.7 one half on 7 by Fermat: 2^(7 - 2) = 2^5 = 32, 32 = 4 × 7 + 4: 4
+§3.7   7 - 2 = 5 copies: 2 × 2 × 2 × 2 × 2 = 32
+§3.7 one third on 997: 998 = 3 × 332 + 2, no; 1995 = 3 × 665: 665
+§3.7   1 more than whole laps: 998, 1995, 2992, ...
+§3.7   check: 3 × 665 = 1995, 1995 = 2 × 997 + 1
+§3.7 258 × 665 = 171570, 171570 = 172 × 997 + 86: 258 / 3 = 86
+§3.7 258 = 3 × 86: the sum divides exactly
+§3.7 257 × 665 = 170,905, 170905 = 171 × 997 + 418: 418, and 3 × 418 = 1254 = 1 × 997 + 257: not 85.67
+§3.7 2^64 = 18,446,744,073,709,551,616
+§3.7 2^32 = 4,294,967,296
+§3.7 Field64: 2^64 - 2^32 + 1 = 18,446,744,069,414,584,321, prime
+§3.7   about 18.4 billion billion hours
+§3.7 2^64 on Field64: 4,294,967,295 = 2^32 - 1
+§3.7 one third on Field64: 12,297,829,379,609,722,881
+§3.7   check: 3 × 12297829379609722881 = 36893488138829168643 = 2 × p + 1
+§3.9 Ananya's three pieces add up to 92 on Field64 (2 laps)
+§3.9 Bhuvan's three pieces add up to 78 on Field64 (2 laps)
+§3.9 Chitra's three pieces add up to 88 on Field64 (1 lap)
+§3.9 totals 18239245476553044349, 10739401430558166530, 7914841231717958021
+§3.9   add up to 258 (2 laps)
+§3.9 a piece past the end of an i64 (9,223,372,036,854,775,807): 13,019,734,774,948,203,290
+§3.9 messages: 3 × 2 = 6 pieces, 3 × 2 = 6 totals, 12 × 14 = 168 bytes
+§3.9 on 101: 22 + 45 = 67; 67 + 90 = 157, 157 - 101 = 56
+§3.10 pairs: 9 × 9 = 81 edge pairs + 10,000 random = 10081
+§3.10 answers: 4 × 10081 = 40,324
+§3.10 edge hours: 0, 1, 2, 3, 2^32 - 1, 2^32, 2^63 = 9,223,372,036,854,775,808, p - 2, p - 1
+§3.12 Your turn: its answers print with --answers
+# python3 code/ch03-clock/byhand.py --answers | grep -F '§3.12 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§3.12 1. salary 5 on 7, pieces 4 and 6 handed away: 5 - 4 = 1; 1 - 6 below 0, 1 + 7 - 6 = 2 kept
+§3.12    check: 4 + 6 = 10, which is 3; 3 + 2 = 5
+§3.12 2. 3 × 1 = 3, 3 × 2 = 6, 3 × 3 = 9, which is 2, 3 × 4 = 12, which is 5, 3 × 5 = 15, which is 1: one third on 7 is 5
+§3.12    Fermat: 3^5 = 243, 243 = 34 × 7 + 5
+§3.12 3. Ananya: 18239245476553044349 × one third = 18377577871794070997
+§3.12 3. Bhuvan: 10739401430558166530 × one third = 9728715166657583617
+§3.12 3. Chitra: 7914841231717958021 × one third = 8787195100377514114
+§3.12    the thirds add up to 86

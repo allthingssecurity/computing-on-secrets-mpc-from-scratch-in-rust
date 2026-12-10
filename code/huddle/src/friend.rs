@@ -1,8 +1,10 @@
 //! One friend's process: split her number into slips, swap slips with the
 //! others, read out her total, and work out the average from the totals.
 
+use crate::field::Clock;
 use crate::net::{self, Kind, Message};
 use crate::random::Random;
+use crate::share;
 use crate::slips::{add_up, split, written};
 use std::net::TcpListener;
 
@@ -39,6 +41,13 @@ pub struct Evening {
     pub story: Vec<String>,
     pub seen: String,
     pub sum: i64,
+}
+
+/// One friend's evening on a clock: what she printed (her line of the
+/// ledger included), and the sum of the totals.
+pub struct ClockEvening {
+    pub story: Vec<String>,
+    pub sum: u64,
 }
 
 impl Friend {
@@ -133,6 +142,103 @@ impl Friend {
         Ok(Evening { story, seen, sum })
     }
 
+    /// The same evening with pieces on a clock (chapter 3): every piece
+    /// handed away is any hour, equally likely, and every sum wraps round.
+    /// A piece travels in the same 14-byte message as a slip; its 8 bytes
+    /// are the hour, biggest byte first (`as i64` and `as u64` keep the
+    /// bytes and change only how Rust reads them).
+    pub fn run_on_clock(
+        &self,
+        clock: &Clock,
+        coins: &mut Random,
+    ) -> Result<ClockEvening, String> {
+        let fail = |e: String| format!("{}: {e}", self.name(self.me));
+        let x = u64::try_from(self.secret)
+            .map_err(|_| fail(format!("{} is below 0", self.secret)))?;
+        // Before anything is sent: a number that is not an hour would
+        // wrap round and spoil the sum.
+        let pieces = share::split(clock, x, self.friends, coins)
+            .map_err(|e| fail(e.to_string()))?;
+        let listener = TcpListener::bind(("127.0.0.1", self.port(self.me)))
+            .map_err(|e| fail(format!("port {}: {e}", self.port(self.me))))?;
+        let mut story = vec![format!(
+            "{} on 127.0.0.1:{}",
+            self.name(self.me),
+            self.port(self.me)
+        )];
+        story.push(format!("  own number  {x}"));
+
+        // Step 1: keep the last piece, hand one random piece to each.
+        let kept = pieces[self.friends - 1];
+        let mut head = "  pieces     ";
+        for (&k, &piece) in self.others().iter().zip(&pieces) {
+            story.push(format!("{head} {piece} to {}", NAMES[k]));
+            head = "             ";
+            self.send_hour(k, Kind::Slip, piece, &mut story)
+                .map_err(fail)?;
+        }
+        story.push(format!("{head} {kept} kept"));
+        story.push(format!("{head} add up to {x} on the clock"));
+
+        let mut mailbox = Vec::new();
+        let pieces_in = self.collect(&listener, &mut mailbox, Kind::Slip)?;
+        let mut held = vec![kept];
+        let mut head = "  receives   ";
+        for m in &pieces_in {
+            held.push(m.value as u64);
+            let who = NAMES[m.from as usize];
+            story.push(format!("{head} {} from {who}", m.value as u64));
+            head = "             ";
+            self.log_in_hour(m, &mut story);
+        }
+        let total = share::add_up(clock, &held);
+        story.push(format!("  total       {total}"));
+
+        // Step 2: read the total out to everyone, and hear theirs.
+        for k in self.others() {
+            self.send_hour(k, Kind::Total, total, &mut story)
+                .map_err(fail)?;
+        }
+        let totals_in = self.collect(&listener, &mut mailbox, Kind::Total)?;
+        let mut totals = vec![(self.me, total)];
+        for m in &totals_in {
+            totals.push((m.from as usize, m.value as u64));
+            self.log_in_hour(m, &mut story);
+        }
+        totals.sort();
+        let mut head = "  read out   ";
+        for &(k, t) in &totals {
+            story.push(format!("{head} {} {t}", letter(k)));
+            head = "             ";
+        }
+        let values: Vec<u64> = totals.iter().map(|&(_, t)| t).collect();
+        let sum = share::add_up(clock, &values);
+        story.push(format!("  sum         {sum} on the clock"));
+        if let Ok(s) = i64::try_from(sum) {
+            story.push(format!("  average     {}", average(s, self.friends)));
+        }
+        let list = |v: &[u64]| {
+            let s: Vec<String> = v.iter().map(|h| h.to_string()).collect();
+            s.join(", ")
+        };
+        let got: Vec<u64> = pieces_in.iter().map(|m| m.value as u64).collect();
+        story.push(format!("  has seen    own {x}"));
+        story.push(format!("              pieces {}", list(&got)));
+        // Field64's totals have up to 20 digits: two to a line.
+        let per_line = if list(&values).len() <= 50 {
+            values.len()
+        } else {
+            2
+        };
+        for (i, chunk) in values.chunks(per_line).enumerate() {
+            let head = if i == 0 { "totals" } else { "      " };
+            let more = (i + 1) * per_line < values.len();
+            let comma = if more { "," } else { "" };
+            story.push(format!("              {head} {}{comma}", list(chunk)));
+        }
+        Ok(ClockEvening { story, sum })
+    }
+
     /// Waits until a message of `kind` has come from every other friend,
     /// and takes those out of the mailbox, in party order. Slips and
     /// totals all come in on the one port, and a quick friend's total can
@@ -168,6 +274,41 @@ impl Friend {
                 m.value,
                 net::hex(&m.to_bytes())
             ));
+        }
+    }
+
+    /// `send` for an hour: the same message, the hour's 8 bytes.
+    fn send_hour(
+        &self,
+        k: usize,
+        kind: Kind,
+        hour: u64,
+        story: &mut Vec<String>,
+    ) -> Result<(), String> {
+        let msg = Message {
+            kind,
+            from: self.me as u8,
+            value: hour as i64,
+        };
+        if self.log {
+            let what = if kind == Kind::Slip { "piece" } else { "total" };
+            story.push(format!("  -> {:<6} {what} {hour}", NAMES[k]));
+            story.push(format!("     [{}]", net::hex(&msg.to_bytes())));
+        }
+        net::send(self.port(k), &msg)
+    }
+
+    fn log_in_hour(&self, m: &Message, story: &mut Vec<String>) {
+        if self.log {
+            let who = NAMES[m.from as usize];
+            let hour = m.value as u64;
+            let what = if m.kind == Kind::Slip {
+                "piece"
+            } else {
+                "total"
+            };
+            story.push(format!("  <- {who:<6} {what} {hour}"));
+            story.push(format!("     [{}]", net::hex(&m.to_bytes())));
         }
     }
 
@@ -240,6 +381,32 @@ mod tests {
             .collect();
         for h in handles {
             assert_eq!(h.join().unwrap().unwrap().sum, 258);
+        }
+    }
+
+    #[test]
+    fn two_friends_on_field64() {
+        // Ports 7508 and 7509: clear of the test above and of a run on
+        // 7500 to 7502. Two friends, to fit; the sum is 92 + 78 = 170.
+        let salaries = [92, 78];
+        let handles: Vec<_> = (0..2)
+            .map(|me| {
+                std::thread::spawn(move || {
+                    let f = Friend {
+                        me,
+                        friends: 2,
+                        secret: salaries[me],
+                        spread: 0,
+                        first_port: 7508,
+                        log: false,
+                    };
+                    let mut coins = Random::Seeded(20261210 + me as u64);
+                    f.run_on_clock(&crate::field::FIELD64, &mut coins)
+                })
+            })
+            .collect();
+        for h in handles {
+            assert_eq!(h.join().unwrap().unwrap().sum, 170);
         }
     }
 }

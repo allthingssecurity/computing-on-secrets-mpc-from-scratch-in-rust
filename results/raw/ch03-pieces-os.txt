@@ -1,0 +1,40 @@
+# cargo run -q --release -- pieces 92 78 88 (random from the OS), twice: Ananya's block
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  pieces      7679924729815424753 to Bhuvan
+              1208099954178747656 to Chitra
+              9558719385420412004 kept
+              add up to 92 on the clock
+  receives    6890755011592079830 from Bhuvan
+              9368669219346903024 from Chitra
+  total       7371399546944810537
+  read out    A 7371399546944810537
+              B 4683299419550961539
+              C 6392045102918812503
+  sum         258 on the clock
+  average     258 / 3 = 86
+  has seen    own 92
+              pieces 6890755011592079830, 9368669219346903024
+              totals 7371399546944810537, 4683299419550961539,
+                     6392045102918812503
+
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  pieces      3351783763084107857 to Bhuvan
+              10188803700830499304 to Chitra
+              4906156605499977252 kept
+              add up to 92 on the clock
+  receives    10059526668077163805 from Bhuvan
+              13849579065723761486 from Chitra
+  total       10368518269886318222
+  read out    A 10368518269886318222
+              B 11959625272124668879
+              C 14565344596818181799
+  sum         258 on the clock
+  average     258 / 3 = 86
+  has seen    own 92
+              pieces 10059526668077163805, 13849579065723761486
+              totals 10368518269886318222, 11959625272124668879,
+                     14565344596818181799
+

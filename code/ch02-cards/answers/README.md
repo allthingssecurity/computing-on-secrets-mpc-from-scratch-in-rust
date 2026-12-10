@@ -1,8 +1,8 @@
 # Chapter 2, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch02_answers.rs`
-checks every answer here (`cargo test -p huddle`), and `byhand.py --answers`
-prints the same rows (its section 2.10 lines).
+checks every answer here (`cargo test -p huddle`), and `byhand.py` prints
+the same rows (its section 2.10 lines).
 
 ## 1. One game with real cards
 

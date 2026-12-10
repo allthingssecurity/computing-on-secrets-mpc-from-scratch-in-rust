@@ -1,0 +1,58 @@
+# cargo run -q --release -- pieces 92 78 88 --clock 101 --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502
+pieces on a clock of 101 hours, seed 20261210
+
+Ananya (A) on 127.0.0.1:7500
+  own number  92
+  pieces      4 to Bhuvan
+              84 to Chitra
+              4 kept
+              add up to 92 on the clock
+  receives    1 from Bhuvan
+              17 from Chitra
+  total       22
+  read out    A 22
+              B 45
+              C 90
+  sum         56 on the clock
+  average     56 / 3 = 18.67
+  has seen    own 92
+              pieces 1, 17
+              totals 22, 45, 90
+
+Bhuvan (B) on 127.0.0.1:7501
+  own number  78
+  pieces      1 to Ananya
+              10 to Chitra
+              67 kept
+              add up to 78 on the clock
+  receives    4 from Ananya
+              75 from Chitra
+  total       45
+  read out    A 22
+              B 45
+              C 90
+  sum         56 on the clock
+  average     56 / 3 = 18.67
+  has seen    own 78
+              pieces 4, 75
+              totals 22, 45, 90
+
+Chitra (C) on 127.0.0.1:7502
+  own number  88
+  pieces      17 to Ananya
+              75 to Bhuvan
+              97 kept
+              add up to 88 on the clock
+  receives    84 from Ananya
+              10 from Bhuvan
+  total       90
+  read out    A 22
+              B 45
+              C 90
+  sum         56 on the clock
+  average     56 / 3 = 18.67
+  has seen    own 88
+              pieces 84, 10
+              totals 22, 45, 90

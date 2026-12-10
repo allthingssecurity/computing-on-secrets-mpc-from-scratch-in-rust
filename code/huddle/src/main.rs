@@ -1,9 +1,11 @@
 //! The `huddle` command. Chapter 1 adds `huddle slips`; chapter 2 adds
-//! `huddle cards`.
+//! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`.
 
 use huddle::cards::{self, Row};
+use huddle::field::{Clock, FIELD64};
 use huddle::friend::{Friend, NAMES, letter};
 use huddle::random::Random;
+use std::io::Write;
 use std::process::{Child, Command, ExitCode, Stdio};
 use std::thread;
 use std::time::Duration;
@@ -20,6 +22,14 @@ const USAGE: &str = "usage:
       N random games for each of the four pairs of answers
   huddle cards --every-cut
       every pair of cuts once, for each of the four pairs of answers
+  huddle pieces NUMBER... [--clock HOURS] [--seed S] [--log]
+      like slips, with pieces on a clock: Field64 unless --clock says
+      (2 to 10 friends, ports 7500 and up)
+  huddle pieces --me A --friends N NUMBER [--clock HOURS] [--seed S] [--log]
+      one friend only, in a terminal of her own
+  huddle clock --values N [--seed S]
+      sums, differences, products and inverses on Field64 for N random
+      pairs (and some edge cases), one per line, for a referee to check
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -30,7 +40,8 @@ struct Options {
     me: Option<usize>,
     friends: Option<usize>,
     seed: Option<u64>,
-    spread: i64,
+    spread: Option<i64>,
+    clock: Option<u64>,
     log: bool,
 }
 
@@ -40,7 +51,8 @@ fn parse(args: &[String]) -> Result<Options, String> {
         me: None,
         friends: None,
         seed: None,
-        spread: 1000,
+        spread: None,
+        clock: None,
         log: false,
     };
     let mut it = args.iter();
@@ -50,7 +62,8 @@ fn parse(args: &[String]) -> Result<Options, String> {
         };
         match a.as_str() {
             "--seed" => o.seed = Some(number(&value("--seed")?)?),
-            "--spread" => o.spread = number(&value("--spread")?)?,
+            "--spread" => o.spread = Some(number(&value("--spread")?)?),
+            "--clock" => o.clock = Some(number(&value("--clock")?)?),
             "--friends" => o.friends = Some(number(&value("--friends")?)?),
             "--me" => {
                 let v = value("--me")?;
@@ -61,7 +74,7 @@ fn parse(args: &[String]) -> Result<Options, String> {
             _ => o.numbers.push(number(a)?),
         }
     }
-    if o.spread < 0 {
+    if o.spread.is_some_and(|s| s < 0) {
         return Err("--spread must be 0 or more".into());
     }
     Ok(o)
@@ -79,11 +92,28 @@ fn main() -> ExitCode {
             println!("huddle {}", huddle::VERSION);
             Ok(())
         }
-        Some("slips") => parse(&args[1..]).and_then(|o| match o.me {
-            Some(me) => one_friend(&o, me),
-            None => launch(&o),
+        Some("slips") => parse(&args[1..]).and_then(|o| {
+            if o.clock.is_some() {
+                return Err("slips: no --clock; try huddle pieces".into());
+            }
+            match o.me {
+                Some(me) => one_friend(&o, me, "slips"),
+                None => launch(&o, "slips"),
+            }
         }),
         Some("cards") => cards_command(&args[1..]),
+        Some("pieces") => parse(&args[1..]).and_then(|o| {
+            if o.spread.is_some() {
+                return Err("pieces: no --spread on a clock: every piece \
+                            is any hour"
+                    .into());
+            }
+            match o.me {
+                Some(me) => one_friend(&o, me, "pieces"),
+                None => launch(&o, "pieces"),
+            }
+        }),
+        Some("clock") => clock_command(&args[1..]),
         _ => Err(USAGE.to_string()),
     };
     match result {
@@ -96,7 +126,7 @@ fn main() -> ExitCode {
 }
 
 /// One friend's process: the evening, from her side of the table.
-fn one_friend(o: &Options, me: usize) -> Result<(), String> {
+fn one_friend(o: &Options, me: usize, what: &str) -> Result<(), String> {
     let friends = o.friends.ok_or("--me needs --friends N")?;
     if !(2..=NAMES.len()).contains(&friends) || me >= friends {
         return Err(format!("--friends {friends} --me {}", letter(me)));
@@ -108,7 +138,7 @@ fn one_friend(o: &Options, me: usize) -> Result<(), String> {
         me,
         friends,
         secret,
-        spread: o.spread,
+        spread: o.spread.unwrap_or(1000),
         first_port: FIRST_PORT,
         log: o.log,
     };
@@ -117,6 +147,13 @@ fn one_friend(o: &Options, me: usize) -> Result<(), String> {
         Some(s) => Random::Seeded(s + me as u64),
         None => Random::Os,
     };
+    if what == "pieces" {
+        let evening = friend.run_on_clock(&clock(o)?, &mut coins)?;
+        for line in evening.story {
+            println!("{line}");
+        }
+        return Ok(());
+    }
     let evening = friend.run(&mut coins)?;
     for line in evening.story {
         println!("{line}");
@@ -125,9 +162,15 @@ fn one_friend(o: &Options, me: usize) -> Result<(), String> {
     Ok(())
 }
 
+/// The clock for `huddle pieces`: Field64 unless --clock names another.
+fn clock(o: &Options) -> Result<Clock, String> {
+    o.clock.map_or(Ok(FIELD64), Clock::new)
+}
+
 /// Starts one process per number, each given only its own number, and
-/// prints what each printed, friend by friend.
-fn launch(o: &Options) -> Result<(), String> {
+/// prints what each printed, friend by friend. `what` is "slips" or
+/// "pieces".
+fn launch(o: &Options, what: &str) -> Result<(), String> {
     let n = o.numbers.len();
     if !(2..=NAMES.len()).contains(&n) {
         return Err(format!(
@@ -137,17 +180,22 @@ fn launch(o: &Options) -> Result<(), String> {
     }
     let last = FIRST_PORT + n as u16 - 1;
     println!("{n} friends on 127.0.0.1, ports {FIRST_PORT} to {last}");
-    println!(
-        "random slips from -{} to {}, {}",
-        o.spread,
-        o.spread,
-        match o.seed {
-            Some(s) => format!("seed {s}"),
-            None => "random from the OS".to_string(),
-        }
-    );
+    let coins = match o.seed {
+        Some(s) => format!("seed {s}"),
+        None => "random from the OS".to_string(),
+    };
+    let mut flags = Vec::new();
+    if what == "pieces" {
+        let c = clock(o)?;
+        let name = if c == FIELD64 { "Field64, " } else { "" };
+        println!("pieces on {name}a clock of {} hours, {coins}", c.hours());
+        flags.extend(["--clock".to_string(), c.hours().to_string()]);
+    } else {
+        let spread = o.spread.unwrap_or(1000);
+        println!("random slips from -{spread} to {spread}, {coins}");
+        flags.extend(["--spread".to_string(), spread.to_string()]);
+    }
     let me = std::env::current_exe().map_err(|e| e.to_string())?;
-    let mut flags = vec!["--spread".to_string(), o.spread.to_string()];
     if let Some(s) = o.seed {
         flags.extend(["--seed".to_string(), s.to_string()]);
     }
@@ -157,7 +205,7 @@ fn launch(o: &Options) -> Result<(), String> {
     let mut children: Vec<Child> = Vec::new();
     for (k, x) in o.numbers.iter().enumerate() {
         let child = Command::new(&me)
-            .arg("slips")
+            .arg(what)
             .args(["--me", &letter(k).to_string()])
             .args(["--friends", &n.to_string()])
             .args(&flags)
@@ -394,4 +442,53 @@ fn print_tables(table: &[Vec<u32>]) {
             .collect();
         println!("  {row}   {}", cards::show(c));
     }
+}
+
+/// `huddle clock --values N`: pairs of hours on Field64, the edge cases
+/// first (0, 1, the last hour, 2^32, ...) and then N random pairs, each
+/// with its sum, difference, product and the first hour's inverse, one
+/// line each. code/ch03-clock/referee.py checks every line against the
+/// CFRG reference code.
+fn clock_command(args: &[String]) -> Result<(), String> {
+    let (mut values, mut seed) = (None, None);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        let mut value = |name: &str| {
+            it.next().cloned().ok_or(format!("{name} needs a value"))
+        };
+        match a.as_str() {
+            "--values" => values = Some(number::<u32>(&value("--values")?)?),
+            "--seed" => seed = Some(number::<u64>(&value("--seed")?)?),
+            _ => return Err(format!("clock: unknown argument {a}")),
+        }
+    }
+    let n = values.ok_or("clock: --values N")?;
+    let mut coins = seed.map_or(Random::Os, Random::Seeded);
+    let f = FIELD64;
+    let p = f.hours();
+    let edges = [0, 1, 2, 3, 1 << 32, (1 << 32) - 1, 1 << 63, p - 2, p - 1];
+    let mut pairs: Vec<(u64, u64)> = Vec::new();
+    for &a in &edges {
+        pairs.extend(edges.iter().map(|&b| (a, b)));
+    }
+    for _ in 0..n {
+        pairs.push((coins.below(p), coins.below(p)));
+    }
+    // Written by hand rather than with println!, so that a reader who
+    // pipes this into `head` gets a quiet stop, not a panic.
+    let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+    let _ = (|| -> std::io::Result<()> {
+        writeln!(out, "# clock {p} (Field64), {} pairs", pairs.len())?;
+        for (a, b) in pairs {
+            writeln!(out, "add {a} {b} = {}", f.add(a, b))?;
+            writeln!(out, "sub {a} {b} = {}", f.sub(a, b))?;
+            writeln!(out, "mul {a} {b} = {}", f.mul(a, b))?;
+            match f.inv(a) {
+                Some(i) => writeln!(out, "inv {a} = {i}")?,
+                None => writeln!(out, "inv {a} = none")?,
+            }
+        }
+        out.flush()
+    })();
+    Ok(())
 }

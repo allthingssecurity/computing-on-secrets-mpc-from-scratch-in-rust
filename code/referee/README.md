@@ -16,12 +16,16 @@ The crate is pinned exactly, as research/facts.md (§2.3) recommends, and
 
     prio = { version = "=0.18.1", features = ["test-util"] }
 
-For now there is one test file, the lab's smoke test (`tests/lab_smoke.rs`,
-run by `sh code/lab/setup.sh referee`): Prio3Count with two aggregators over
-yes, no, yes gives 2, and prio's own copy of the 35 vector files is
-byte-identical to the lab's (`VDAF_VECTORS`, commit 888e4b1). Chapter 13
-(Prio3, byte for byte) adds huddle as a path dependency and the first
-chapter tests.
+The lab's smoke test (`tests/lab_smoke.rs`, run by `sh code/lab/setup.sh
+referee`): Prio3Count with two aggregators over yes, no, yes gives 2, and
+prio's own copy of the 35 vector files is byte-identical to the lab's
+(`VDAF_VECTORS`, commit 888e4b1).
+
+From chapter 3 on, huddle is a path dev-dependency here. Chapter 3's test
+(`tests/ch03_field.rs`) checks huddle's Field64 arithmetic against the CFRG
+Python reference code (`code/lab/vdaf-venv`, made by `sh code/lab/setup.sh
+vdaf`), through `code/ch03-clock/referee.py`; it does not use prio. Chapter
+13 (Prio3, byte for byte) adds the first tests against prio.
 
 `PRIO_VERSION` in `code/lab/env.sh` names the same version. prio 0.18.1
 implements draft-irtf-cfrg-vdaf-18; its vendored test vectors are

@@ -1,0 +1,16 @@
+# cargo run -q --release --example ch03_yourturn (as shipped, then --answers piped to the referee)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your thirds
+  not yet: 0 thirds, one per friend wanted
+The book's thirds
+  A 18377577871794070997
+  B 9728715166657583617
+  C 8787195100377514114
+  right: each third times 3 is her total, and the thirds
+  add up to 86, the average, on the clock
+the CFRG reference code: Field64, 18446744069414584321 hours
+  add       2 checked
+  sub       0 checked
+  mul       3 checked
+  inv       1 checked
+all 6 answers agree
