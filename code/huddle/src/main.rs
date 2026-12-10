@@ -3,7 +3,8 @@
 //! chapter 4 adds `huddle shamir`; chapter 5 adds `huddle triples`;
 //! chapter 6 adds `huddle ot`, `ot-triples`, `ot-views` and `ot-speed`;
 //! chapter 7 adds `huddle bristol`, `gmw` and `gmw-speed`; chapter 8 adds
-//! `huddle garble` and `garble-speed`.
+//! `huddle garble` and `garble-speed`; chapter 9 adds `huddle halfgates`
+//! and `halfgates-speed`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -91,6 +92,14 @@ const USAGE: &str = "usage:
       the AES-128 circuit garbled: Ananya's key, Bhuvan's plaintext
   huddle garble-speed DIR [--runs N] [--seed S]
       the garbled comparator and AES-128, timed
+  huddle halfgates gate X Y
+      the book's XOR and AND gates with one offset and one-byte keys:
+      XOR for free, AND as two half-gates
+  huddle halfgates who-earns-most A B [--seed S] [--log]
+  huddle halfgates aes FILE [--seed S]
+      chapter 8's two processes with free XOR and half-gates
+  huddle halfgates-speed DIR [--runs N]
+      garbling and opening AES-128 in one process, timed
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -198,6 +207,12 @@ fn main() -> ExitCode {
         Some("gmw-speed") => huddle::gmw_cmd::speed_command(&args[1..]),
         Some("garble") => huddle::garble_cmd::garble_command(&args[1..]),
         Some("garble-speed") => huddle::garble_cmd::speed_command(&args[1..]),
+        Some("halfgates") => {
+            huddle::halfgates_cmd::halfgates_command(&args[1..])
+        }
+        Some("halfgates-speed") => {
+            huddle::halfgates_cmd::speed_command(&args[1..])
+        }
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

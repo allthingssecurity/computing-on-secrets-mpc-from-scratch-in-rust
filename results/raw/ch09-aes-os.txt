@@ -1,0 +1,6 @@
+# cargo run -q --release -- halfgates aes lab/circuits/aes_128.txt (random from the OS; answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+              FIPS-197 C.1: right
+  counted     4 rounds, 4 messages sent, 211236 bytes
+              FIPS-197 C.1: right
+  counted     4 rounds, 2 messages sent, 34826 bytes

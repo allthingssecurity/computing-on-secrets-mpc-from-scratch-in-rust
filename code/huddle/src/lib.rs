@@ -16,6 +16,8 @@ pub mod garble;
 pub mod garble_cmd;
 pub mod gmw;
 pub mod gmw_cmd;
+pub mod halfgates;
+pub mod halfgates_cmd;
 pub mod net;
 pub mod ot;
 pub mod ot_cmd;

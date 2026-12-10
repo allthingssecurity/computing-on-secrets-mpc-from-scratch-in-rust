@@ -1,0 +1,32 @@
+# cargo run -q --release -- halfgates-speed lab/circuits --runs 9 (timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Garbling AES-128 in one process (release build), 9 runs
+  circuit: AND 6400, XOR 28176, INV 2087, AND depth 60
+  key 000102..., plaintext 001122...; FIPS-197 C.1 checked
+
+  chapter 8: 4 boxes per XOR and AND, SHA-256
+    boxes and decoding dots  2212880 bytes
+    garbling (Ananya)  median   40.18 ms (min 39.79, max 40.82)
+    opening (Bhuvan)   median   10.12 ms (min 9.90, max 10.69)
+    answer             69c4e0d8..., FIPS-197 C.1: right
+
+  free XOR: 4 boxes per AND, SHA-256
+    boxes and decoding dots  409616 bytes
+    garbling (Ananya)  median    7.66 ms (min 7.50, max 7.74)
+    opening (Bhuvan)   median    2.08 ms (min 1.93, max 2.10)
+    answer             69c4e0d8..., FIPS-197 C.1: right
+
+  half-gates: 2 boxes per AND, SHA-256
+    boxes and decoding dots  204816 bytes
+    garbling (Ananya)  median    7.61 ms (min 7.54, max 8.46)
+    opening (Bhuvan)   median    3.84 ms (min 3.80, max 3.89)
+    answer             69c4e0d8..., FIPS-197 C.1: right
+
+  half-gates: 2 boxes per AND, fixed-key AES
+    boxes and decoding dots  204816 bytes
+    garbling (Ananya)  median    9.70 ms (min 9.53, max 10.01)
+    opening (Bhuvan)   median    4.97 ms (min 4.86, max 5.10)
+    answer             69c4e0d8..., FIPS-197 C.1: right
+
+  veil's AES-128, one block (200000 blocks a run)
+    median 191.2 ns (min 189.9, max 192.9)

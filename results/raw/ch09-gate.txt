@@ -1,0 +1,96 @@
+# cargo run -q --release -- halfgates gate 1 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One XOR and one AND with one-byte keys (sections 9.2 to 9.4)
+  offset        37 XOR 200 = 237
+  wire          0-key  1-key (0-key XOR 237)
+  x, Ananya's   37     200
+  y, Bhuvan's   114    159
+  Bhuvan holds  200 (x = 1) and 159 (y = 1)
+XOR gate, no box
+  out           0-key 37 XOR 114 = 87, 1-key 186
+  Bhuvan        200 XOR 159 = 87, which means 0
+AND gate (number 0), two half-gates
+  her coin r    the dot of y's 0-key 114: 0
+  hashes        H(37, 0) = 187  H(200, 0) = 240
+                H(114, 1) = 65  H(159, 1) = 208
+  her half      0-key 240; box 187 XOR 240 = 75
+  his half      0-key 65; box 65 XOR 208 XOR 37 = 180
+  out           0-key 240 XOR 65 = 177, 1-key 92
+  sent          the two boxes, 75 and 180
+Bhuvan opens the AND
+  her half      dot 0: H(200, 0) = 240
+  his half      dot 1: H(159, 1) XOR 180 XOR 200 = 208 XOR 180 XOR 200 = 172
+  out           240 XOR 172 = 92
+Ananya reads 92 as 1: x AND y = 1
+# cargo run -q --release -- halfgates gate 0 0
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One XOR and one AND with one-byte keys (sections 9.2 to 9.4)
+  offset        37 XOR 200 = 237
+  wire          0-key  1-key (0-key XOR 237)
+  x, Ananya's   37     200
+  y, Bhuvan's   114    159
+  Bhuvan holds  37 (x = 0) and 114 (y = 0)
+XOR gate, no box
+  out           0-key 37 XOR 114 = 87, 1-key 186
+  Bhuvan        37 XOR 114 = 87, which means 0
+AND gate (number 0), two half-gates
+  her coin r    the dot of y's 0-key 114: 0
+  hashes        H(37, 0) = 187  H(200, 0) = 240
+                H(114, 1) = 65  H(159, 1) = 208
+  her half      0-key 240; box 187 XOR 240 = 75
+  his half      0-key 65; box 65 XOR 208 XOR 37 = 180
+  out           0-key 240 XOR 65 = 177, 1-key 92
+  sent          the two boxes, 75 and 180
+Bhuvan opens the AND
+  her half      dot 1: H(37, 0) XOR 75 = 187 XOR 75 = 240
+  his half      dot 0: H(114, 1) = 65
+  out           240 XOR 65 = 177
+Ananya reads 177 as 0: x AND y = 0
+# cargo run -q --release -- halfgates gate 0 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One XOR and one AND with one-byte keys (sections 9.2 to 9.4)
+  offset        37 XOR 200 = 237
+  wire          0-key  1-key (0-key XOR 237)
+  x, Ananya's   37     200
+  y, Bhuvan's   114    159
+  Bhuvan holds  37 (x = 0) and 159 (y = 1)
+XOR gate, no box
+  out           0-key 37 XOR 114 = 87, 1-key 186
+  Bhuvan        37 XOR 159 = 186, which means 1
+AND gate (number 0), two half-gates
+  her coin r    the dot of y's 0-key 114: 0
+  hashes        H(37, 0) = 187  H(200, 0) = 240
+                H(114, 1) = 65  H(159, 1) = 208
+  her half      0-key 240; box 187 XOR 240 = 75
+  his half      0-key 65; box 65 XOR 208 XOR 37 = 180
+  out           0-key 240 XOR 65 = 177, 1-key 92
+  sent          the two boxes, 75 and 180
+Bhuvan opens the AND
+  her half      dot 1: H(37, 0) XOR 75 = 187 XOR 75 = 240
+  his half      dot 1: H(159, 1) XOR 180 XOR 37 = 208 XOR 180 XOR 37 = 65
+  out           240 XOR 65 = 177
+Ananya reads 177 as 0: x AND y = 0
+# cargo run -q --release -- halfgates gate 1 0
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One XOR and one AND with one-byte keys (sections 9.2 to 9.4)
+  offset        37 XOR 200 = 237
+  wire          0-key  1-key (0-key XOR 237)
+  x, Ananya's   37     200
+  y, Bhuvan's   114    159
+  Bhuvan holds  200 (x = 1) and 114 (y = 0)
+XOR gate, no box
+  out           0-key 37 XOR 114 = 87, 1-key 186
+  Bhuvan        200 XOR 114 = 186, which means 1
+AND gate (number 0), two half-gates
+  her coin r    the dot of y's 0-key 114: 0
+  hashes        H(37, 0) = 187  H(200, 0) = 240
+                H(114, 1) = 65  H(159, 1) = 208
+  her half      0-key 240; box 187 XOR 240 = 75
+  his half      0-key 65; box 65 XOR 208 XOR 37 = 180
+  out           0-key 240 XOR 65 = 177, 1-key 92
+  sent          the two boxes, 75 and 180
+Bhuvan opens the AND
+  her half      dot 0: H(200, 0) = 240
+  his half      dot 0: H(114, 1) = 65
+  out           240 XOR 65 = 177
+Ananya reads 177 as 0: x AND y = 0

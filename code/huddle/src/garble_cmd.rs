@@ -29,16 +29,16 @@ const TAG_HER_KEYS: u8 = 0x72;
 const TAG_ANSWER: u8 = 0x73;
 
 #[derive(Default, Clone)]
-struct Opts {
-    what: String,
-    file: Option<String>,
-    values: Vec<String>,
-    me: Option<char>,
-    seed: Option<u64>,
-    log: bool,
+pub(crate) struct Opts {
+    pub(crate) what: String,
+    pub(crate) file: Option<String>,
+    pub(crate) values: Vec<String>,
+    pub(crate) me: Option<char>,
+    pub(crate) seed: Option<u64>,
+    pub(crate) log: bool,
 }
 
-fn parse(args: &[String]) -> Result<Opts, String> {
+pub(crate) fn parse(args: &[String]) -> Result<Opts, String> {
     let mut o = Opts::default();
     let mut it = args.iter();
     o.what = it
@@ -67,23 +67,23 @@ fn parse(args: &[String]) -> Result<Opts, String> {
     Ok(o)
 }
 
-fn num<T: std::str::FromStr>(s: &str) -> Result<T, String> {
+pub(crate) fn num<T: std::str::FromStr>(s: &str) -> Result<T, String> {
     s.parse()
         .map_err(|_| format!("not a whole number we can use: {s}"))
 }
 
-fn coins(o: &Opts, k: u64) -> Random {
+pub(crate) fn coins(o: &Opts, k: u64) -> Random {
     match o.seed {
         Some(s) => Random::Seeded(s + k),
         None => Random::Os,
     }
 }
 
-fn short(k: &Key) -> String {
+pub(crate) fn short(k: &Key) -> String {
     format!("{}...", &hex(k)[..8])
 }
 
-fn counts(c: &Circuit) -> String {
+pub(crate) fn counts(c: &Circuit) -> String {
     let mut s = format!("AND {}, XOR {}", c.count(Op::And), c.count(Op::Xor));
     if c.count(Op::Inv) > 0 {
         s += &format!(", INV {}", c.count(Op::Inv));
@@ -100,7 +100,7 @@ pub fn garble_command(args: &[String]) -> Result<(), String> {
     }
     match o.me {
         None => {
-            let outs = launch_both(&o)?;
+            let outs = launch_both("garble", &o)?;
             for s in outs {
                 print!("\n{s}");
             }
@@ -112,7 +112,7 @@ pub fn garble_command(args: &[String]) -> Result<(), String> {
 }
 
 /// The circuit of a run, and what it computes.
-fn circuit(o: &Opts) -> Result<(Circuit, String), String> {
+pub(crate) fn circuit(o: &Opts) -> Result<(Circuit, String), String> {
     match o.what.as_str() {
         "who-earns-most" => Ok((bristol::greater_than(64), "a > b".into())),
         "aes" => {
@@ -125,7 +125,10 @@ fn circuit(o: &Opts) -> Result<(Circuit, String), String> {
 }
 
 /// One friend's input as bits, and how to say it.
-fn input(o: &Opts, me: usize) -> Result<(Vec<bool>, String), String> {
+pub(crate) fn input(
+    o: &Opts,
+    me: usize,
+) -> Result<(Vec<bool>, String), String> {
     if o.what == "aes" {
         let (v, what) = if me == 0 {
             (AES_KEY, "the key")
@@ -145,7 +148,7 @@ fn input(o: &Opts, me: usize) -> Result<(Vec<bool>, String), String> {
     ))
 }
 
-fn answer(o: &Opts, bits: &[bool]) -> Result<String, String> {
+pub(crate) fn answer(o: &Opts, bits: &[bool]) -> Result<String, String> {
     if o.what == "aes" {
         let got = hex(&bytes_of(bits));
         let ok = if got == AES_CIPHER { "right" } else { "WRONG" };
@@ -164,7 +167,7 @@ fn answer(o: &Opts, bits: &[bool]) -> Result<String, String> {
 
 /// Starts Ananya and Bhuvan, each with only her own input; returns the
 /// head and what each printed.
-fn launch_both(o: &Opts) -> Result<Vec<String>, String> {
+pub(crate) fn launch_both(sub: &str, o: &Opts) -> Result<Vec<String>, String> {
     let (c, label) = circuit(o)?;
     let mut head = "Ananya and Bhuvan on 127.0.0.1, port 7500\n".to_string();
     head += &format!("a garbled circuit for {label}: {}\n", counts(&c));
@@ -197,19 +200,19 @@ fn launch_both(o: &Opts) -> Result<Vec<String>, String> {
         }
         jobs.push(a);
     }
-    let mut outs = launch(&jobs)?;
+    let mut outs = launch(sub, &jobs)?;
     outs.insert(0, head);
     Ok(outs)
 }
 
-/// Starts one `huddle garble` process per job, waits for both, and
+/// Starts one `huddle SUB` process per job (`garble`, `halfgates`), waits for both, and
 /// returns what each printed. If one fails, the other is stopped.
-fn launch(jobs: &[Vec<String>]) -> Result<Vec<String>, String> {
+fn launch(sub: &str, jobs: &[Vec<String>]) -> Result<Vec<String>, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let mut kids: Vec<Child> = Vec::new();
     for (k, job) in jobs.iter().enumerate() {
         let child = Command::new(&exe)
-            .arg("garble")
+            .arg(sub)
             .args(job)
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -262,12 +265,12 @@ fn launch(jobs: &[Vec<String>]) -> Result<Vec<String>, String> {
         .collect())
 }
 
-fn secs(d: Duration) -> String {
+pub(crate) fn secs(d: Duration) -> String {
     format!("{:.4} s", d.as_secs_f64())
 }
 
 /// One line of a round: what moved and its size on the wire.
-fn moved(round: &str, what: &str, bytes: u64) {
+pub(crate) fn moved(round: &str, what: &str, bytes: u64) {
     println!("  {round:<12}{what:<29}{bytes:>7} bytes");
 }
 
@@ -377,7 +380,7 @@ fn ananya(o: &Opts) -> Result<(), String> {
     Ok(())
 }
 
-fn keys_at(b: &[u8], k: usize) -> Key {
+pub(crate) fn keys_at(b: &[u8], k: usize) -> Key {
     let mut key = [0u8; 16];
     key.copy_from_slice(&b[16 * k..16 * k + 16]);
     key
@@ -629,7 +632,7 @@ pub fn speed_command(args: &[String]) -> Result<(), String> {
         let mut all: Vec<[f64; 4]> = Vec::new();
         let mut last = Vec::new();
         for _ in 0..runs {
-            let outs = launch_both(&o)?;
+            let outs = launch_both("garble", &o)?;
             let (a, b) = (&outs[1], &outs[2]);
             let field = |s: &str, key: &str| -> Result<f64, String> {
                 s.split(key)

@@ -1,0 +1,45 @@
+# cargo run -q --release -- halfgates aes lab/circuits/aes_128.txt --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+
+Ananya and Bhuvan on 127.0.0.1, port 7500
+a garbled circuit for AES-128: AND 6400, XOR 28176, INV 2087, AND depth 60
+seed 20261210
+
+Ananya (A) on 127.0.0.1:7500, locks the boxes
+  own input   the key 0001020304050607...
+  offset      e5a77d96..., kept
+  garbled     36919 wires, a 0-key each, kept
+              6400 AND gates, 2 boxes each
+              28176 XOR and 2087 NOT gates, no boxes
+  round 1     sent the garbled circuit      204821 bytes
+              sent her 128 input keys         2053 bytes
+              sent A, for the OTs              261 bytes
+  round 2     received 128 B's               32773 bytes
+  round 3     sent 128 locked pairs of keys   4101 bytes
+  round 4     received the answer keys        2053 bytes
+  answer      ciphertext 69c4e0d86a7b0430d8cdb78070b4c55a
+              FIPS-197 C.1: right
+  counted     4 rounds, 4 messages sent, 211236 bytes
+  time        garbling 0.0090 s (before round 1)
+              OTs 9.6202 s (rounds 1 to 3)
+              round 1 to the answer 9.6254 s
+
+Bhuvan (B), opens the boxes
+  own input   the plaintext 0011223344556677...
+  round 1     received the garbled circuit  204821 bytes
+              12800 boxes and 128 decoding dots
+              received her 128 input keys     2053 bytes
+              received A                       261 bytes
+  round 2     sent 128 B's, one per bit      32773 bytes
+  round 3     received 128 locked pairs       4101 bytes
+              opened one key of each, by his own bits
+  opened      6400 AND gates, two halves each; 28176 XOR
+              gates by XORing two keys
+  answer keys 128, each read by its dot
+  round 4     sent the answer keys back       2053 bytes
+  answer      ciphertext 69c4e0d86a7b0430d8cdb78070b4c55a
+              FIPS-197 C.1: right
+  counted     4 rounds, 2 messages sent, 34826 bytes
+  time        OTs 9.6203 s (rounds 1 to 3)
+              opening the boxes 0.0046 s
+              round 1 to the answer 9.6250 s

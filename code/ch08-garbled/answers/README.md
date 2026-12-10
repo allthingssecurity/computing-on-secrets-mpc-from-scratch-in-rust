@@ -1,7 +1,7 @@
 # Chapter 8, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch08_answers.rs`
-checks every answer here, and `python3 ch08-garbled/byhand.py --answers | grep -F '§8.11'`
+checks every answer here, and `python3 ch08-garbled/byhand.py | grep -F '§8.11'`
 prints the by-hand ones. Keys are one byte (0 to 255); `^` is XOR, bit by
 bit; a key's dot is 1 when it is odd and 0 when it is even.
 

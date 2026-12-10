@@ -7,10 +7,8 @@ XOR, bit by bit. SHA-256 is the one step a pencil cannot do: hashlib does
 it here, a different SHA-256 from huddle's.
 
     python3 ch08-garbled/byhand.py              (from the code folder)
-    python3 ch08-garbled/byhand.py --answers    (adds the §8.11 Your turn answers)
     python3 ch08-garbled/byhand.py | grep -F '§8.4'
 """
-import sys
 import hashlib
 
 out = []
@@ -235,9 +233,6 @@ say("8.9", f"{aes_g} * 64 = {tables:,} bytes = {tables / 2**20:.2f} MiB "
     f"= {tables / 1e6:.1f} MB")
 check(tables == 2212864, "aes tables")
 say("8.9", f"if every NOT had a tray too: 2087 * 64 = {2087 * 64:,} bytes more")
-say("8.9", f"with 128 decoding dots (16 bytes) and 5 of length and tag: "
-    f"{tables:,} + 16 + 5 = {tables + 21:,}, the garbled circuit printed")
-check(tables + 21 == 2212885, "garbled AES message")
 a_sent = (tables + 16 + 5) + (128 * 16 + 5) + 261 + (128 * 32 + 5)
 b_sent = (128 * 256 + 5) + (128 * 16 + 5)
 say("8.9", f"Ananya sends {tables + 21} + {128 * 16 + 5} + 261 + {128 * 32 + 5} "
@@ -277,10 +272,5 @@ check(at == 3 and got == 146, "exercise 1")
 say("8.11", "exercise 3: above 90? 89: 0, 90: 0, 91: 1, 97: 1")
 say("8.11", "exercise 4: unshuffled, box 2 * x + y: opening box 3 means x = 1 and y = 1")
 
-# The Your turn answers (§8.11) print only with --answers, so that running
-# this script while reading the chapter does not give them away.
-if "--answers" in sys.argv[1:]:
-    print("\n".join(out))
-else:
-    print("\n".join(x for x in out if not x.startswith("§8.11 ")))
-    print("§8.11 Your turn: its answers print with --answers")
+for line in out:
+    print(line)

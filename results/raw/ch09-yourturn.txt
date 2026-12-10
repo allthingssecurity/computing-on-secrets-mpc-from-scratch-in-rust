@@ -1,0 +1,11 @@
+# cargo run -q --release --example ch09_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Who earns most among three, 64-bit salaries:
+  193 AND, 509 XOR, 1 NOT, 2 answer wires
+  not yet: no count (my_count returned None)
+Who earns most among three, 64-bit salaries:
+  193 AND, 509 XOR, 1 NOT, 2 answer wires
+  chapter 8   your count  44929, measured  44929: right
+  half-gates  your count   6177, measured   6177: right
+  97, 89 and 88 garbled with half-gates: 0, Ananya earns most
+  right: both counts match, 7.3 times fewer bytes
