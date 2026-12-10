@@ -6,11 +6,18 @@ use std::net::{TcpListener, TcpStream};
 use std::thread;
 use std::time::{Duration, Instant};
 
-/// What a message carries: a slip, or a total read out.
+/// What a message carries: a slip, or a total read out; from chapter 5,
+/// also the dealer's pieces of a triple (a, b, c) and a friend's pieces
+/// of the disguised numbers d and e, read out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
     Slip = 1,
     Total = 2,
+    MaskA = 3,
+    MaskB = 4,
+    Product = 5,
+    D = 6,
+    E = 7,
 }
 
 impl Kind {
@@ -18,9 +25,17 @@ impl Kind {
         match self {
             Kind::Slip => "slip",
             Kind::Total => "total",
+            Kind::MaskA => "a",
+            Kind::MaskB => "b",
+            Kind::Product => "c",
+            Kind::D => "d",
+            Kind::E => "e",
         }
     }
 }
+
+/// The sender number of the dealer, Malini (chapter 5): no friend has it.
+pub const DEALER: u8 = 0xff;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Message {
@@ -50,6 +65,11 @@ impl Message {
         let kind = match b[0] {
             1 => Kind::Slip,
             2 => Kind::Total,
+            3 => Kind::MaskA,
+            4 => Kind::MaskB,
+            5 => Kind::Product,
+            6 => Kind::D,
+            7 => Kind::E,
             k => return Err(format!("unknown message kind {k}")),
         };
         let value = i64::from_be_bytes(b[2..10].try_into().unwrap());

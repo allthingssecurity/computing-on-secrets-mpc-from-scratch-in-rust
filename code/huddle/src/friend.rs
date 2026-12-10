@@ -2,11 +2,12 @@
 //! others, read out her total, and work out the average from the totals.
 
 use crate::field::Clock;
-use crate::net::{self, Kind, Message};
+use crate::net::{self, DEALER, Kind, Message};
 use crate::random::Random;
 use crate::shamir;
 use crate::share;
 use crate::slips::{add_up, split, written};
+use crate::triples::{self, Triple};
 use std::io::Write;
 use std::net::TcpListener;
 use std::thread::{self, JoinHandle};
@@ -423,6 +424,161 @@ impl Friend {
         Ok(ClockEvening { story, sum })
     }
 
+    /// The evening with a product (chapter 5): Ananya's x times Bhuvan's
+    /// y, in pieces, with a triple Malini dealt the day before. `input` is
+    /// her own number: Some for Ananya (x) and Bhuvan (y), None for
+    /// Chitra, who holds pieces and has no number of her own here.
+    pub fn run_triples(
+        &self,
+        clock: &Clock,
+        input: Option<u64>,
+        coins: &mut Random,
+    ) -> Result<ClockEvening, String> {
+        let fail = |e: String| format!("{}: {e}", self.name(self.me));
+        let n = self.friends;
+        let listener = TcpListener::bind(("127.0.0.1", self.port(self.me)))
+            .map_err(|e| fail(format!("port {}: {e}", self.port(self.me))))?;
+        let mut story = vec![format!(
+            "{} on 127.0.0.1:{}",
+            self.name(self.me),
+            self.port(self.me)
+        )];
+        let mut mailbox = Vec::new();
+
+        // The day before: Malini's pieces of a, b and c, one message each.
+        let from_malini = |kind: Kind, mailbox: &mut Vec<Message>| {
+            let want = |m: &Message| m.kind == kind && m.from == DEALER;
+            self.take(&listener, mailbox, want).map(|m| m.value as u64)
+        };
+        let t = Triple {
+            a: from_malini(Kind::MaskA, &mut mailbox)?,
+            b: from_malini(Kind::MaskB, &mut mailbox)?,
+            c: from_malini(Kind::Product, &mut mailbox)?,
+        };
+        story.push(format!("  from Malini a piece {}", t.a));
+        story.push(format!("              b piece {}", t.b));
+        story.push(format!("              c piece {}", t.c));
+
+        // On the night. Step 1: Ananya splits x, Bhuvan splits y, and
+        // each hands one piece to every other friend (chapter 3).
+        let mut mine = [None, None]; // her pieces of x and y
+        if let Some(v) = input {
+            let which = if self.me == 0 { "x" } else { "y" };
+            let pieces = share::split(clock, v, n, coins)
+                .map_err(|e| fail(e.to_string()))?;
+            story.push(format!("  own number  {v}, the {which}"));
+            let mut head = format!("  {which} pieces   ");
+            for (&k, &piece) in self.others().iter().zip(&pieces) {
+                story.push(format!("{head} {piece} to {}", NAMES[k]));
+                head = " ".repeat(13);
+                self.send_hour(k, Kind::Slip, piece, &mut story)
+                    .map_err(fail)?;
+            }
+            story.push(format!("{head} {} kept", pieces[n - 1]));
+            mine[self.me] = Some(pieces[n - 1]);
+        }
+        for (owner, which) in [(0, "x"), (1, "y")] {
+            if mine[owner].is_some() {
+                continue;
+            }
+            let want =
+                |m: &Message| m.kind == Kind::Slip && m.from as usize == owner;
+            let m = self.take(&listener, &mut mailbox, want)?;
+            self.log_in_hour(&m, &mut story);
+            let p = m.value as u64;
+            let who = NAMES[owner];
+            story.push(format!("  {which} piece     {p} from {who}"));
+            mine[owner] = Some(p);
+        }
+        let (x, y) = (mine[0].unwrap_or(0), mine[1].unwrap_or(0));
+
+        // Step 2: the disguised numbers. Her pieces of d = x - a and
+        // e = y - b go to everyone; added up, they open d and e.
+        let (dx, ey) = triples::disguise(clock, x, y, &t);
+        story.push(format!("  d piece     {dx} (x piece - a piece)"));
+        story.push(format!("  e piece     {ey} (y piece - b piece)"));
+        for k in self.others() {
+            self.send_hour(k, Kind::D, dx, &mut story).map_err(fail)?;
+            self.send_hour(k, Kind::E, ey, &mut story).map_err(fail)?;
+        }
+        let (mut ds, mut es) = (vec![dx], vec![ey]);
+        for (kind, all) in [(Kind::D, &mut ds), (Kind::E, &mut es)] {
+            let mut head = format!("  hears {}    ", kind.name());
+            for k in self.others() {
+                let want = |m: &Message| m.kind == kind && m.from as usize == k;
+                let m = self.take(&listener, &mut mailbox, want)?;
+                self.log_in_hour(&m, &mut story);
+                let v = m.value as u64;
+                story.push(format!("{head} {v} from {}", NAMES[k]));
+                head = " ".repeat(13);
+                all.push(v);
+            }
+        }
+        let (d, e) = (share::add_up(clock, &ds), share::add_up(clock, &es));
+        story.push(format!("  opened      d = {d}"));
+        story.push(format!("              e = {e}"));
+
+        // Step 3: her piece of the product, from the rectangle's tiles,
+        // read out to everyone. Ananya alone adds the public tile d·e.
+        let z = triples::product_piece(clock, self.me == 0, d, e, &t);
+        let tiles = if self.me == 0 {
+            "c + d·b + e·a + d·e"
+        } else {
+            "c + d·b + e·a"
+        };
+        story.push(format!("  tiles       {tiles}"));
+        story.push(format!("  x · y piece {z}"));
+        for k in self.others() {
+            self.send_hour(k, Kind::Total, z, &mut story)
+                .map_err(fail)?;
+        }
+        let mut zs = vec![(self.me, z)];
+        for k in self.others() {
+            let want =
+                |m: &Message| m.kind == Kind::Total && m.from as usize == k;
+            let m = self.take(&listener, &mut mailbox, want)?;
+            self.log_in_hour(&m, &mut story);
+            zs.push((k, m.value as u64));
+        }
+        zs.sort();
+        let mut head = "  read out   ";
+        for &(k, v) in &zs {
+            story.push(format!("{head} {} {v}", letter(k)));
+            head = "             ";
+        }
+        let values: Vec<u64> = zs.iter().map(|&(_, v)| v).collect();
+        let product = share::add_up(clock, &values);
+        story.push(format!("  x · y       {product} on the clock"));
+        Ok(ClockEvening {
+            story,
+            sum: product,
+        })
+    }
+
+    /// Takes the first message `want` accepts out of the mailbox, waiting
+    /// for more messages until one comes. Messages from Malini (DEALER) and
+    /// from the other friends are kept; anyone else is an error.
+    fn take(
+        &self,
+        listener: &TcpListener,
+        mailbox: &mut Vec<Message>,
+        want: impl Fn(&Message) -> bool,
+    ) -> Result<Message, String> {
+        loop {
+            if let Some(i) = mailbox.iter().position(&want) {
+                return Ok(mailbox.remove(i));
+            }
+            let m = net::receive(listener)
+                .map_err(|e| format!("{}: {e}", self.name(self.me)))?;
+            let friend =
+                (m.from as usize) < self.friends && m.from as usize != self.me;
+            if m.from != DEALER && !friend {
+                return Err(format!("a message from no friend: {m:?}"));
+            }
+            mailbox.push(m);
+        }
+    }
+
     /// Sends an hour to friend k on a thread of its own, giving up after
     /// SHORT if nobody answers.
     fn post(
@@ -438,7 +594,7 @@ impl Friend {
             value: hour as i64,
         };
         if self.log {
-            let what = if kind == Kind::Slip { "piece" } else { "total" };
+            let what = label(kind);
             story.push(format!("  -> {:<6} {what} {hour}", NAMES[k]));
             story.push(format!("     [{}]", net::hex(&msg.to_bytes())));
         }
@@ -498,7 +654,7 @@ impl Friend {
             value: hour as i64,
         };
         if self.log {
-            let what = if kind == Kind::Slip { "piece" } else { "total" };
+            let what = label(kind);
             story.push(format!("  -> {:<6} {what} {hour}", NAMES[k]));
             story.push(format!("     [{}]", net::hex(&msg.to_bytes())));
         }
@@ -509,11 +665,7 @@ impl Friend {
         if self.log {
             let who = NAMES[m.from as usize];
             let hour = m.value as u64;
-            let what = if m.kind == Kind::Slip {
-                "piece"
-            } else {
-                "total"
-            };
+            let what = label(m.kind);
             story.push(format!("  <- {who:<6} {what} {hour}"));
             story.push(format!("     [{}]", net::hex(&m.to_bytes())));
         }
@@ -541,6 +693,62 @@ impl Friend {
             ));
         }
         net::send(self.port(k), &msg)
+    }
+}
+
+/// Malini, the dealer (chapter 5): the day before, she makes one triple and
+/// hands each of `friends` friends her pieces of a, b and c, one message
+/// each. She is given no number of the friends', and hears nothing back.
+pub fn deal_triple(
+    clock: &Clock,
+    friends: usize,
+    first_port: u16,
+    log: bool,
+    coins: &mut Random,
+) -> Result<Vec<String>, String> {
+    let fail = |e: String| format!("Malini: {e}");
+    let t = triples::deal(clock, friends, coins);
+    let mut story = vec!["Malini, the dealer, the day before".to_string()];
+    story.push(format!("  masks       a = {}", t.a));
+    story.push(format!("              b = {}", t.b));
+    story.push(format!("  product     c = a · b = {}", t.c));
+    let parts = [
+        (Kind::MaskA, "a pieces   "),
+        (Kind::MaskB, "b pieces   "),
+        (Kind::Product, "c pieces   "),
+    ];
+    for (kind, label) in parts {
+        let mut head = format!("  {label}");
+        for (k, s) in t.shares.iter().enumerate() {
+            let v = match kind {
+                Kind::MaskA => s.a,
+                Kind::MaskB => s.b,
+                _ => s.c,
+            };
+            story.push(format!("{head} {v} to {}", NAMES[k]));
+            head = " ".repeat(13);
+            let msg = Message {
+                kind,
+                from: DEALER,
+                value: v as i64,
+            };
+            if log {
+                story.push(format!("     [{}]", net::hex(&msg.to_bytes())));
+            }
+            net::send(first_port + k as u16, &msg).map_err(fail)?;
+        }
+    }
+    story.push("  has seen    her a, b and c; nothing from the friends".into());
+    Ok(story)
+}
+
+/// What `--log` calls a message: a piece, a total, or (chapter 5) a
+/// piece of a, b, c, d or e.
+fn label(kind: Kind) -> &'static str {
+    match kind {
+        Kind::Slip => "piece",
+        Kind::Total => "total",
+        k => k.name(),
     }
 }
 

@@ -1,0 +1,89 @@
+# cargo run -q --release -- triples 3 4 --clock 11 --seed 350
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+3 friends on 127.0.0.1, ports 7500 to 7502, and Malini
+one product in pieces, seed 350
+on a clock of 11 hours
+
+Malini, the dealer, the day before
+  masks       a = 5
+              b = 2
+  product     c = a · b = 10
+  a pieces    8 to Ananya
+              7 to Bhuvan
+              1 to Chitra
+  b pieces    9 to Ananya
+              1 to Bhuvan
+              3 to Chitra
+  c pieces    8 to Ananya
+              9 to Bhuvan
+              4 to Chitra
+  has seen    her a, b and c; nothing from the friends
+
+Ananya (A) on 127.0.0.1:7500
+  from Malini a piece 8
+              b piece 9
+              c piece 8
+  own number  3, the x
+  x pieces    10 to Bhuvan
+              6 to Chitra
+              9 kept
+  y piece     1 from Bhuvan
+  d piece     1 (x piece - a piece)
+  e piece     3 (y piece - b piece)
+  hears d     3 from Bhuvan
+              5 from Chitra
+  hears e     6 from Bhuvan
+              4 from Chitra
+  opened      d = 9
+              e = 2
+  tiles       c + d·b + e·a + d·e
+  x · y piece 2
+  read out    A 2
+              B 10
+              C 0
+  x · y       1 on the clock
+
+Bhuvan (B) on 127.0.0.1:7501
+  from Malini a piece 7
+              b piece 1
+              c piece 9
+  own number  4, the y
+  y pieces    1 to Ananya
+              7 to Chitra
+              7 kept
+  x piece     10 from Ananya
+  d piece     3 (x piece - a piece)
+  e piece     6 (y piece - b piece)
+  hears d     1 from Ananya
+              5 from Chitra
+  hears e     3 from Ananya
+              4 from Chitra
+  opened      d = 9
+              e = 2
+  tiles       c + d·b + e·a
+  x · y piece 10
+  read out    A 2
+              B 10
+              C 0
+  x · y       1 on the clock
+
+Chitra (C) on 127.0.0.1:7502
+  from Malini a piece 1
+              b piece 3
+              c piece 4
+  x piece     6 from Ananya
+  y piece     7 from Bhuvan
+  d piece     5 (x piece - a piece)
+  e piece     4 (y piece - b piece)
+  hears d     1 from Ananya
+              3 from Bhuvan
+  hears e     3 from Ananya
+              6 from Bhuvan
+  opened      d = 9
+              e = 2
+  tiles       c + d·b + e·a
+  x · y piece 0
+  read out    A 2
+              B 10
+              C 0
+  x · y       1 on the clock

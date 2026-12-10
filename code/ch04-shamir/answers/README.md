@@ -1,7 +1,7 @@
 # Chapter 4, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch04_answers.rs`
-checks every answer here, and `python3 ch04-shamir/byhand.py --answers | grep -F '§4.10'`
+checks every answer here, and `python3 ch04-shamir/byhand.py | grep -F '§4.10'`
 prints the by-hand ones.
 
 ## 1. A secret on a line, by hand (the 11-hour clock)
@@ -47,7 +47,7 @@ makes 6 "one half".
 | 10 | 7 | 10 + 14 = 24, so 2 |
 
 Every secret has exactly one slope, and the eleven slopes are all
-different. Ananya drew the slope at random, every hour equally likely, so
+different. Bhuvan drew his slope at random, every hour equally likely, so
 each row was exactly as likely as every other: the point (2, 2) fits every
 secret equally well, and says nothing about which. The row for 7 is the
 line of section 4.2, 7 + 3x.

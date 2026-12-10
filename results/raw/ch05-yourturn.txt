@@ -1,0 +1,11 @@
+# cargo run -q --release --example ch05_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your bonuses: salary × bonus% for three friends, on Field64
+  not yet: the d of Ananya's product is wrong
+The book's bonuses: salary × bonus% for three friends, on Field64
+  Ananya  reads out 12978098355433651788
+  Bhuvan  reads out 15299309636287205587
+  Chitra  reads out 8616080147108313827
+  3 products, 3 triples, 1 round of d and e
+  sum of salary × bonus%: 2560
+  right: 920 + 936 + 704 = 2560, ₹25,600 a month

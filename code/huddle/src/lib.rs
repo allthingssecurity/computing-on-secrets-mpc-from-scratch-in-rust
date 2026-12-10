@@ -15,6 +15,7 @@ pub mod random;
 pub mod shamir;
 pub mod share;
 pub mod slips;
+pub mod triples;
 
 /// The library's version: `0.N.0` at the tag `chNN`.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

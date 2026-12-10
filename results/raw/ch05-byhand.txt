@@ -1,0 +1,68 @@
+# python3 code/ch05-triples/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§5.1 Ananya's yes, 1, in pieces: 4 + 9 + 10 = 23, and 23 = 2 × 11 + 1, so 1
+§5.1 Bhuvan's yes, 1, in pieces: 7 + 2 + 3 = 12, and 12 = 1 × 11 + 1, so 1
+§5.1 Ananya, her two pieces: 4 × 7 = 28, and 28 = 2 × 11 + 6, so 6
+§5.1 Bhuvan, his two pieces: 9 × 2 = 18, and 18 = 1 × 11 + 7, so 7
+§5.1 Chitra, her two pieces: 10 × 3 = 30, and 30 = 2 × 11 + 8, so 8
+§5.1 the three products added: 6 + 7 + 8 = 21, and 21 = 1 × 11 + 10, so 10; not 1
+§5.1 the nine tiles of (4 + 9 + 10) × (7 + 2 + 3): diagonal 28 + 18 + 30 = 76
+§5.1 the six others: 4 × 2 = 8, 4 × 3 = 12, 9 × 7 = 63, 9 × 3 = 27, 10 × 7 = 70, 10 × 2 = 20
+§5.1 the six added: 200; all nine: 76 + 200 = 276 = 23 × 12, and 276 = 25 × 11 + 1, so 1
+§5.2 13 × 14 as (10 + 3) × (10 + 4): 10 × 10 = 100, 10 × 4 = 40, 3 × 10 = 30, 3 × 4 = 12
+§5.2 100 + 40 + 30 + 12 = 182; and 13 × 14 = 182
+§5.2 cut 14 as 9 + 5: 10 × 9 = 90, 10 × 5 = 50, 3 × 9 = 27, 3 × 5 = 15; 90 + 50 + 27 + 15 = 182
+§5.3 Malini's masks a = 5, b = 2; c = a × b = 10
+§5.3 d = x - a = 3 - 5 = -2, and -2 + 11 = 9; e = y - b = 4 - 2 = 2
+§5.3 x = d + a: 9 + 5 = 14, and 14 = 1 × 11 + 3, so 3; y = e + b: 2 + 2 = 4
+§5.3 tiles: d × e = 9 × 2 = 18; d × b = 9 × 2 = 18; e × a = 2 × 5 = 10; a × b = c = 10
+§5.3 18 + 18 + 10 + 10 = 56, and 56 = 5 × 11 + 1, so 1
+§5.3 check: 3 × 4 = 12, and 12 = 1 × 11 + 1, so 1; and 14 × 4 = 56 on ordinary paper
+§5.3 d × b's pieces 9, 1, 3: 9 × 9 = 81, 9 × 1 = 9, 9 × 3 = 27; 81 + 9 + 27 = 117, and 117 = 10 × 11 + 7, so 7
+§5.3 d × b whole: 9 × 2 = 18, and 18 = 1 × 11 + 7, so 7: the same
+§5.3 x = 3, the eleven masks a = 0..10 give d = 3, 2, 1, 0, 10, 9, 8, 7, 6, 5, 4
+§5.3 mask 4: d = 3 - 4 = -1, and -1 + 11 = 10
+§5.3 d = 9 fits x = 3 with a = 5, and x = 0 with a = 2: 0 - 2 = -2, and -2 + 11 = 9
+§5.3 for every x and y on 11: the 121 mask pairs open each (d, e) exactly once
+§5.4 x in pieces: 9 + 10 + 6 = 25, and 25 = 2 × 11 + 3, so 3
+§5.4 y in pieces: 1 + 7 + 7 = 15, and 15 = 1 × 11 + 4, so 4
+§5.4 a in pieces: 8 + 7 + 1 = 16, and 16 = 1 × 11 + 5, so 5
+§5.4 b in pieces: 9 + 1 + 3 = 13, and 13 = 1 × 11 + 2, so 2
+§5.4 c in pieces: 8 + 9 + 4 = 21, and 21 = 1 × 11 + 10, so 10
+§5.4 A: d piece 9 - 8 = 1; e piece 1 - 9 = -8, and -8 + 11 = 3
+§5.4 B: d piece 10 - 7 = 3; e piece 7 - 1 = 6
+§5.4 C: d piece 6 - 1 = 5; e piece 7 - 3 = 4
+§5.4 d opened: 1 + 3 + 5 = 9
+§5.4 e opened: 3 + 6 + 4 = 13, and 13 = 1 × 11 + 2, so 2
+§5.4 A: c + d × b + e × a + d × e = 8 + 9 × 9 + 2 × 8 + 9 × 2 = 8 + 81 + 16 + 18 = 123, and 123 = 11 × 11 + 2, so 2
+§5.4 B: c + d × b + e × a = 9 + 9 × 1 + 2 × 7 = 9 + 9 + 14 = 32, and 32 = 2 × 11 + 10, so 10
+§5.4 C: c + d × b + e × a = 4 + 9 × 3 + 2 × 1 = 4 + 27 + 2 = 33, and 33 = 3 × 11 + 0, so 0
+§5.4 read out 2, 10 and 0: 2 + 10 + 0 = 12, and 12 = 1 × 11 + 1, so 1: 3 × 4
+§5.5 mask a = 5 for 3: d = 3 - 5 = -2, and -2 + 11 = 9; for 7: d = 7 - 5 = 2
+§5.5 Chitra: 9 - 2 = 7; and 3 - 7 = -4, and -4 + 11 = 7
+§5.5 knowing 3, she gets the other: 3 - 7 = -4, and -4 + 11 = 7
+§5.5 yes and no with one mask: the same d means the same answer (difference 0)
+§5.6 Malini told d and e: x = d + a = 9 + 5 = 14, and 14 = 1 × 11 + 3, so 3; y = e + b = 2 + 2 = 4
+§5.6 Malini: 3 pieces to each of 3 friends = 9 messages, the day before
+§5.8 the night: inputs 2 × 2 = 4, d and e 3 × 2 × 2 = 12, product pieces 3 × 2 = 6
+§5.8 the night: 4 + 12 + 6 = 22 messages in 3 rounds; with Malini's, 31
+§5.8 bytes: 31 × 14 = 434; Malini's 9 × 14 = 126, the night's 22 × 14 = 308
+§5.8 Field64 run: Malini's c = a · b checked; her pieces add up to a, b and c
+§5.8 Field64 run: x pieces add up to 1, y pieces to 1; every d and e piece checked
+§5.8 Field64 run: d = 1 - a = 5770202887417674638; e = 1 - b = 10596631275621069697
+§5.8 Field64 run: the three x · y pieces checked; they add up to 1
+§5.8 Ananya's piece and Bhuvan's: 15935581584165182885 + 13253758387388684330 = 29189339971553867215
+§5.8 then + 7704148167275301428 = 36893488138829168643 = 2 × p + 1
+§5.9 chapter 4's products 5, 5, 6 with weights 3, 8, 1: 15 + 40 + 6 = 61, and 61 = 5 × 11 + 6, so 6
+§5.12 on 11, Malini adds her mask back: d + a = 9 + 5 = 14, and 14 = 1 × 11 + 3, so 3
+§5.12 Malini + d: a + d = 12676541181996909684 + 5770202887417674638 = 18446744069414584322 = p + 1, so 1, Ananya's x
+§5.11 Your turn: its answers print with --answers
+# python3 code/ch05-triples/byhand.py --answers | grep -F '§5.11 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§5.11 exercise 1: a = 8, b = 3: 8 × 3 = 24, and 24 = 2 × 11 + 2, so 2; c = 2
+§5.11 exercise 1: d = 5 - 8 = -3, and -3 + 11 = 8; e = 7 - 3 = 4
+§5.11 exercise 1: tiles 8 × 4 = 32, 8 × 3 = 24, 4 × 8 = 32, c = 2
+§5.11 exercise 1: 32 + 24 + 32 + 2 = 90, and 90 = 8 × 11 + 2, so 2; 5 × 7 = 35, and 35 = 3 × 11 + 2, so 2
+§5.11 exercise 2: mask 6: Monday d = 4 - 6 = -2, and -2 + 11 = 9; Tuesday d = 9 - 6 = 3
+§5.11 exercise 2: 9 - 3 = 6; and 4 - 9 = -5, and -5 + 11 = 6
+§5.11 exercise 3: 92 × 10 = 920, 78 × 12 = 936, 88 × 8 = 704; sum 2560

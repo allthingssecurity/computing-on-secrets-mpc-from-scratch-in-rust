@@ -1,0 +1,8 @@
+# cargo run -q --release -- triples yes yes (random from the OS), twice: Malini's masks and the answer
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  masks       a = 492631773351749604
+              b = 9535954199763755119
+  x · y       1 on the clock
+  masks       a = 4427793656935900591
+              b = 3571735180684596623
+  x · y       1 on the clock

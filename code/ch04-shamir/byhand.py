@@ -5,10 +5,8 @@ One line per step, labelled with its section, in the order the chapter
 shows them. "on 11" means "on the 11-hour clock".
 
     python3 ch04-shamir/byhand.py              (from the code folder)
-    python3 ch04-shamir/byhand.py --answers    (adds the §4.10 Your turn answers)
     python3 ch04-shamir/byhand.py | grep -F '§4.4'
 """
-import sys
 from fractions import Fraction
 from itertools import combinations, product
 from math import comb
@@ -165,13 +163,7 @@ check((5 - 10) % N * 6 % N == 3, "A and C walk")
 say("4.4", "B and C: climb from x = 2 to 3: 5 - 2 = 3; two steps back from 2: "
            "2 - 3 - 3 = -4, and -4 + 11 = 7")
 check((2 - 2 * (5 - 2)) % N == 7, "B and C walk")
-say("4.4", "A and B folded: A - (B - A) = 2 × A - 1 × B")
 say("4.4", "A and B as a mix: secret = 2 × 10 - 2 = 18, and 18 = 1 × 11 + 7, so 7")
-say("4.4", "A and C folded: A - 1/2 × (C - A) = A + 1/2 × A - 1/2 × C "
-           "= 3/2 × A - 1/2 × C")
-check(3 * 6 % N == 7 and (N - 6) == 5, "3/2 and -1/2 on 11")
-say("4.4", f"on 11: 3/2 = 3 × 6 = 18, and {laps(18, N)}, so 7; "
-           f"-1/2 = 0 - 6, and 11 - 6 = 5")
 say("4.4", f"A and C as a mix: 3/2 × 10 - 1/2 × 5 = 15 - 5/2 = 25/2; "
            f"on 11: 7 × 10 + 5 × 5 = 70 + 25 = 95, and {laps(95, N)}, so 7")
 say("4.4", f"B and C as a mix: 3 × 2 - 2 × 5 = 6 - 10 = -4, so 7; "
@@ -303,10 +295,4 @@ for x in (1, 2, 3):
 say("4.11", "its x^2 part: 3 × 2 = 6, the two hidden slopes multiplied")
 say("4.11", "degrees: line × line = 2 (3 points); × a third line = 3 (4 points)")
 
-# The Your turn answers (§4.10) print only with --answers, so that running
-# this script while reading the chapter does not give them away.
-if "--answers" in sys.argv[1:]:
-    print("\n".join(out))
-else:
-    print("\n".join(x for x in out if not x.startswith("§4.10 ")))
-    print("§4.10 Your turn: its answers print with --answers")
+print("\n".join(out))

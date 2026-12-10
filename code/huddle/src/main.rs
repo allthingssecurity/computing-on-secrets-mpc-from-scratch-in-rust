@@ -1,10 +1,10 @@
 //! The `huddle` command. Chapter 1 adds `huddle slips`; chapter 2 adds
 //! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`;
-//! chapter 4 adds `huddle shamir`.
+//! chapter 4 adds `huddle shamir`; chapter 5 adds `huddle triples`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
-use huddle::friend::{Friend, NAMES, letter};
+use huddle::friend::{self, Friend, NAMES, letter};
 use huddle::random::Random;
 use huddle::shamir;
 use std::io::{BufRead, BufReader, Write};
@@ -44,6 +44,14 @@ const USAGE: &str = "usage:
   huddle shamir --values N [--seed S]
       N random splits on Field64 and their read-backs, one per line, for
       a referee to check
+  huddle triples X Y [--clock HOURS] [--seed S] [--log]
+      Ananya's x times Bhuvan's y, in pieces held by Ananya, Bhuvan and
+      Chitra (ports 7500 to 7502), with a triple that Malini, a fourth
+      process, deals first; x and y are numbers, or yes (1) and no (0)
+  huddle triples --me A --friends 3 [X] [--clock HOURS] [--seed S] [--log]
+      one friend only (A brings x, B brings y, C brings nothing)
+  huddle triples --malini --friends 3 [--clock HOURS] [--seed S] [--log]
+      Malini only: deals one triple to the friends and stops
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -141,6 +149,7 @@ fn main() -> ExitCode {
             }
         }),
         Some("clock") => clock_command(&args[1..]),
+        Some("triples") => triples_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }
@@ -672,5 +681,177 @@ fn values_command(args: &[String]) -> Result<(), String> {
         }
         out.flush()
     })();
+    Ok(())
+}
+
+/// `huddle triples`: one product in pieces (chapter 5). Without --me or
+/// --malini it starts the three friends, then Malini, each as a process of its
+/// own, and prints Malini's story first (she deals before the friends have
+/// any number in pieces), then each friend's.
+fn triples_command(args: &[String]) -> Result<(), String> {
+    let mut numbers = Vec::new();
+    let mut rest = Vec::new();
+    let mut malini = false;
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "yes" => numbers.push(1),
+            "no" => numbers.push(0),
+            "--malini" => malini = true,
+            "--log" => rest.push(a.clone()),
+            "--seed" | "--clock" | "--friends" | "--me" => {
+                rest.push(a.clone());
+                rest.push(
+                    it.next().cloned().ok_or(format!("{a} needs a value"))?,
+                );
+            }
+            _ if a.starts_with("--") => {
+                return Err(format!("triples: unknown argument {a}"));
+            }
+            _ => numbers.push(number::<u64>(a)?),
+        }
+    }
+    let o = parse(&rest)?;
+    let c = clock(&o)?;
+    // Each friend tosses her own coins (seed + 0 for A, + 1 for B, ...);
+    // Malini tosses hers with seed + 10, so that no friend shares them.
+    let coins = |k: u64| match o.seed {
+        Some(s) => Random::Seeded(s + k),
+        None => Random::Os,
+    };
+    if malini {
+        let friends = o.friends.ok_or("--malini needs --friends N")?;
+        if !(2..=NAMES.len()).contains(&friends) {
+            return Err(format!("--friends {friends}"));
+        }
+        let story = friend::deal_triple(
+            &c,
+            friends,
+            FIRST_PORT,
+            o.log,
+            &mut coins(10),
+        )?;
+        for line in story {
+            println!("{line}");
+        }
+        return Ok(());
+    }
+    for &v in &numbers {
+        if v >= c.hours() {
+            return Err(format!(
+                "{v} does not fit on a clock of {} hours",
+                c.hours()
+            ));
+        }
+    }
+    if let Some(me) = o.me {
+        let friends = o.friends.ok_or("--me needs --friends N")?;
+        if !(2..=NAMES.len()).contains(&friends) || me >= friends {
+            return Err(format!("--friends {friends} --me {}", letter(me)));
+        }
+        let input = match (me, &numbers[..]) {
+            (0 | 1, [v]) => Some(*v),
+            (0 | 1, _) => {
+                return Err("Ananya and Bhuvan bring one number".into());
+            }
+            (_, []) => None,
+            _ => {
+                return Err(
+                    "only Ananya (x) and Bhuvan (y) bring a number".into()
+                );
+            }
+        };
+        let f = Friend {
+            me,
+            friends,
+            secret: 0,
+            spread: 0,
+            first_port: FIRST_PORT,
+            log: o.log,
+        };
+        let evening = f.run_triples(&c, input, &mut coins(me as u64))?;
+        for line in evening.story {
+            println!("{line}");
+        }
+        return Ok(());
+    }
+    let [x, y] = numbers[..] else {
+        return Err("triples: two numbers, Ananya's x and Bhuvan's y".into());
+    };
+    println!("3 friends on 127.0.0.1, ports 7500 to 7502, and Malini");
+    let name = if c == FIELD64 { "Field64, " } else { "" };
+    let seed = match o.seed {
+        Some(s) => format!("seed {s}"),
+        None => "random from the OS".to_string(),
+    };
+    println!("one product in pieces, {seed}");
+    println!("on {name}a clock of {} hours", c.hours());
+    let me = std::env::current_exe().map_err(|e| e.to_string())?;
+    let mut flags = vec!["--clock".to_string(), c.hours().to_string()];
+    if let Some(s) = o.seed {
+        flags.extend(["--seed".to_string(), s.to_string()]);
+    }
+    if o.log {
+        flags.push("--log".to_string());
+    }
+    let mut children: Vec<Child> = Vec::new();
+    // The friends first, so that they are listening when Malini deals.
+    let inputs = [Some(x), Some(y), None];
+    let mut jobs: Vec<Vec<String>> = Vec::new();
+    for (k, input) in inputs.iter().enumerate() {
+        let mut a = vec!["triples".to_string(), "--me".to_string()];
+        a.extend([letter(k).to_string(), "--friends".into(), "3".into()]);
+        a.extend(flags.iter().cloned());
+        if let Some(v) = input {
+            a.push(v.to_string());
+        }
+        jobs.push(a);
+    }
+    let mut a = vec!["triples".to_string(), "--malini".to_string()];
+    a.extend(["--friends".to_string(), "3".to_string()]);
+    a.extend(flags.iter().cloned());
+    jobs.push(a);
+    for (k, job) in jobs.iter().enumerate() {
+        let child = Command::new(&me)
+            .args(job)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn();
+        match child {
+            Ok(c) => children.push(c),
+            Err(e) => {
+                stop(&mut children);
+                return Err(format!("starting process {k}: {e}"));
+            }
+        }
+    }
+    // Wait for all four; if one fails, the others would wait in vain.
+    loop {
+        let mut done = 0;
+        for c in children.iter_mut() {
+            match c.try_wait() {
+                Ok(Some(s)) if !s.success() => {
+                    let msg = output(c.stderr.take());
+                    stop(&mut children);
+                    return Err(msg
+                        .trim()
+                        .trim_start_matches("huddle: error: ")
+                        .to_string());
+                }
+                Ok(Some(_)) => done += 1,
+                Ok(None) => {}
+                Err(e) => return Err(e.to_string()),
+            }
+        }
+        if done == children.len() {
+            break;
+        }
+        thread::sleep(Duration::from_millis(5));
+    }
+    // Malini's story first: she dealt before anything else happened.
+    print!("\n{}", output(children[3].stdout.take()));
+    for c in children.iter_mut().take(3) {
+        print!("\n{}", output(c.stdout.take()));
+    }
     Ok(())
 }
