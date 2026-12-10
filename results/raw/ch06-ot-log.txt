@@ -1,0 +1,35 @@
+# cargo run -q --release -- ot 5 9 --choice 1 --tiny --seed 32 --log
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+one oblivious transfer, Ananya on 127.0.0.1:7500
+on the 23-hour clock, g = 2 (its walk: 11 hours)
+seed 32
+
+Ananya (A) on 127.0.0.1:7500, offers two messages
+  messages    5 and 9
+  her a       3 (kept)
+  sent        A = g^a = 8
+  sent        A: 6 bytes
+  received    B: 6 bytes
+  received    B = 13
+  key 0       B^a = 12
+  key 1       (B / A)^a = 2
+  pad 0       73 (SHA-256 of A, B, key 0)
+  pad 1       66 (SHA-256 of A, B, key 1)
+  sent        locked 0 = 76, locked 1 = 6f
+  sent        the locked pair: 7 bytes
+  has seen    B, which is any hour of g's walk
+              for either choice: not the choice
+
+Bhuvan (B), chooses message 1
+  received    A: 6 bytes
+  received    A = 8
+  his b       4 (kept)
+  sent        B = A × g^b = 13
+  sent        B: 6 bytes
+  his key     A^b = 2
+  received    the locked pair: 7 bytes
+  received    locked 0 = 76, locked 1 = 6f
+  his pad     66
+  opened      message 1 = 9
+  his key on  message 0: 16 (not a message he can read)
+  has seen    A, one message, and the other locked

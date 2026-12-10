@@ -8,9 +8,14 @@
 #![forbid(unsafe_code)]
 
 pub mod cards;
+pub mod dh;
 pub mod field;
 pub mod friend;
 pub mod net;
+pub mod ot;
+pub mod ot_cmd;
+pub mod ot_ext;
+pub mod ot_triples;
 pub mod random;
 pub mod shamir;
 pub mod share;

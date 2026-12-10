@@ -155,6 +155,126 @@ pub fn receive_within(
     Message::from_bytes(&body)
 }
 
+/// A standing connection between two friends (chapter 6). Oblivious
+/// transfer sends long messages back and forth, hundreds of bytes for a
+/// number on RFC 7919's clock and a megabyte of grid columns for OT
+/// extension, so the two keep one connection open for the whole evening
+/// instead of one connection per message.
+pub struct Link {
+    stream: TcpStream,
+    /// With `--log`, one line per message: what it carries and its size.
+    pub log: bool,
+    /// Bytes sent and received so far, counted for the book.
+    pub sent: u64,
+    pub received: u64,
+}
+
+/// The largest message a link accepts: 64 MiB, so that a wrong length
+/// gives an error instead of an attempt to read gigabytes.
+pub const LINK_MAX: u32 = 64 << 20;
+
+impl Link {
+    /// Waits for the other friend to connect to `port` (Ananya's side).
+    pub fn accept(port: u16) -> Result<Link, String> {
+        let listener = TcpListener::bind(("127.0.0.1", port))
+            .map_err(|e| format!("listening on port {port}: {e}"))?;
+        listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+        let start = Instant::now();
+        let stream = loop {
+            match listener.accept() {
+                Ok((s, _)) => break s,
+                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                    if start.elapsed() > PATIENCE {
+                        return Err(format!("nobody came to port {port}"));
+                    }
+                    thread::sleep(Duration::from_millis(5));
+                }
+                Err(e) => return Err(e.to_string()),
+            }
+        };
+        Link::over(stream)
+    }
+
+    /// Connects to the friend listening on `port` (Bhuvan's side), trying
+    /// again until PATIENCE runs out, as `send` does.
+    pub fn connect(port: u16) -> Result<Link, String> {
+        let start = Instant::now();
+        loop {
+            match TcpStream::connect(("127.0.0.1", port)) {
+                Ok(s) => return Link::over(s),
+                Err(e) if start.elapsed() > PATIENCE => {
+                    return Err(format!("nobody answers on port {port}: {e}"));
+                }
+                Err(_) => thread::sleep(Duration::from_millis(20)),
+            }
+        }
+    }
+
+    fn over(stream: TcpStream) -> Result<Link, String> {
+        stream.set_nonblocking(false).map_err(|e| e.to_string())?;
+        // Base OTs on RFC 7919's clock take seconds: wait up to a minute.
+        stream
+            .set_read_timeout(Some(Duration::from_secs(60)))
+            .map_err(|e| e.to_string())?;
+        stream.set_nodelay(true).map_err(|e| e.to_string())?;
+        Ok(Link {
+            stream,
+            log: false,
+            sent: 0,
+            received: 0,
+        })
+    }
+
+    /// One message: its length (4 bytes), a one-byte tag that says what
+    /// it carries, then the bytes.
+    pub fn send(
+        &mut self,
+        tag: u8,
+        what: &str,
+        body: &[u8],
+    ) -> Result<(), String> {
+        let mut b = ((body.len() + 1) as u32).to_be_bytes().to_vec();
+        b.push(tag);
+        b.extend_from_slice(body);
+        self.stream
+            .write_all(&b)
+            .map_err(|e| format!("sending {what}: {e}"))?;
+        self.sent += b.len() as u64;
+        if self.log {
+            println!("  sent        {what}: {} bytes", b.len());
+        }
+        Ok(())
+    }
+
+    /// The next message, which must carry `tag`.
+    pub fn receive(&mut self, tag: u8, what: &str) -> Result<Vec<u8>, String> {
+        let mut len = [0u8; 4];
+        self.stream
+            .read_exact(&mut len)
+            .map_err(|e| format!("waiting for {what}: {e}"))?;
+        let len = u32::from_be_bytes(len);
+        if len == 0 || len > LINK_MAX {
+            return Err(format!("{what}: a message of {len} bytes"));
+        }
+        let mut b = vec![0u8; len as usize];
+        self.stream
+            .read_exact(&mut b)
+            .map_err(|e| format!("reading {what}: {e}"))?;
+        if b[0] != tag {
+            return Err(format!(
+                "expected {what} (tag {tag}), got tag {}",
+                b[0]
+            ));
+        }
+        self.received += 4 + len as u64;
+        if self.log {
+            println!("  received    {what}: {} bytes", 4 + len);
+        }
+        b.remove(0);
+        Ok(b)
+    }
+}
+
 /// The bytes of a message in hexadecimal, for `--log`.
 pub fn hex(bytes: &[u8]) -> String {
     let h: Vec<String> = bytes.iter().map(|b| format!("{b:02x}")).collect();

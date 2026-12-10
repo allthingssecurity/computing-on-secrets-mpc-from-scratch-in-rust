@@ -1,0 +1,8 @@
+# cargo run -q --release -- ot-speed --seed 1 (one core; timings vary)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One core, both friends' work in one process, 5 runs
+(slow: one A for all, as huddle ot-triples does)
+  slow OTs    32 per run: median 2.514 s (min 2.501, max 2.537)
+              12.7 OTs per second
+  fast OTs    1048576 per run: median 1.690 s (min 1.683, max 1.738)
+              620417 OTs per second

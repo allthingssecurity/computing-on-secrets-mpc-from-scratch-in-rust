@@ -1,0 +1,29 @@
+# cargo run -q --release -- ot-triples yes yes --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya and Bhuvan on 127.0.0.1, port 7500; no Malini
+1000 triples on Field64 from oblivious transfer
+seed 20261210
+
+Ananya (A)
+  slow OTs    128 + 128 on RFC 7919's clock: 20.51 s
+  fast OTs    128000 (64 per mixed tile, 2 per triple): 0.20 s
+  triples     1000, made with no Malini
+  own number  1, the x
+  opened      d = 2260594701258936499
+              e = 18313571778003246082
+  x · y piece 9679048574946120077
+  x · y       1 on the clock
+  checked     the other 999 triples, opened: c = a · b in 999
+  bytes       2109173 sent, 2109173 received
+
+Bhuvan (B)
+  slow OTs    128 + 128 on RFC 7919's clock: 20.52 s
+  fast OTs    128000 (64 per mixed tile, 2 per triple): 0.18 s
+  triples     1000, made with no Malini
+  own number  1, the y
+  opened      d = 2260594701258936499
+              e = 18313571778003246082
+  x · y piece 8767695494468464245
+  x · y       1 on the clock
+  checked     the other 999 triples, opened: c = a · b in 999
+  bytes       2109173 sent, 2109173 received

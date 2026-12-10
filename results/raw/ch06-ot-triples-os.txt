@@ -1,0 +1,8 @@
+# cargo run -q --release -- ot-triples yes yes --count 10 (random from the OS), the answer lines
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  opened      d = 12291629630473692582
+  x · y       1 on the clock
+  checked     the other 9 triples, opened: c = a · b in 9
+  opened      d = 12291629630473692582
+  x · y       1 on the clock
+  checked     the other 9 triples, opened: c = a · b in 9

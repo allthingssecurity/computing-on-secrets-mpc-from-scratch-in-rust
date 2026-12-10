@@ -1,0 +1,115 @@
+# python3 code/ch06-oblivious/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§6.3 2^0 = 1: no steps, still at 1
+§6.3 the walk of 2 on 23: 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1
+§6.3 Ananya's a = 3: A = 2^3 = 2 × 2 × 2 = 8
+§6.3 Bhuvan's b = 4: B = 2^4 = 2 × 2 × 2 × 2 = 16
+§6.3 Ananya: B^a = 16^3: 16 × 16 = 256 = 11 × 23 + 3, so 3; 3 × 16 = 48 = 2 × 23 + 2, so 2
+§6.3 Bhuvan: A^b = 8^4: 8 × 8 = 64 = 2 × 23 + 18, so 18; 18 × 8 = 144 = 6 × 23 + 6, so 6; 6 × 8 = 48 = 2 × 23 + 2, so 2
+§6.3 both reach 2^(3 × 4) = 2^12 = 2^11 × 2 = 1 × 2 = 2
+§6.3 steps like weekdays: 10 days after Monday is Thursday, as is 3 days after (10 = 1 × 7 + 3)
+§6.3 a 2,048-bit number has 617 to 617 digits
+§6.3 Chitra walks back on 23: 8 is step 3, 16 is step 4 (2^3 = 8, 2^4 = 16)
+§6.4 one over 8 on 23: 8 × 3 = 24 = 1 × 23 + 1, so 3
+§6.4 choice 0: B = 2^4 = 16
+§6.4 choice 0: Bhuvan's key A^b = 8^4 = 2
+§6.4 choice 0: Ananya's key 0 = B^3 = 16^3: 16 × 16 = 256 = 11 × 23 + 3, so 3; 3 × 16 = 48 = 2 × 23 + 2, so 2
+§6.4 choice 0: B / A = 16 × 3 = 48 = 2 × 23 + 2, so 2
+§6.4 choice 0: Ananya's key 1 = (B / A)^3 = 2^3: 2 × 2 = 4; 4 × 2 = 8
+§6.4 choice 0: pad 0 = SHA-256(8, 16, 2) first byte = 0x53 = 0101 0011
+§6.4 choice 0: pad 1 = SHA-256(8, 16, 8) first byte = 0x3a = 0011 1010
+§6.4 choice 0: locked 0 = 0000 0101 XOR 0101 0011 = 0101 0110 = 0x56
+§6.4 choice 0: locked 1 = 0000 1001 XOR 0011 1010 = 0011 0011 = 0x33
+§6.4 choice 0: Bhuvan's pad 0x53; opens 0101 0110 XOR 0101 0011 = 0000 0101 = 5
+§6.4 choice 0: his pad on the other: 0011 0011 XOR 0101 0011 = 0110 0000 = 96
+§6.4 choice 1: B = A × 2^4 = 8 × 16 = 128 = 5 × 23 + 13, so 13
+§6.4 choice 1: Bhuvan's key A^b = 8^4 = 2
+§6.4 choice 1: Ananya's key 0 = B^3 = 13^3: 13 × 13 = 169 = 7 × 23 + 8, so 8; 8 × 13 = 104 = 4 × 23 + 12, so 12
+§6.4 choice 1: B / A = 13 × 3 = 39 = 1 × 23 + 16, so 16
+§6.4 choice 1: Ananya's key 1 = (B / A)^3 = 16^3: 16 × 16 = 256 = 11 × 23 + 3, so 3; 3 × 16 = 48 = 2 × 23 + 2, so 2
+§6.4 choice 1: pad 0 = SHA-256(8, 13, 12) first byte = 0x73 = 0111 0011
+§6.4 choice 1: pad 1 = SHA-256(8, 13, 2) first byte = 0x66 = 0110 0110
+§6.4 choice 1: locked 0 = 0000 0101 XOR 0111 0011 = 0111 0110 = 0x76
+§6.4 choice 1: locked 1 = 0000 1001 XOR 0110 0110 = 0110 1111 = 0x6f
+§6.4 choice 1: Bhuvan's pad 0x66; opens 0110 1111 XOR 0110 0110 = 0000 1001 = 9
+§6.4 choice 1: his pad on the other: 0111 0110 XOR 0110 0110 = 0001 0000 = 16
+§6.4 XOR on two bits: 0^0 = 0, 0^1 = 1, 1^0 = 1, 1^1 = 0 (adding on the 2-hour clock: 1 + 1 = 2, which is 0)
+§6.4 a byte: 5 = 4 + 1, so 0000 0101; hex 0a = 10
+§6.4 noise 0110 0000 = 64 + 32 = 96
+§6.5 b:           0  1  2  3  4  5  6  7  8  9 10
+§6.5 B, choice 0:  1  2  4  8 16  9 18 13  3  6 12
+§6.5 B, choice 1:  8 16  9 18 13  3  6 12  1  2  4
+§6.5 both rows: 1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18, each once
+§6.5 B = 16 fits choice 0 with b = 4 and choice 1 with b = 1 (8 × 2^1 = 16)
+§6.5 the choice 1 row is the choice 0 row slid along by 3 places (8 = 2^3)
+§6.5 Bhuvan's shortcut b = 0: choice 0 sends 2^0 = 1, choice 1 sends A × 1 = 8
+§6.5 choice 0, the other key: (B / A)^a = 2^3 = 8; making it needs a, the steps from 1 to A = 8: 2^3 = 8
+§6.7 one bit: Ananya's 5, r = 3: offers (3, 3 + 5) = (3, 8)
+§6.7 -3 is 8 on 11: 8 + 3 = 11, a full lap
+§6.7 bit 1: Bhuvan takes 8, Ananya keeps -3, which is 8 on 11; 8 + 8 = 16 = 1 × 11 + 5, so 5 = 5 × 1
+§6.7 bit 0: Bhuvan takes 3, Ananya keeps 8; 3 + 8 = 11 = 1 × 11 + 0, so 0 = 5 × 0
+§6.7 yes and no: Ananya's x as a 0 or 1; offers (r, r + x) on 11; Bhuvan's y picks
+§6.7 x = 0, y = 0: offers (3, 3), Bhuvan takes 3, Ananya keeps 8: 3 + 8 = 11, so 0
+§6.7 x = 0, y = 1: offers (3, 3), Bhuvan takes 3, Ananya keeps 8: 3 + 8 = 11, so 0
+§6.7 x = 1, y = 0: offers (3, 4), Bhuvan takes 3, Ananya keeps 8: 3 + 8 = 11, so 0
+§6.7 x = 1, y = 1: offers (3, 4), Bhuvan takes 4, Ananya keeps 8: 4 + 8 = 12, so 1
+§6.7 6 in bits, lowest first: [0, 1, 1, 0] (6 = 0 × 1 + 1 × 2 + 1 × 4 + 0 × 8)
+§6.7 bit 0 (worth 1): 5 × 1 = 5; offers (3, 3 + 5) = (3, 8); bit is 0, Bhuvan takes 3
+§6.7 bit 1 (worth 2): 5 × 2 = 10; offers (7, 7 + 10) = (7, 6); bit is 1, Bhuvan takes 6
+§6.7 bit 2 (worth 4): 5 × 4 = 20 = 1 × 11 + 9, so 9; offers (2, 2 + 9) = (2, 0); bit is 1, Bhuvan takes 0
+§6.7 bit 3 (worth 8): 5 × 8 = 40 = 3 × 11 + 7, so 7; offers (8, 8 + 7) = (8, 4); bit is 0, Bhuvan takes 8
+§6.7 Bhuvan adds: 3 + 6 + 0 + 8 = 17 = 1 × 11 + 6, so 6
+§6.7 Ananya keeps -(3 + 7 + 2 + 8) = -20, and -20 + 22 = 2
+§6.7 together 6 + 2 = 8; 5 × 6 = 30 = 2 × 11 + 8, so 8
+§6.7 a triple: Ananya draws a_A = 5, b_A = 7; Bhuvan a_B = 3, b_B = 6
+§6.7 mixed tile 1: a_A × b_B = 5 × 6, pieces Ananya 2, Bhuvan 6
+§6.7 mixed tile 2, bit 0: 3 × 1 = 3; offers (4, 7); Ananya's bit of 7 is 1, she takes 7
+§6.7 mixed tile 2, bit 1: 3 × 2 = 6; offers (1, 7); Ananya's bit of 7 is 1, she takes 7
+§6.7 mixed tile 2, bit 2: 3 × 4 = 12, so 1; offers (9, 10); Ananya's bit of 7 is 1, she takes 10
+§6.7 mixed tile 2, bit 3: 3 × 8 = 24, so 2; offers (6, 8); Ananya's bit of 7 is 0, she takes 6
+§6.7 mixed tile 2: Ananya 7 + 7 + 10 + 6 = 30, so 8; Bhuvan -(4 + 1 + 9 + 6) = -20, so 2; 8 + 2 = 10, so 10; 3 × 7 = 21, so 10
+§6.7 Ananya's c: 5 × 7 + 2 + 8 = 35 + 10 = 45 = 4 × 11 + 1, so 1
+§6.7 Bhuvan's c: 3 × 6 + 6 + 2 = 18 + 8 = 26 = 2 × 11 + 4, so 4
+§6.7 check: a = 5 + 3 = 8, b = 7 + 6 = 13, so 2; a × b = 16 = 1 × 11 + 5, so 5; c = 1 + 4 = 5
+§6.7 three friends: mixed tiles A×B, B×A, A×C, C×A, B×C, C×B: 6, each one Gilboa product; with n friends n × (n - 1)
+§6.7 2 friends: 2 mixed tiles, 128 OTs per triple on Field64
+§6.7 3 friends: 6 mixed tiles, 384 OTs per triple on Field64
+§6.7 4 friends: 12 mixed tiles, 768 OTs per triple on Field64
+§6.7 10 friends: 90 mixed tiles, 5760 OTs per triple on Field64
+§6.8 Field64 numbers need 64 bits: 2^63 < 18446744069414584321 < 2^64
+§6.8 OTs per triple, two friends: 2 mixed tiles × 64 = 128
+§6.8 1,000 triples: 1,000 × 128 = 128,000 OTs
+§6.8 at 12.7 slow OTs a second: 128,000 / 12.7 = 10,079 s = 2.8 hours
+§6.8 fast against slow: 620,417 / 12.7 = 48,852 times as many a second
+§6.8 the run's slow part: 128 + 128 slow OTs at 12.7 a second = 20.2 s
+§6.8 a million triples: 128,000,000 / 12.7 = 117 days
+§6.9 column 0 of T read down: 1010; XOR r = 1001: 0011; Ananya's bit s_0 = 0, she takes 1010
+§6.9 column 1 of T read down: 0110; XOR r = 1001: 1111; Ananya's bit s_1 = 1, she takes 1111
+§6.9 column 2 of T read down: 1101; XOR r = 1001: 0100; Ananya's bit s_2 = 1, she takes 0100
+§6.9 column 3 of T read down: 1000; XOR r = 1001: 0001; Ananya's bit s_3 = 0, she takes 1000
+§6.9 row 0: q = 1101; t = 1011, r = 1; keys q = 1101 and q XOR s = 1011; Bhuvan holds 1011, key 1
+§6.9 row 1: q = 0110; t = 0110, r = 0; keys q = 0110 and q XOR s = 0000; Bhuvan holds 0110, key 0
+§6.9 row 2: q = 1100; t = 1100, r = 0; keys q = 1100 and q XOR s = 1010; Bhuvan holds 1100, key 0
+§6.9 row 3: q = 0100; t = 0010, r = 1; keys q = 0100 and q XOR s = 0010; Bhuvan holds 0010, key 1
+§6.9 with 4 columns Bhuvan could guess s in 2^4 = 16 tries; with 128, 2^128 = 340,282,366,920,938,463,463,374,607,431,768,211,456
+§6.9 2^128 has 39 digits
+§6.9 a million OTs: each column 1,000,000 bits = 125,000 bytes; 128 columns = 16,000,000 bytes; with seeds the slow OTs carry 16 bytes
+§6.9 AES blocks to stretch one seed into 125,000 bytes: 7,813
+§6.10 fast OTs per friend: 1,000 triples × 64 = 64,000 as sender and 64,000 as chooser
+§6.10 differences: 128 columns × 64,000 bits = 128 × 8,000 bytes = 1,024,000 bytes; locked pairs: 64,000 × 2 × 8 = 1,024,000 bytes
+§6.10 slow OTs: 128 B's × 256 bytes = 32,768; one A, 256; 128 locked pairs × 32 = 4,096
+§6.10 each friend sends, with 5 bytes of length and tag per message: 2,109,173 bytes
+§6.10 per triple per friend: 2,109,173 / 1,000 = 2,109 bytes = 2.06 KiB
+§6.10 the slow OTs, bytes each friend sends: 37,135
+§6.10 product pieces 9679048574946120077 + 8767695494468464245 = 18446744069414584322 = 1 × Field64 + 1
+§6.12 Your turn: its answers print with --answers
+# python3 code/ch06-oblivious/byhand.py --answers | grep -F '§6.12 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§6.12 exercise 1: A = 2^5 = 32 = 1 × 23 + 9, so 9
+§6.12 exercise 1, choice 0: B = 4, Bhuvan's key 9^2 = 81 = 3 × 23 + 12, so 12; Ananya's keys 12 and 13
+§6.12 exercise 1, choice 1: B = 13, Bhuvan's key 9^2 = 81 = 3 × 23 + 12, so 12; Ananya's keys 4 and 12
+§6.12 exercise 1: one over 9 on 23 is 18 (9 × 18 = 162 = 7 × 23 + 1)
+§6.12 exercise 2: B for b = 0..10, choice 0: 1 2 4 8 16 9 18 13 3 6 12
+§6.12 exercise 2: B for b = 0..10, choice 1: 9 18 13 3 6 12 1 2 4 8 16
+§6.12 exercise 3: 92 × 10 + 78 × 12 = 920 + 936 = 1856
+§6.12 exercise 4: same b, same choice: the same B twice; choices 0 then 1: second B = first B × A (16 then 16 × 8 = 128, so 13)

@@ -1,6 +1,7 @@
 //! The `huddle` command. Chapter 1 adds `huddle slips`; chapter 2 adds
 //! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`;
-//! chapter 4 adds `huddle shamir`; chapter 5 adds `huddle triples`.
+//! chapter 4 adds `huddle shamir`; chapter 5 adds `huddle triples`;
+//! chapter 6 adds `huddle ot`, `ot-triples`, `ot-views` and `ot-speed`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -52,6 +53,18 @@ const USAGE: &str = "usage:
       one friend only (A brings x, B brings y, C brings nothing)
   huddle triples --malini --friends 3 [--clock HOURS] [--seed S] [--log]
       Malini only: deals one triple to the friends and stops
+  huddle ot M0 M1 --choice C [--tiny] [--seed S] [--log]
+      one oblivious transfer: Ananya (port 7500) offers the numbers M0
+      and M1, Bhuvan takes message C (0 or 1) and Ananya never learns
+      which; on RFC 7919's clock, or the 23-hour clock with --tiny
+  huddle ot-triples X Y [--count N] [--seed S] [--log]
+      Ananya and Bhuvan make N triples (1000 unless --count says) with
+      oblivious transfer and no Malini, then multiply Ananya's x by
+      Bhuvan's y with one of them; x and y are numbers, or yes and no
+  huddle ot-views [--runs N] [--seed S]
+      what Ananya sees in N OTs for each choice, counted
+  huddle ot-speed [--runs N] [--count M] [--seed S]
+      slow (clock-trick) and fast (extended) OTs, timed
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -150,6 +163,10 @@ fn main() -> ExitCode {
         }),
         Some("clock") => clock_command(&args[1..]),
         Some("triples") => triples_command(&args[1..]),
+        Some("ot") => huddle::ot_cmd::ot_command(&args[1..]),
+        Some("ot-triples") => huddle::ot_cmd::triples_command(&args[1..]),
+        Some("ot-views") => huddle::ot_cmd::views_command(&args[1..]),
+        Some("ot-speed") => huddle::ot_cmd::speed_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

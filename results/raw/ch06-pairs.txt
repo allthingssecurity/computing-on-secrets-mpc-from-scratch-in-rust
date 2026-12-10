@@ -1,0 +1,21 @@
+# cargo run -q --release -- ot-triples yes no --count 100 --seed 20261210 (the answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya and Bhuvan on 127.0.0.1, port 7500; no Malini
+Ananya (A)
+  x · y       0 on the clock
+Bhuvan (B)
+  x · y       0 on the clock
+# cargo run -q --release -- ot-triples no yes --count 100 --seed 20261210 (the answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya and Bhuvan on 127.0.0.1, port 7500; no Malini
+Ananya (A)
+  x · y       0 on the clock
+Bhuvan (B)
+  x · y       0 on the clock
+# cargo run -q --release -- ot-triples no no --count 100 --seed 20261210 (the answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya and Bhuvan on 127.0.0.1, port 7500; no Malini
+Ananya (A)
+  x · y       0 on the clock
+Bhuvan (B)
+  x · y       0 on the clock

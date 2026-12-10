@@ -1,0 +1,12 @@
+# cargo run -q --release -- ot-views --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+What Ananya sees, 11000 OTs for each choice, 23-hour clock
+(a fresh a and b for every OT)
+  B              1    2    3    4    6    8    9   12   13   16   18
+  choice 0    1022 1019 1050  979  997 1025  978  962 1013  976  979
+  choice 1    1015  994  968 1062  996 1042 1026  951  945  993 1008
+  every count from 945 to 1062; 1000 expected
+
+What Ananya receives for 8192 fast OTs: 128 columns of 8192 bits
+  all choices 0: 524075 of 1048576 bits are 1 (49.98%)
+  all choices 1: 523993 of 1048576 bits are 1 (49.97%)
