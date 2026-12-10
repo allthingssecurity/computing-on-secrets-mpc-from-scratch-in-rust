@@ -7,9 +7,7 @@ Helper's input share as a 32-byte seed, the labels (dst), the verify key and
 the joint randomness. Checked against RFC 9861's 31 TurboSHAKE vectors, the
 CFRG's VDAF test vectors at commit 888e4b1 (every Count, Sum and Histogram
 file, every bad report rejected), the draft's Python reference, and the prio
-crate 0.18.1 (released 25 September 2026; it implements draft-18, whose
-test vectors are the same, and the lab checks all 35 vector files against
-its pinned copy).
+crate 0.18.1 (which implements draft-18, whose test vectors are the same).
 SumVec and MultihotCountVec are not built.
 
 - `byhand.py`: every number the chapter works by hand, worked again in

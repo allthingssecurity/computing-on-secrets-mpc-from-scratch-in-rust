@@ -212,10 +212,9 @@ say("13.yourturn", f"1. {spaced(b)} read backwards: {x:#018x} = {x}, "
     f"below p: {x < F64}")
 say("13.yourturn", f"1. read the wrong way: {from_be(b):#018x} = {from_be(b)}")
 c, s = dst(1, 1), dst(2, 1)
-# Bytes counted from 1, as the chapter's dst table counts them.
-diff = [i + 1 for i in range(8) if c[i] != s[i]]
+diff = [i for i in range(8) if c[i] != s[i]]
 say("13.yourturn", f"2. Count {spaced(c)}, Sum {spaced(s)}: byte(s) {diff} "
-    "differ, counting from 1")
+    "differ")
 say("13.yourturn", f"3. 4 × 16 = {4 * 16}, 11 × 16 = {11 * 16}, blind 32: "
     f"{4 * 16 + 11 * 16 + 32}")
 hh = 12345678901234567

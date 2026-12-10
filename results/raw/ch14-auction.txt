@@ -1,0 +1,103 @@
+# cargo run -q --release -- auction --seed 20261214
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the sugar-beet auction, rebuilt: 1229 bidders, 4000 price levels
+3 servers on 127.0.0.1, ports 7500 to 7502, Malini and the bid box
+pieces on a line, any 2 of 3 finish, Field64, seed 20261214
+a comparison: l = 32 bits, a mask 30 bits longer
+
+Malini, the dealer, the day before
+  dealt       for each of 12 comparisons, to each server:
+              pieces of the 33 bits of a mask r,
+              of r itself and of 32 triples
+              (1040 bytes a comparison)
+  sent        37473 bytes in all
+  has seen    her masks and triples; no bid
+
+the bid box (the 2008 web server's job)
+  bids        1229 sealed bids, 4000 price levels each,
+              an amount to buy and to sell at every level
+  pieces      9832000 amounts, each split on a line of its own
+              before it left its bidder
+  sent        78662172 bytes to Ananya
+  sent        78662172 bytes to Bhuvan
+  sent        78662172 bytes to Chitra
+  time        0.126 s to split and send
+
+Ananya (A) on 127.0.0.1:7500, x = 1
+  from Malini pieces for 12 comparisons, 12480 bytes
+  bids in     points of 1229 bids, 9832000 amounts, 78662145 bytes,
+              in 0.111 s
+  added       demand - supply at 4000 levels, 0.004 s
+  compare 1   level 2000: demand >= supply? yes
+  compare 2   level 3000: demand >= supply? no
+  compare 3   level 2500: demand >= supply? no
+  compare 4   level 2250: demand >= supply? no
+  compare 5   level 2125: demand >= supply? no
+  compare 6   level 2062: demand >= supply? no
+  compare 7   level 2031: demand >= supply? yes
+  compare 8   level 2046: demand >= supply? no
+  compare 9   level 2038: demand >= supply? yes
+  compare 10  level 2042: demand >= supply? yes
+  compare 11  level 2044: demand >= supply? yes
+  compare 12  level 2045: demand >= supply? no
+  clears at   level 2044 (12 comparisons, 408 rounds)
+  opened      every bidder's amounts at level 2044:
+              463 bidders buy, 507 sell
+              demand 16133, supply 16037
+  counted     409 rounds, 818 messages and 56090 bytes sent
+  time        search 0.014 s; bids in to answer 0.131 s
+  finished    with A, B and C
+
+Bhuvan (B) on 127.0.0.1:7501, x = 2
+  from Malini pieces for 12 comparisons, 12480 bytes
+  bids in     points of 1229 bids, 9832000 amounts, 78662145 bytes,
+              in 0.109 s
+  added       demand - supply at 4000 levels, 0.004 s
+  compare 1   level 2000: demand >= supply? yes
+  compare 2   level 3000: demand >= supply? no
+  compare 3   level 2500: demand >= supply? no
+  compare 4   level 2250: demand >= supply? no
+  compare 5   level 2125: demand >= supply? no
+  compare 6   level 2062: demand >= supply? no
+  compare 7   level 2031: demand >= supply? yes
+  compare 8   level 2046: demand >= supply? no
+  compare 9   level 2038: demand >= supply? yes
+  compare 10  level 2042: demand >= supply? yes
+  compare 11  level 2044: demand >= supply? yes
+  compare 12  level 2045: demand >= supply? no
+  clears at   level 2044 (12 comparisons, 408 rounds)
+  opened      every bidder's amounts at level 2044:
+              463 bidders buy, 507 sell
+              demand 16133, supply 16037
+  counted     409 rounds, 818 messages and 56090 bytes sent
+  time        search 0.014 s; bids in to answer 0.129 s
+  finished    with A, B and C
+
+Chitra (C) on 127.0.0.1:7502, x = 3
+  from Malini pieces for 12 comparisons, 12480 bytes
+  bids in     points of 1229 bids, 9832000 amounts, 78662145 bytes,
+              in 0.108 s
+  added       demand - supply at 4000 levels, 0.004 s
+  compare 1   level 2000: demand >= supply? yes
+  compare 2   level 3000: demand >= supply? no
+  compare 3   level 2500: demand >= supply? no
+  compare 4   level 2250: demand >= supply? no
+  compare 5   level 2125: demand >= supply? no
+  compare 6   level 2062: demand >= supply? no
+  compare 7   level 2031: demand >= supply? yes
+  compare 8   level 2046: demand >= supply? no
+  compare 9   level 2038: demand >= supply? yes
+  compare 10  level 2042: demand >= supply? yes
+  compare 11  level 2044: demand >= supply? yes
+  compare 12  level 2045: demand >= supply? no
+  clears at   level 2044 (12 comparisons, 408 rounds)
+  opened      every bidder's amounts at level 2044:
+              463 bidders buy, 507 sell
+              demand 16133, supply 16037
+  counted     409 rounds, 818 messages and 56090 bytes sent
+  time        search 0.014 s; bids in to answer 0.129 s
+  finished    with A, B and C
+
+all five processes done in 0.161 s
+in the clear, the same bids: level 2044, demand 16133, supply 16037
+  its search: 2000+ 3000- 2500- 2250- 2125- 2062- 2031+ 2046- 2038+ 2042+ 2044+ 2045-

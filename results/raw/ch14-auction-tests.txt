@@ -1,0 +1,14 @@
+# cargo test -p huddle --lib auction
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+test auction::tests::subtraction_bit_by_hand ... ok
+test auction::tests::bad_bids_are_errors ... ok
+test auction::tests::one_server_cannot_tell_two_books_apart ... ok
+test auction::tests::dealt_round_trips ... ok
+test auction::tests::search_counts ... ok
+test auction::tests::the_mask_hides_u_on_a_tiny_clock ... ok
+test auction::tests::tiny_auction ... ok
+test auction::tests::compare_at_the_edges ... ok
+test auction::tests::two_servers_finish_when_one_dies ... ok
+test auction::tests::same_answer_as_plain_on_random_auctions ... ok
+test auction::tests::synthetic_bids_follow_the_rules ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.24s

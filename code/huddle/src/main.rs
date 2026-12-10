@@ -7,7 +7,9 @@
 //! and `halfgates-speed`; chapter 10 adds `huddle psi`, `psi-lists`,
 //! `psi-crack` and `psi-views`; chapter 11 adds `huddle mac`, `mac-speed`
 //! and `cut-and-choose`; chapter 12 adds `huddle prio`, `prio-speed` and
-//! `prio-trials`.
+//! `prio-trials`; chapter 13 adds `huddle turboshake`, `vdaf-vectors`,
+//! `prio3-walk`, `prio3` and `prio3-speed`; chapter 14 adds `huddle
+//! auction` and `auction-speed`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -158,6 +160,12 @@ const USAGE: &str = "usage:
       sizes, and one report's shard and checks, timed
   huddle prio-trials [--trials N] [--seed S]
       valid and invalid reports counted on the 11-hour clock and Field64
+  huddle auction [--bidders N] [--levels P] [--bids FILE] [--seed S]
+         [--kill A|B|C] [--dies-after K] [--log]
+      the rebuilt sugar-beet auction: three servers on ports 7500 to
+      7502, Malini and the bid box (huddle auction --help for more)
+  huddle auction-speed [--runs N]
+      the whole auction N times, timed
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -287,6 +295,8 @@ fn main() -> ExitCode {
         Some("prio3-walk") => huddle::prio3_cmd::walk_command(&args[1..]),
         Some("prio3") => huddle::prio3_cmd::prio3_command(&args[1..]),
         Some("prio3-speed") => huddle::prio3_cmd::speed_command(&args[1..]),
+        Some("auction") => huddle::auction_cmd::auction_command(&args[1..]),
+        Some("auction-speed") => huddle::auction_cmd::speed_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

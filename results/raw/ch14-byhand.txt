@@ -1,0 +1,64 @@
+# python3 code/ch14-auction/byhand.py --answers (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-11
+§14.1 4,000 × 1,000,000 = 4,000,000,000 < 2^32 = 4,294,967,296
+§14.2 level 1: demand 4 + 3 + 0 + 0 + 2 = 9; supply 0 + 0 + 0 + 1 + 0 = 1; demand - supply = 8
+§14.2 level 2: demand 4 + 3 + 0 + 0 + 2 = 9; supply 0 + 0 + 1 + 1 + 0 = 2; demand - supply = 7
+§14.2 level 3: demand 2 + 3 + 0 + 0 + 0 = 5; supply 0 + 0 + 2 + 2 + 1 = 5; demand - supply = 0
+§14.2 level 4: demand 2 + 1 + 0 + 0 + 0 = 3; supply 0 + 0 + 3 + 2 + 2 = 7; demand - supply = -4
+§14.2 level 5: demand 0 + 1 + 0 + 0 + 0 = 1; supply 0 + 0 + 4 + 3 + 2 = 9; demand - supply = -8
+§14.2 highest level with demand >= supply: 3 (5 >= 5); at level 4: 3 < 7
+§14.2 at level 3: farm 1 buys 2, sells 0
+§14.2 at level 3: farm 2 buys 3, sells 0
+§14.2 at level 3: farm 3 buys 0, sells 2
+§14.2 at level 3: farm 4 buys 0, sells 2
+§14.2 at level 3: farm 5 buys 0, sells 1
+§14.2 farm 1 at level 3: its own gap 2, total 0, so the other four together -2
+§14.2 farm 1 at level 4: its own gap 2, total -4, so the other four together -6
+§14.3 x = 1: farm 1's 2 + 4 × 1 = 6; farm 2's 3 + 5 × 1 = 8; added 6 + 8 = 14 = 1 × 11 + 3, so 3
+§14.3 x = 2: farm 1's 2 + 4 × 2 = 10; farm 2's 3 + 5 × 2 = 13 = 1 × 11 + 2, so 2; added 10 + 2 = 12 = 1 × 11 + 1, so 1
+§14.3 x = 3: farm 1's 2 + 4 × 3 = 14 = 1 × 11 + 3, so 3; farm 2's 3 + 5 × 3 = 18 = 1 × 11 + 7, so 7; added 3 + 7 = 10
+§14.3 the sum's line: 5 + 9x; read back from A and B: 2 × 3 - 1 = 5
+§14.3 rows: 1,229 × 4,000 × 2 = 9,832,000 amounts, 8 bytes a point: 78,656,000 bytes to each server
+§14.4 5 levels: yes at 0 (below the table), no at 6
+§14.4 ask the middle of 0 and 6: (0 + 6) / 2 = 3, level 3: yes
+§14.4 ask the middle of 3 and 6: (3 + 6) / 2 = 4.5, level 4: no
+§14.4 stop: yes at 3, no at 4; clears at level 3
+§14.4 guess 1 to 100, Chitra's 37: more than 50? no, (1, 50); more than 25? yes, (26, 50); more than 38? no, (26, 38); more than 32? yes, (33, 38); more than 35? yes, (36, 38); more than 37? no, (36, 37); more than 36? yes, (37, 37): 7 questions, it is 37
+§14.4 1 to 100: 100 possible answers; 2^6 = 64, 2^7 = 128: 7 questions
+§14.4 4,000 levels: 4,001 possible answers (0 to 4,000), halved: 2001, 1001, 501, 251, 126, 63, 32, 16, 8, 4, 2, 1: 12 questions; 2^11 = 2,048, 2^12 = 4,096
+§14.5 lift by 16: z = -16, u = -16 + 16 = 0 = 00000, bit 4 (the ₹16 note) = 0
+§14.5 lift by 16: z = -4, u = -4 + 16 = 12 = 01100, bit 4 (the ₹16 note) = 0
+§14.5 lift by 16: z = -1, u = -1 + 16 = 15 = 01111, bit 4 (the ₹16 note) = 0
+§14.5 lift by 16: z = 0, u = 0 + 16 = 16 = 10000, bit 4 (the ₹16 note) = 1
+§14.5 lift by 16: z = 5, u = 5 + 16 = 21 = 10101, bit 4 (the ₹16 note) = 1
+§14.5 lift by 16: z = 15, u = 15 + 16 = 31 = 11111, bit 4 (the ₹16 note) = 1
+§14.5 mask r = 23 + 32 × 5 = 183; 183 in binary 10110111
+§14.5 level 3: z = 5 - 5 = 0; u = 0 + 16 = 16 = 10000; c = 16 + 183 = 199 = 11000111
+§14.5   c's last four bits 0111 = 7, r's 0111 = 7: borrow 0; bit 4: c 0, r 1; 0 - 1 - 0 on the 2-hour clock = 1; check c - r = 16, bit 4 = 1
+§14.5   the judge: bit 0: c 1, r 1: 0 AND 1 = 0; bit 1: c 1, r 1: 0 AND 1 = 0; bit 2: c 1, r 1: 0 AND 1 = 0; bit 3: c 0, r 0: 0 OR 0 = 0
+§14.5 level 4: z = 3 - 7 = -4; u = -4 + 16 = 12 = 01100; c = 12 + 183 = 195 = 11000011
+§14.5   c's last four bits 0011 = 3, r's 0111 = 7: borrow 1; bit 4: c 0, r 1; 0 - 1 - 1 on the 2-hour clock = 0; check c - r = 12, bit 4 = 0
+§14.5   the judge: bit 0: c 1, r 1: 0 AND 1 = 0; bit 1: c 1, r 1: 0 AND 1 = 0; bit 2: c 0, r 1: 0 OR 1 = 1; bit 3: c 0, r 0: 1 OR 0 = 1
+§14.5 the mask's top part: 8 values by hand, 1 in 8; on Field64 2^30 = 1,073,741,824
+§14.5 room on Field64: u < 2^33 = 8,589,934,592, r < 2^63; together below 9,223,372,045,444,710,400 < p = 18,446,744,069,414,584,321
+§14.5 products a comparison: 31 for the borrow + 1 for the XOR = 32; rounds: 1 + 32 + 1 = 34
+§14.7 1,229 synthetic bids (seed 20261214), in the clear: clears at level 2044, demand 16133, supply 16037
+§14.7 its search: level 2000 yes, level 3000 no, level 2500 no, level 2250 no, level 2125 no, level 2062 no, level 2031 yes, level 2046 no, level 2038 yes, level 2042 yes, level 2044 yes, level 2045 no
+§14.7 at level 2044: 463 bidders buy, 507 sell; at level 2045: demand 16032, supply 16037
+§14.7 Malini: 33 bits + r + 32 × 3 = 130 numbers, 1,040 bytes a comparison; × 12 = 12,480
+§14.7 a bidder's row: 5 + 2 × 4,000 × 8 = 64,005 bytes; × 1,229 = 78,662,145
+§14.7 a comparison, to one server: 13 + 32 × 21 + 13 = 698 bytes; × 12 × 2 = 16,752
+§14.7 the amounts at the clearing level: 5 + 2 × 1,229 × 8 = 19,669 bytes, × 2 = 39,338; in all 56,090
+§14.7 rounds 12 × 34 + 1 = 409; messages × 2 = 818
+§14.7 the paper's bar, about 0.53 hours = 32 minutes = 1908 s; ours about a fifth of a second: 1908 / 0.2 = 9,540
+§14.7 78,662,145 bytes × 8 at 100 megabits a second: 6.3 s
+§14.7 409 rounds at 1 ms each: 0.409 s
+§14.7 409 rounds at 50 ms each: 20.45 s
+§14.7 the paper's tree: 3 rounds × log2(32) = 3 × 5 = 15 rounds a comparison; ours 34
+§14.8 messages: 6 × 34 × 2 = 408 with both, 2 in round one of comparison 7 (one into Chitra's socket), 203 more to Bhuvan, 1 for the amounts: 614
+§14.8 bytes: 6 × 698 × 2 = 8,376, + 2 × 13 = 26, + 6 × 698 - 13 = 4,175, + 19,669 = 32,246
+§14.9 farms 3 and 4 offer nothing below level 4: supply 0, 0, 1, 3, 9; demand 9, 9, 5, 3, 1; clears at level 4
+§14.9 they sell 1 ton(s) at level 4, instead of 4 at level 3
+§14.9 two servers: two points of every line, 9,832,000 amounts read
+§14.11 1: demand [7, 5, 2, 1], supply [1, 2, 5, 7]: clears at level 2; level 2 yes, level 3 no; trades: X buys 4, Z buys 1, Y sells 2
+§14.11 2: 16 levels, clears at 11: level 8 yes, level 12 no, level 10 yes, level 11 yes

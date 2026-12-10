@@ -1,0 +1,24 @@
+# cargo run -q --release --example ch14_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your Lalit: his guess from Chitra's points, two books of bids
+  book 1      section 14.2's farms: clears at level 3
+  book 2      farm 1 wants 9 tons at every price: level 5
+  Chitra's points of demand - supply, levels 1 to 5:
+    level 1  17698392832856914406  same in both books
+    level 2    652150659776924447  same in both books
+    level 3   2299794191933464969  same in both books
+    level 4   9576327717735098236  same in both books
+    level 5    987284667728587878  same in both books
+  not yet: Lalit has no guess (my_guess returns None)
+The book's Lalit: his guess from Chitra's points, two books of bids
+  book 1      section 14.2's farms: clears at level 3
+  book 2      farm 1 wants 9 tons at every price: level 5
+  Chitra's points of demand - supply, levels 1 to 5:
+    level 1  17698392832856914406  same in both books
+    level 2    652150659776924447  same in both books
+    level 3   2299794191933464969  same in both books
+    level 4   9576327717735098236  same in both books
+    level 5    987284667728587878  same in both books
+  Lalit guesses level 5 for book 1 and level 5 for book 2
+  right for 1 of the 2 books
+  right: the same points give the same guess, so Lalit misses at least one book

@@ -1,0 +1,91 @@
+# cargo run -q --release -- auction --bids ch14-auction/farms.txt --seed 20261214 --log
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the sugar-beet auction, rebuilt: 5 bidders, 5 price levels
+3 servers on 127.0.0.1, ports 7500 to 7502, Malini and the bid box
+pieces on a line, any 2 of 3 finish, Field64, seed 20261214
+a comparison: l = 32 bits, a mask 30 bits longer
+
+Malini, the dealer, the day before
+  dealt       for each of 3 comparisons, to each server:
+              pieces of the 33 bits of a mask r,
+              of r itself and of 32 triples
+              (1040 bytes a comparison)
+  sent        9393 bytes in all
+  has seen    her masks and triples; no bid
+
+the bid box (the 2008 web server's job)
+  bids        5 sealed bids, 5 price levels each,
+              an amount to buy and to sell at every level
+  pieces      50 amounts, each split on a line of its own
+              before it left its bidder
+  sent        452 bytes to Ananya
+  sent        452 bytes to Bhuvan
+  sent        452 bytes to Chitra
+  time        0.000 s to split and send
+
+Ananya (A) on 127.0.0.1:7500, x = 1
+  from Malini pieces for 3 comparisons, 3120 bytes
+  bids in     points of 5 bids, 50 amounts, 425 bytes,
+              in 0.000 s
+  added       demand - supply at 5 levels, 0.000 s
+  compare 1   level 3: demand >= supply? yes
+              opened c = 8558721492123843274
+  compare 2   level 4: demand >= supply? no
+              opened c = 3531359975281440179
+  clears at   level 3 (2 comparisons, 68 rounds)
+  opened      every bidder's amounts at level 3:
+              farm1    buys 2, sells 0
+              farm2    buys 3, sells 0
+              farm3    buys 0, sells 2
+              farm4    buys 0, sells 2
+              farm5    buys 0, sells 1
+              demand 5, supply 5
+  counted     69 rounds, 138 messages and 2962 bytes sent
+  time        search 0.028 s; bids in to answer 0.028 s
+  finished    with A, B and C
+
+Bhuvan (B) on 127.0.0.1:7501, x = 2
+  from Malini pieces for 3 comparisons, 3120 bytes
+  bids in     points of 5 bids, 50 amounts, 425 bytes,
+              in 0.000 s
+  added       demand - supply at 5 levels, 0.000 s
+  compare 1   level 3: demand >= supply? yes
+              opened c = 8558721492123843274
+  compare 2   level 4: demand >= supply? no
+              opened c = 3531359975281440179
+  clears at   level 3 (2 comparisons, 68 rounds)
+  opened      every bidder's amounts at level 3:
+              farm1    buys 2, sells 0
+              farm2    buys 3, sells 0
+              farm3    buys 0, sells 2
+              farm4    buys 0, sells 2
+              farm5    buys 0, sells 1
+              demand 5, supply 5
+  counted     69 rounds, 138 messages and 2962 bytes sent
+  time        search 0.026 s; bids in to answer 0.026 s
+  finished    with A, B and C
+
+Chitra (C) on 127.0.0.1:7502, x = 3
+  from Malini pieces for 3 comparisons, 3120 bytes
+  bids in     points of 5 bids, 50 amounts, 425 bytes,
+              in 0.000 s
+  added       demand - supply at 5 levels, 0.000 s
+  compare 1   level 3: demand >= supply? yes
+              opened c = 8558721492123843274
+  compare 2   level 4: demand >= supply? no
+              opened c = 3531359975281440179
+  clears at   level 3 (2 comparisons, 68 rounds)
+  opened      every bidder's amounts at level 3:
+              farm1    buys 2, sells 0
+              farm2    buys 3, sells 0
+              farm3    buys 0, sells 2
+              farm4    buys 0, sells 2
+              farm5    buys 0, sells 1
+              demand 5, supply 5
+  counted     69 rounds, 138 messages and 2962 bytes sent
+  time        search 0.006 s; bids in to answer 0.006 s
+  finished    with A, B and C
+
+all five processes done in 0.056 s
+in the clear, the same bids: level 3, demand 5, supply 5
+  its search: 3+ 4-

@@ -7,6 +7,8 @@
 
 #![forbid(unsafe_code)]
 
+pub mod auction;
+pub mod auction_cmd;
 pub mod bristol;
 pub mod cards;
 pub mod cut;
