@@ -1,7 +1,7 @@
 # Chapter 4, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch04_answers.rs`
-checks every answer here, and `python3 ch04-shamir/byhand.py | grep -F '§4.10'`
+checks every answer here, and `python3 ch04-shamir/byhand.py --answers | grep -F '§4.10'`
 prints the by-hand ones.
 
 ## 1. A secret on a line, by hand (the 11-hour clock)

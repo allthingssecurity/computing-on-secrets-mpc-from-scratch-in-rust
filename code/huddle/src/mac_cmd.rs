@@ -524,7 +524,10 @@ fn launch_average(o: &Opts) -> Result<(), String> {
 
 /// Starts one `huddle WHAT ...` process per job, waits for all, and
 /// returns what each printed. If one fails, the others are stopped.
-fn launch(what: &str, jobs: &[Vec<String>]) -> Result<Vec<String>, String> {
+pub(crate) fn launch(
+    what: &str,
+    jobs: &[Vec<String>],
+) -> Result<Vec<String>, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let mut kids: Vec<Child> = Vec::new();
     for (k, job) in jobs.iter().enumerate() {

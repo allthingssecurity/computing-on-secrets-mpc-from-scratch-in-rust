@@ -1,0 +1,107 @@
+# cargo run -q --release -- prio sum --bits 8 29 31 27 34 26 300 --seed 20261212
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+6 phones and 2 servers on 127.0.0.1
+Ananya's server on port 7500, Chitra's on 7502
+the rule: a score from 0 to 255, sent as 8 bits;
+b · b - b must be 0 for each bit
+on Field64, seed 20261212
+
+The phones
+  Ananya     score 29, bits 1 0 1 1 1 0 0 0
+             sends 320 bytes to each server: 40 numbers
+  Bhuvan     score 31, bits 1 1 1 1 1 0 0 0
+             sends 320 bytes to each server: 40 numbers
+  Chitra     score 27, bits 1 1 0 1 1 0 0 0
+             sends 320 bytes to each server: 40 numbers
+  Dev        score 34, bits 0 1 0 0 0 1 0 0
+             sends 320 bytes to each server: 40 numbers
+  Esha       score 26, bits 0 1 0 1 1 0 0 0
+             sends 320 bytes to each server: 40 numbers
+  Lalit      score 300, bits 0 0 1 1 0 1 0 2  (his copy of the program sends it anyway)
+             sends 320 bytes to each server: 40 numbers
+
+Ananya's server (A) on 127.0.0.1:7500
+  received    6 reports, 320 bytes each: its pieces of
+              the 8 bits and of a 32-number proof
+  round 1     picks 9 random numbers per report, after
+              all came in; adds the other server's
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  4135002405101372595
+              check   0
+              u(t)    5759013957441599972
+              g(t)    18438044242945908613 = u(t) · u(t) - u(t)
+              valid
+  Bhuvan      spot t  956919874054273684
+              check   0
+              u(t)    13083178809384820711
+              g(t)    10532323793269946084 = u(t) · u(t) - u(t)
+              valid
+  Chitra      spot t  17790612728074728267
+              check   0
+              u(t)    10174686144749594960
+              g(t)    9232428494601978052 = u(t) · u(t) - u(t)
+              valid
+  Dev         spot t  13256083589342316987
+              check   0
+              u(t)    10413906516264350321
+              g(t)    4214394897600930949 = u(t) · u(t) - u(t)
+              valid
+  Esha        spot t  17903813404574918728
+              check   0
+              u(t)    17299150952675068012
+              g(t)    10034000666826552740 = u(t) · u(t) - u(t)
+              valid
+  Lalit       spot t  8189275052081517406
+              check   9538864722068483361, not 0
+              u(t)    6639308148640566236
+              g(t)    3567161221164432799 = u(t) · u(t) - u(t)
+              NOT valid: left out
+  round 3     its piece of the valid reports' total, 11014003136264169693
+  answer      147 from 5 valid scores
+              left out: Lalit
+  counted     1956 bytes from the phones; 3 rounds with
+              the other server, 599 bytes sent
+  time        0.0003 s, round 1 to the answer
+
+Chitra's server (C) on 127.0.0.1:7502
+  received    6 reports, 320 bytes each: its pieces of
+              the 8 bits and of a 32-number proof
+  round 1     picks 9 random numbers per report, after
+              all came in; adds the other server's
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  4135002405101372595
+              check   0
+              u(t)    5759013957441599972
+              g(t)    18438044242945908613 = u(t) · u(t) - u(t)
+              valid
+  Bhuvan      spot t  956919874054273684
+              check   0
+              u(t)    13083178809384820711
+              g(t)    10532323793269946084 = u(t) · u(t) - u(t)
+              valid
+  Chitra      spot t  17790612728074728267
+              check   0
+              u(t)    10174686144749594960
+              g(t)    9232428494601978052 = u(t) · u(t) - u(t)
+              valid
+  Dev         spot t  13256083589342316987
+              check   0
+              u(t)    10413906516264350321
+              g(t)    4214394897600930949 = u(t) · u(t) - u(t)
+              valid
+  Esha        spot t  17903813404574918728
+              check   0
+              u(t)    17299150952675068012
+              g(t)    10034000666826552740 = u(t) · u(t) - u(t)
+              valid
+  Lalit       spot t  8189275052081517406
+              check   9538864722068483361, not 0
+              u(t)    6639308148640566236
+              g(t)    3567161221164432799 = u(t) · u(t) - u(t)
+              NOT valid: left out
+  round 3     its piece of the valid reports' total, 7432740933150414775
+  answer      147 from 5 valid scores
+              left out: Lalit
+  counted     1956 bytes from the phones; 3 rounds with
+              the other server, 605 bytes sent
+  time        0.0004 s, round 1 to the answer

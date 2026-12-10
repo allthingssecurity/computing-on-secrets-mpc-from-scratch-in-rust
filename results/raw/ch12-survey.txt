@@ -1,0 +1,116 @@
+# cargo run -q --release -- prio count 1 1 0 1 1 1 --seed 20261212
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+6 phones and 2 servers on 127.0.0.1
+Ananya's server on port 7500, Chitra's on 7502
+the rule: a vote is 0 or 1: x · x - x must be 0
+on Field64, seed 20261212
+
+The phones
+  Ananya     vote 1
+             sends 48 bytes to each server: 6 numbers
+  Bhuvan     vote 1
+             sends 48 bytes to each server: 6 numbers
+  Chitra     vote 0
+             sends 48 bytes to each server: 6 numbers
+  Dev        vote 1
+             sends 48 bytes to each server: 6 numbers
+  Esha       vote 1
+             sends 48 bytes to each server: 6 numbers
+  Lalit      vote 1
+             sends 48 bytes to each server: 6 numbers
+
+Ananya's server (A) on 127.0.0.1:7500
+  received    6 reports, 48 bytes each: its pieces of
+              the vote and of a 5-number proof
+  round 1     picks 1 random number per report, after
+              all came in; adds the other server's
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  4138073934258206907
+              check   0
+              u(t)    13518411521724155334
+              w(t)    1096645595191493564
+              g(t)    6314992777373693584 = u(t) · w(t)
+              valid
+  Bhuvan      spot t  4769646308162783174
+              check   0
+              u(t)    13935985775271977043
+              w(t)    647976021957188537
+              g(t)    5530274923789102480 = u(t) · w(t)
+              valid
+  Chitra      spot t  12333637010610750893
+              check   0
+              u(t)    4791109167296865359
+              w(t)    9691818972021741036
+              g(t)    14414433446716711139 = u(t) · w(t)
+              valid
+  Dev         spot t  40496291605240154
+              check   0
+              u(t)    4228721122680958299
+              w(t)    3999638773297537099
+              g(t)    12650966281506602207 = u(t) · w(t)
+              valid
+  Esha        spot t  6268480694836023571
+              check   0
+              u(t)    9229837712816672317
+              w(t)    9795984973250946047
+              g(t)    5835985407537754940 = u(t) · w(t)
+              valid
+  Lalit       spot t  6272536834446235716
+              check   0
+              u(t)    7142283643314933407
+              w(t)    8999897271659011200
+              g(t)    3889458855731384430 = u(t) · w(t)
+              valid
+  round 3     its piece of the valid reports' total, 2852838354474404631
+  answer      5 yes of 6 valid votes
+  counted     324 bytes from the phones; 3 rounds with
+              the other server, 263 bytes sent
+  time        0.0002 s, round 1 to the answer
+
+Chitra's server (C) on 127.0.0.1:7502
+  received    6 reports, 48 bytes each: its pieces of
+              the vote and of a 5-number proof
+  round 1     picks 1 random number per report, after
+              all came in; adds the other server's
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  4138073934258206907
+              check   0
+              u(t)    13518411521724155334
+              w(t)    1096645595191493564
+              g(t)    6314992777373693584 = u(t) · w(t)
+              valid
+  Bhuvan      spot t  4769646308162783174
+              check   0
+              u(t)    13935985775271977043
+              w(t)    647976021957188537
+              g(t)    5530274923789102480 = u(t) · w(t)
+              valid
+  Chitra      spot t  12333637010610750893
+              check   0
+              u(t)    4791109167296865359
+              w(t)    9691818972021741036
+              g(t)    14414433446716711139 = u(t) · w(t)
+              valid
+  Dev         spot t  40496291605240154
+              check   0
+              u(t)    4228721122680958299
+              w(t)    3999638773297537099
+              g(t)    12650966281506602207 = u(t) · w(t)
+              valid
+  Esha        spot t  6268480694836023571
+              check   0
+              u(t)    9229837712816672317
+              w(t)    9795984973250946047
+              g(t)    5835985407537754940 = u(t) · w(t)
+              valid
+  Lalit       spot t  6272536834446235716
+              check   0
+              u(t)    7142283643314933407
+              w(t)    8999897271659011200
+              g(t)    3889458855731384430 = u(t) · w(t)
+              valid
+  round 3     its piece of the valid reports' total, 15593905714940179695
+  answer      5 yes of 6 valid votes
+  counted     324 bytes from the phones; 3 rounds with
+              the other server, 269 bytes sent
+  time        0.0031 s, round 1 to the answer

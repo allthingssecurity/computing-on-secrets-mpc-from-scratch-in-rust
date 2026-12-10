@@ -8,8 +8,10 @@ It also redoes the seeded Field64 run of section 5.8 from the numbers that
 run printed, with nothing from huddle: every sum and product again.
 
     python3 ch05-triples/byhand.py              (from the code folder)
+    python3 ch05-triples/byhand.py --answers    (adds the §5.11 Your turn answers)
     python3 ch05-triples/byhand.py | grep -F '§5.4'
 """
+import sys
 from itertools import product
 
 out = []
@@ -221,4 +223,10 @@ say("5.12", f"on 11, Malini adds her mask back: d + a = 9 + 5 = 14, and {on11(14
 say("5.12", f"Malini + d: a + d = {fa} + {fd} = {fa + fd} = p + 1, so 1, Ananya's x")
 check((fa + fd) % p == 1 and fa + fd == p + 1, "Malini's leak")
 
-print("\n".join(out))
+# The Your turn answers (§5.11) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§5.11 ")))
+    print("§5.11 Your turn: its answers print with --answers")

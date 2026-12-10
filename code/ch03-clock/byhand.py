@@ -5,8 +5,10 @@ One line per step, labelled with its section, in the order the chapter
 shows them. "on 7" means "on the 7-hour clock".
 
     python3 ch03-clock/byhand.py              (from the code folder)
+    python3 ch03-clock/byhand.py --answers    (adds the §3.12 Your turn answers)
     python3 ch03-clock/byhand.py | grep -F '§3.5'
 """
+import sys
 from fractions import Fraction
 from itertools import product
 
@@ -343,4 +345,10 @@ for who, t, th in zip(("Ananya", "Bhuvan", "Chitra"), (ta, tb, tc), thirds):
     say("3.12", f"3. {who}: {t} × one third = {th}")
 say("3.12", f"   the thirds add up to {sum(thirds) % P}")
 
-print("\n".join(out))
+# The Your turn answers (§3.12) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§3.12 ")))
+    print("§3.12 Your turn: its answers print with --answers")

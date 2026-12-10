@@ -1,0 +1,33 @@
+# cargo run -q --release -- prio-trials --seed 20261212
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Counts on the 11-hour clock (the spots 1 and 10 are the
+client's; the servers' spot is one of the other 9), seed 20261212
+
+Valid votes 0 and 1, every seed pair and spot
+  accepted    2178 of 2178
+Votes 2 to 10 with the recipe's proof, every seed pair and spot
+  accepted    0 of 9801
+Votes 2 to 10 with Lalit's forged proof (lucky at 2 spots he
+picks), 900 trials each, the servers' spot at random
+  vote   accepted   expected 2 in 9
+     2        208   200 of 900
+     3        186   200 of 900
+     4        221   200 of 900
+     5        196   200 of 900
+     6        206   200 of 900
+     7        210   200 of 900
+     8        236   200 of 900
+     9        215   200 of 900
+    10        188   200 of 900
+  all        1866   1800 of 8100
+
+Field64: 9000 forged votes from 2 to 1000001, random spots
+  accepted    0 (expected 2 in 18446744069414584319 each)
+
+What is opened for a valid vote: u(t) over 11 · 900
+reports each, random seeds and spot
+  u(t)      0    1    2    3    4    5    6    7    8    9   10
+  x = 0  900  898  846  890  885  942  861  941  913  950  874
+  x = 1  933  881  925  900  866  878  864  925  925  921  882
+At the spot 3, every seed pair: each (u(t), w(t)) once for x = 0
+  and once for x = 1: yes, all 121 pairs

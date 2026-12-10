@@ -1,7 +1,7 @@
 # Chapter 5, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch05_answers.rs`
-checks every answer here, and `python3 ch05-triples/byhand.py | grep -F '§5.11'`
+checks every answer here, and `python3 ch05-triples/byhand.py --answers | grep -F '§5.11'`
 prints the by-hand ones.
 
 ## 1. 5 × 7 with a prepared triple (the 11-hour clock)

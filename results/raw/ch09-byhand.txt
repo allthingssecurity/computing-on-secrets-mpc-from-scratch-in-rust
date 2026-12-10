@@ -23,7 +23,8 @@
 §9.2 NOT: out 0-key = in 1-key: for x, 0-key 200, 1-key 37
 §9.3 free XOR: 6400 AND * 64 = 409,600 bytes; XOR and NOT: 0
 §9.3 2,212,864 / 409,600 = 5.40 times smaller
-§9.3 row reduction: 6400 * 3 * 16 = 307,200 bytes
+§9.4 row reduction: chapter 8's box 0, keys 200 and 114, pad 135; it held 58 ^ 135 = 189; with the output 0-key 135: 135 ^ 135 = 0
+§9.4 row reduction: 6400 * 3 * 16 = 307,200 bytes
 §9.4 y = r ^ s: Ananya's coin r is the dot of y's 0-key; Bhuvan's dot s on the y-key he holds is y ^ r
 §9.4 r = 0, y = 0: s = 0 ^ 0 = 0
 §9.4 r = 0, y = 1: s = 1 ^ 0 = 1
@@ -73,6 +74,10 @@
 §9.9 against chapter 8: garbling 40.18 / 9.70 = 4.1 times; opening 10.12 / 4.97 = 2.0 times
 §9.9 free XOR opens with 1 hash per AND, half-gates with 2: 2.08 ms against 3.84 ms (both SHA-256)
 §9.9 swanky: 1 s / 128.48 µs = 7,783 garbled AES a second; huddle 103
+§9.13 1,000 * 1,000 = 1,000,000 equality tests; 63 AND each: 1,000,000 * 63 = 63,000,000 AND gates; * 32 = 2,016,000,000 bytes = 2.0 GB
+§9.12 Your turn: its answers print with --answers
+# python3 code/ch09-half-gates/byhand.py --answers | grep -F '§9.12 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §9.12 exercise 1: offset 105; x 66 and 66 ^ 105 = 0100 0010 ^ 0110 1001 = 0010 1011 = 43
 §9.12   y 141 and 141 ^ 105 = 1000 1101 ^ 0110 1001 = 1110 0100 = 228
 §9.12   out 0-key 66 ^ 141 = 1100 1111 = 207; 1-key 207 ^ 105 = 1010 0110 = 166
@@ -81,4 +86,3 @@
 §9.12   with 37 (dot 1): 186 ^ 168 = 18; with 200 (dot 0): 255; 18 ^ 255 = 237, the offset
 §9.12 exercise 3: chapter 8 64 * (193 + 509) + 1 = 44,929; half-gates 32 * 193 + 1 = 6,177; 7.3 times
 §9.12 exercise 4: with the offset, k ^ offset is the other key of any wire
-§9.13 1,000 * 1,000 = 1,000,000 equality tests; 63 AND each: 1,000,000 * 63 = 63,000,000 AND gates; * 32 = 2,016,000,000 bytes = 2.0 GB

@@ -33,7 +33,9 @@ header() {
   sh "$CODE/lab/setup.sh" vdaf 2>&1 | sed -E 's|/[^ ]*/code/lab|code/lab|g'
 } > "$RAW/ch03-setup.txt"
 { header "python3 code/ch03-clock/byhand.py ($(python3 --version))"
-  python3 "$HERE/byhand.py"; } > "$RAW/ch03-byhand.txt"
+  python3 "$HERE/byhand.py"
+  header "python3 code/ch03-clock/byhand.py --answers | grep -F '§3.12 ' (the Your turn answers)"
+  python3 "$HERE/byhand.py" --answers | grep -F '§3.12 '; } > "$RAW/ch03-byhand.txt"
 { header "cargo run -q --release -- --version"; "$HUDDLE" --version; } \
   > "$RAW/ch03-version.txt"
 { header "cargo run -q --release -- slips 92 78 88 --seed 20261210 --spread 10 (the wall)"

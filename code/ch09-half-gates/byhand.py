@@ -8,12 +8,14 @@ the two bytes k and t: hashlib does it here, a different SHA-256 from
 huddle's.
 
     python3 ch09-half-gates/byhand.py              (from the code folder)
+    python3 ch09-half-gates/byhand.py --answers    (adds the §9.12 Your turn answers)
     python3 ch09-half-gates/byhand.py | grep -F '§9.4'
 
 The timings in §9.9 are measured, not worked: they are copied from
 results/raw/ch09-speed.txt and lab-swanky-mac.txt, and only the arithmetic
 on them is done here.
 """
+import sys
 import hashlib
 
 out = []
@@ -105,7 +107,14 @@ fx = AND * 64
 say("9.3", f"free XOR: {AND} AND * 64 = {fx:,} bytes; XOR and NOT: 0")
 check(fx == 409600, "free xor")
 say("9.3", f"{ch8:,} / {fx:,} = {ch8 / fx:.2f} times smaller")
-say("9.3", f"row reduction: {AND} * 3 * 16 = {AND * 48:,} bytes")
+# §9.4 Row reduction, on chapter 8's dotted tray: box 0 opens with 200 and
+# 114 (gate 0), pad = first byte of SHA-256(200, 114, 0).
+pad0 = hashlib.sha256(bytes([200, 114, 0])).digest()[0]
+check(pad0 == 135 and 58 ^ pad0 == 189, "chapter 8 box 0")
+say("9.4", f"row reduction: chapter 8's box 0, keys 200 and 114, pad {pad0}; "
+    f"it held 58 ^ {pad0} = {58 ^ pad0}; with the output 0-key {pad0}: "
+    f"{pad0} ^ {pad0} = {pad0 ^ pad0}")
+say("9.4", f"row reduction: {AND} * 3 * 16 = {AND * 48:,} bytes")
 
 # §9.4 Half-gates: the split of y.
 say("9.4", "y = r ^ s: Ananya's coin r is the dot of y's 0-key; Bhuvan's dot "
@@ -272,5 +281,10 @@ say("9.13", f"{n:,} * {n:,} = {pairs:,} equality tests; 63 AND each: {pairs:,} *
     f"{ands:,} AND gates; * 32 = {ands * 32:,} bytes = {ands * 32 / 1e9:.1f} GB")
 check(ands * 32 == 2016000000, "contacts")
 
-for line in out:
-    print(line)
+# The Your turn answers (§9.12) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§9.12 ")))
+    print("§9.12 Your turn: its answers print with --answers")

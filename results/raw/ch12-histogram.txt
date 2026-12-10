@@ -1,0 +1,107 @@
+# cargo run -q --release -- prio histogram --buckets 4 3 3 1 2 3 0,0,1,1 --seed 20261212
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+6 phones and 2 servers on 127.0.0.1
+Ananya's server on port 7500, Chitra's on 7502
+the rule: one 1 among 4 boxes; e · e - e must be 0
+for each box, and the boxes add up to 1
+on Field64, seed 20261212
+
+The phones
+  Ananya     boxes 0 0 0 1
+             sends 160 bytes to each server: 20 numbers
+  Bhuvan     boxes 0 0 0 1
+             sends 160 bytes to each server: 20 numbers
+  Chitra     boxes 0 1 0 0
+             sends 160 bytes to each server: 20 numbers
+  Dev        boxes 0 0 1 0
+             sends 160 bytes to each server: 20 numbers
+  Esha       boxes 0 0 0 1
+             sends 160 bytes to each server: 20 numbers
+  Lalit      boxes 0 0 1 1  (his copy of the program sends it anyway)
+             sends 160 bytes to each server: 20 numbers
+
+Ananya's server (A) on 127.0.0.1:7500
+  received    6 reports, 160 bytes each: its pieces of
+              the 4 boxes and of a 16-number proof
+  round 1     picks 6 random numbers per report, after
+              all came in; adds the other server's
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  6272536834446235716
+              check   0
+              u(t)    4004656457096713271
+              g(t)    16241827927854855375 = u(t) · u(t) - u(t)
+              valid
+  Bhuvan      spot t  17645497928927814050
+              check   0
+              u(t)    6134161703073280812
+              g(t)    16202301076304461457 = u(t) · u(t) - u(t)
+              valid
+  Chitra      spot t  956919874054273684
+              check   0
+              u(t)    3008876767469958386
+              g(t)    4533128079060849480 = u(t) · u(t) - u(t)
+              valid
+  Dev         spot t  17761279378516386175
+              check   0
+              u(t)    10185631540704884246
+              g(t)    4287099085617618788 = u(t) · u(t) - u(t)
+              valid
+  Esha        spot t  15786589883697188850
+              check   0
+              u(t)    7386519183181965759
+              g(t)    17963593705404301789 = u(t) · u(t) - u(t)
+              valid
+  Lalit       spot t  13256083589342316987
+              check   19659082139853319, not 0
+              u(t)    16095769210984272574
+              g(t)    874979443629202841 = u(t) · u(t) - u(t)
+              NOT valid: left out
+  round 3     its piece of the valid reports' total, 700697634362974957
+  answer      boxes 0 1 1 3 from 5 valid reports
+              left out: Lalit
+  counted     996 bytes from the phones; 3 rounds with
+              the other server, 479 bytes sent
+  time        0.0002 s, round 1 to the answer
+
+Chitra's server (C) on 127.0.0.1:7502
+  received    6 reports, 160 bytes each: its pieces of
+              the 4 boxes and of a 16-number proof
+  round 1     picks 6 random numbers per report, after
+              all came in; adds the other server's
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  6272536834446235716
+              check   0
+              u(t)    4004656457096713271
+              g(t)    16241827927854855375 = u(t) · u(t) - u(t)
+              valid
+  Bhuvan      spot t  17645497928927814050
+              check   0
+              u(t)    6134161703073280812
+              g(t)    16202301076304461457 = u(t) · u(t) - u(t)
+              valid
+  Chitra      spot t  956919874054273684
+              check   0
+              u(t)    3008876767469958386
+              g(t)    4533128079060849480 = u(t) · u(t) - u(t)
+              valid
+  Dev         spot t  17761279378516386175
+              check   0
+              u(t)    10185631540704884246
+              g(t)    4287099085617618788 = u(t) · u(t) - u(t)
+              valid
+  Esha        spot t  15786589883697188850
+              check   0
+              u(t)    7386519183181965759
+              g(t)    17963593705404301789 = u(t) · u(t) - u(t)
+              valid
+  Lalit       spot t  13256083589342316987
+              check   19659082139853319, not 0
+              u(t)    16095769210984272574
+              g(t)    874979443629202841 = u(t) · u(t) - u(t)
+              NOT valid: left out
+  round 3     its piece of the valid reports' total, 17746046435051609364
+  answer      boxes 0 1 1 3 from 5 valid reports
+              left out: Lalit
+  counted     996 bytes from the phones; 3 rounds with
+              the other server, 485 bytes sent
+  time        0.0029 s, round 1 to the answer

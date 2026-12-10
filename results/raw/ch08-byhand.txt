@@ -73,11 +73,15 @@
 §8.9 AES-128: 6400 AND + 28176 XOR = 34576 trays (2087 NOT: none)
 §8.9 34576 * 64 = 2,212,864 bytes = 2.11 MiB = 2.2 MB
 §8.9 if every NOT had a tray too: 2087 * 64 = 133,568 bytes more
+§8.9 with 128 decoding dots (16 bytes) and 5 of length and tag: 2,212,864 + 16 + 5 = 2,212,885, the garbled circuit printed
 §8.9 Ananya sends 2212885 + 2053 + 261 + 4101 = 2219300; Bhuvan 32773 + 2053 = 34826
 §8.9 the boxes are 99.7% of what Ananya sends
 §8.9 128 slow OTs: 128 / 12.7 = 10.1 s
 §8.9 GMW's AES: 62 rounds, 1942 bytes from each friend; at 50 ms 62 * 50 = 3100 ms
 §8.9 SHA-256 garbled: (22573 + 110644) * 64 = 8,525,888 bytes; still 4 rounds; GMW 1609
+§8.11 Your turn: its answers print with --answers
+# python3 code/ch08-garbled/byhand.py --answers | grep -F '§8.11 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §8.11 exercise 1 keys: x 13 (0), 90 (1); y 8 (0), 251 (1); out 146 (0), 61 (1)
 §8.11 pad for keys 13, 8: first byte of SHA-256(13, 8, 0) = 49
 §8.11 pad for keys 13, 251: first byte of SHA-256(13, 251, 0) = 136

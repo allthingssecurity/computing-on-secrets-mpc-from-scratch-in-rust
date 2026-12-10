@@ -1,0 +1,36 @@
+# cargo run -q --release -- prio count 1 1 0 1 1 1000000 (random from the OS), twice: Ananya's server
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  2147340841869366147
+              check   0
+  Bhuvan      spot t  5047668127941773250
+              check   0
+  Chitra      spot t  16808905460173087645
+              check   0
+  Dev         spot t  8574412099891824661
+              check   0
+  Esha        spot t  17688947491569850903
+              check   0
+  Lalit       spot t  10725084228776738228
+              check   999999000000, not 0
+              NOT valid: left out
+  answer      4 yes of 5 valid votes
+              left out: Lalit
+  time        0.0005 s, round 1 to the answer
+  round 2     sends its pieces of each check; opens
+  Ananya      spot t  3912635304754634271
+              check   0
+  Bhuvan      spot t  13795925711801762405
+              check   0
+  Chitra      spot t  16101643867001830676
+              check   0
+  Dev         spot t  2091379575758484900
+              check   0
+  Esha        spot t  9699594160223713516
+              check   0
+  Lalit       spot t  7238971273349101289
+              check   999999000000, not 0
+              NOT valid: left out
+  answer      4 yes of 5 valid votes
+              left out: Lalit
+  time        0.0005 s, round 1 to the answer

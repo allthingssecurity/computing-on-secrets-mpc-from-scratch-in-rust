@@ -1,0 +1,13 @@
+# cargo run -q --release --example ch12_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your survey: happiness with pay, 0 to 15, on Field64
+  not yet: Ananya's 12 gave 0 numbers, 4 wanted
+The book's survey: happiness with pay, 0 to 15, on Field64
+  Ananya    12 as 0 0 1 1    valid
+  Bhuvan     7 as 1 1 1 0    valid
+  Chitra    15 as 1 1 1 1    valid
+  Dev        9 as 1 0 0 1    valid
+  Esha       3 as 1 1 0 0    valid
+  Lalit     99 as 1 1 0 12   NOT valid: left out
+  total    46 from 5 valid scores
+  right: five valid scores add up to 46, and Lalit's 99 was left out

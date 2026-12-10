@@ -5,8 +5,10 @@ One line per step, labelled with its section, in the order the chapter
 shows them. Salaries are in thousands of rupees a month.
 
     python3 ch01-slips/byhand.py              (from the code folder)
+    python3 ch01-slips/byhand.py --answers    (adds the §1.10 Your turn answers)
     python3 ch01-slips/byhand.py | grep -F '§1.2'
 """
+import sys
 from fractions import Fraction
 
 A, B, C = 92, 78, 88          # Ananya, Bhuvan, Chitra
@@ -144,4 +146,10 @@ ages = [29, 31, 27, 34, 26]
 say("1.10", f"ages: {' + '.join(map(str, ages))} = {sum(ages)}, "
     f"{sum(ages)} / 5 = {sum(ages) / 5}")
 
-print("\n".join(out))
+# The Your turn answers (§1.10) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§1.10 ")))
+    print("§1.10 Your turn: its answers print with --answers")

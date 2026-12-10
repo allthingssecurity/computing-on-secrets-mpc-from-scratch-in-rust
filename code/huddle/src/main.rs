@@ -6,7 +6,8 @@
 //! `huddle garble` and `garble-speed`; chapter 9 adds `huddle halfgates`
 //! and `halfgates-speed`; chapter 10 adds `huddle psi`, `psi-lists`,
 //! `psi-crack` and `psi-views`; chapter 11 adds `huddle mac`, `mac-speed`
-//! and `cut-and-choose`.
+//! and `cut-and-choose`; chapter 12 adds `huddle prio`, `prio-speed` and
+//! `prio-trials`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -126,6 +127,19 @@ const USAGE: &str = "usage:
       chapter 3's plain pieces against the stamped sum, timed
   huddle cut-and-choose [--copies K] [--trials T] [--seed S]
       Ananya garbles K copies, one bent; Bhuvan opens all but one
+  huddle prio count|sum|histogram VALUE... [--bits N] [--buckets N]
+         [--seed S] [--forge] [--log]
+      a survey: one phone per value (Ananya, Bhuvan, Chitra, Dev, Esha,
+      Lalit) sends it with a proof, in pieces, to Ananya's server (port
+      7500) and Chitra's (7502), which check every report without
+      seeing it; Lalit's phone sends values the rule refuses, and with
+      --forge a forged proof for a count
+  huddle prio --values N [--seed S]
+      reports, pieces and verdicts, one per line, for a referee to check
+  huddle prio-speed [--runs N]
+      sizes, and one report's proof and check, timed
+  huddle prio-trials [--trials N] [--seed S]
+      valid and invalid reports counted on the 11-hour clock and Field64
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -247,6 +261,9 @@ fn main() -> ExitCode {
         Some("mac") => huddle::mac_cmd::mac_command(&args[1..]),
         Some("mac-speed") => huddle::mac_cmd::speed_command(&args[1..]),
         Some("cut-and-choose") => huddle::mac_cmd::cut_command(&args[1..]),
+        Some("prio") => huddle::prio_cmd::prio_command(&args[1..]),
+        Some("prio-speed") => huddle::prio_cmd::speed_command(&args[1..]),
+        Some("prio-trials") => huddle::prio_cmd::trials_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

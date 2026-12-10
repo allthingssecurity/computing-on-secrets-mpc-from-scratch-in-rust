@@ -6,8 +6,10 @@ the order the chapter shows them. H is a heart, S a spade; a row is read
 left to right, and in a circle the last card sits next to the first.
 
     python3 ch02-cards/byhand.py              (from the code folder)
+    python3 ch02-cards/byhand.py --answers    (adds the §2.10 Your turn answers)
     python3 ch02-cards/byhand.py | grep -F '§2.4'
 """
+import sys
 from fractions import Fraction
 from itertools import combinations
 
@@ -195,4 +197,10 @@ for a, b in PAIRS:
         f"{show(r)}, hearts {'together' if together(r) else 'apart'}")
     check(together(r) == (a and not b), "no reversal computes a and not b")
 
-print("\n".join(out))
+# The Your turn answers (§2.10) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§2.10 ")))
+    print("§2.10 Your turn: its answers print with --answers")

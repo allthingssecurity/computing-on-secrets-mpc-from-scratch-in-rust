@@ -37,7 +37,9 @@ header() {
 }
 step "byhand.py"
 { header "python3 code/ch06-oblivious/byhand.py ($(python3 --version))"
-  python3 "$HERE/byhand.py"; } > "$RAW/ch06-byhand.txt"
+  python3 "$HERE/byhand.py"
+  header "python3 code/ch06-oblivious/byhand.py --answers | grep -F '§6.12 ' (the Your turn answers)"
+  python3 "$HERE/byhand.py" --answers | grep -F '§6.12 '; } > "$RAW/ch06-byhand.txt"
 { header "cargo run -q --release -- --version"; "$HUDDLE" --version; } \
   > "$RAW/ch06-version.txt"
 step "one OT on the 23-hour clock, both choices"

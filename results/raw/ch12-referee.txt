@@ -1,0 +1,14 @@
+# cargo run -q --release -- prio --values 1000 --seed 20261212 | lab/vdaf-venv/bin/python ch12-prio-proofs/referee.py (draft-irtf-cfrg-vdaf-22, Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+the CFRG reference code: FlpBBCGGI19 on Field64, draft-irtf-cfrg-vdaf-22
+  count 0 forged         1000 reports
+  count 0 invalid        1000 reports
+  count 0 valid          1000 reports
+  sum 4 invalid          1000 reports
+  sum 4 valid            1000 reports
+  sum 8 invalid          1000 reports
+  sum 8 valid            1000 reports
+  prove   6000 checked
+  query   14000 checked (each server's pieces)
+  decide  7000 checked
+all 27000 answers agree

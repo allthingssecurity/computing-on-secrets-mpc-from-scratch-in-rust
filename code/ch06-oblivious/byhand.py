@@ -8,8 +8,10 @@ SHA-256 is the one step nobody does with a pencil: here it is Python's
 hashlib, a different SHA-256 from huddle's (veil's).
 
     python3 ch06-oblivious/byhand.py              (from the code folder)
+    python3 ch06-oblivious/byhand.py --answers    (adds the §6.12 Your turn answers)
     python3 ch06-oblivious/byhand.py | grep -F '§6.4'
 """
+import sys
 import hashlib
 import re
 
@@ -342,4 +344,10 @@ say("6.12", "exercise 4: same b, same choice: the same B twice; "
     f"choices 0 then 1: second B = first B × A (16 then 16 × 8 = 128, "
     f"so {16 * 8 % P})")
 
-print("\n".join(out))
+# The Your turn answers (§6.12) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§6.12 ")))
+    print("§6.12 Your turn: its answers print with --answers")

@@ -32,7 +32,9 @@ header() {
   echo "# $OS, $(rustc --version), $(date -u +%Y-%m-%d)"
 }
 { header "python3 code/ch10-psi/byhand.py ($(python3 --version))"
-  python3 "$HERE/byhand.py"; } > "$RAW/ch10-byhand.txt"
+  python3 "$HERE/byhand.py"
+  header "python3 code/ch10-psi/byhand.py --answers | grep -F '§10.12 ' (the Your turn answers)"
+  python3 "$HERE/byhand.py" --answers | grep -F '§10.12 '; } > "$RAW/ch10-byhand.txt"
 { header "cargo run -q --release -- --version"; "$HUDDLE" --version; } \
   > "$RAW/ch10-version.txt"
 # The made-up lists, in code/lab/out/ch10/ (not in git), named from the

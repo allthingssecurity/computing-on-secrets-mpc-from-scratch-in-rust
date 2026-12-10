@@ -1,0 +1,32 @@
+# cargo run -q --release -- prio-speed (1001 runs each, one process)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One report on Field64, 1001 runs each, one process
+rule                numbers    proof   report
+count                   8 B     40 B     96 B
+sum, 4 bits            32 B    128 B    320 B
+sum, 8 bits            64 B    256 B    640 B
+histogram, 4           32 B    128 B    320 B
+histogram, 10          80 B    256 B    672 B
+(report: both servers' pieces of the numbers and the proof)
+
+Median time per report, µs (from min to max)
+count
+  phone: proof and pieces   4.9 (4.7 to 13.7)
+  one server's check        2.5 (2.4 to 3.8)
+  the verdict               0.1 (0.0 to 0.4)
+sum, 4 bits
+  phone: proof and pieces   9.3 (8.6 to 14.6)
+  one server's check        6.6 (6.2 to 9.0)
+  the verdict               0.1 (0.0 to 0.2)
+sum, 8 bits
+  phone: proof and pieces   53.5 (50.5 to 78.7)
+  one server's check        29.6 (27.6 to 38.6)
+  the verdict               0.1 (0.0 to 0.3)
+histogram, 4
+  phone: proof and pieces   9.0 (8.6 to 12.7)
+  one server's check        6.6 (6.2 to 11.9)
+  the verdict               0.1 (0.0 to 0.1)
+histogram, 10
+  phone: proof and pieces   53.2 (51.6 to 63.4)
+  one server's check        30.9 (29.0 to 34.2)
+  the verdict               0.0 (0.0 to 0.1)

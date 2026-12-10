@@ -248,6 +248,29 @@ impl Link {
         Ok(())
     }
 
+    /// The next message, whatever its tag (chapter 12: a server learns
+    /// who called, a phone or the other server, from the first message).
+    pub fn receive_any(&mut self, what: &str) -> Result<(u8, Vec<u8>), String> {
+        let mut len = [0u8; 4];
+        self.stream
+            .read_exact(&mut len)
+            .map_err(|e| format!("waiting for {what}: {e}"))?;
+        let len = u32::from_be_bytes(len);
+        if len == 0 || len > LINK_MAX {
+            return Err(format!("{what}: a message of {len} bytes"));
+        }
+        let mut b = vec![0u8; len as usize];
+        self.stream
+            .read_exact(&mut b)
+            .map_err(|e| format!("reading {what}: {e}"))?;
+        self.received += 4 + len as u64;
+        if self.log {
+            println!("  received    {what}: {} bytes", 4 + len);
+        }
+        let tag = b.remove(0);
+        Ok((tag, b))
+    }
+
     /// The next message, which must carry `tag`.
     pub fn receive(&mut self, tag: u8, what: &str) -> Result<Vec<u8>, String> {
         let mut len = [0u8; 4];

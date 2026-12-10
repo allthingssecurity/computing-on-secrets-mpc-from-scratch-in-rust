@@ -101,10 +101,6 @@
 §4.7 laptop dies: Chitra's 2 pieces arrive, totals 2 (A to B, B to A)
 §4.8 1,000 splits and 3 edge cases = 1,003 splits; 3 read-backs each = 3,009, checked twice: 6,018
 §4.8 6,426 heights + 3,009 + 3,009 = 12,444 answers
-§4.10 exercise 1: 5 + 4x on 11: (1, 9); 5 + 8 = 13 = 1 × 11 + 2, (2, 2); 5 + 12 = 17 = 1 × 11 + 6, (3, 6)
-§4.10 exercise 1: 2 × 9 = 18, 18 - 2 = 16, and 16 = 1 × 11 + 5, so 5
-§4.10 exercise 2, Bhuvan's (2, 2): secret:slope 0:1, 1:6, 2:0, 3:5, 4:10, 5:4, 6:9, 7:3, 8:8, 9:2, 10:7
-§4.10 exercise 3: any 3 of 5: 10 groups of three, 10 pairs
 §4.11 4 + 2x on 11: 4 + 2 = 6, 4 + 4 = 8, 4 + 6 = 10
 §4.11 x = 1: 10 × 6 = 60, and 60 = 5 × 11 + 5, so 5
 §4.11 x = 2: 2 × 8 = 16, and 16 = 1 × 11 + 5, so 5
@@ -121,3 +117,10 @@
 §4.11 6 + 4 × 3 + 6 × 9 = 72, and 72 = 6 × 11 + 6, so 6
 §4.11 its x^2 part: 3 × 2 = 6, the two hidden slopes multiplied
 §4.11 degrees: line × line = 2 (3 points); × a third line = 3 (4 points)
+§4.10 Your turn: its answers print with --answers
+# python3 code/ch04-shamir/byhand.py --answers | grep -F '§4.10 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§4.10 exercise 1: 5 + 4x on 11: (1, 9); 5 + 8 = 13 = 1 × 11 + 2, (2, 2); 5 + 12 = 17 = 1 × 11 + 6, (3, 6)
+§4.10 exercise 1: 2 × 9 = 18, 18 - 2 = 16, and 16 = 1 × 11 + 5, so 5
+§4.10 exercise 2, Bhuvan's (2, 2): secret:slope 0:1, 1:6, 2:0, 3:5, 4:10, 5:4, 6:9, 7:3, 8:8, 9:2, 10:7
+§4.10 exercise 3: any 3 of 5: 10 groups of three, 10 pairs

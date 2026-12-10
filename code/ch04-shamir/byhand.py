@@ -5,8 +5,10 @@ One line per step, labelled with its section, in the order the chapter
 shows them. "on 11" means "on the 11-hour clock".
 
     python3 ch04-shamir/byhand.py              (from the code folder)
+    python3 ch04-shamir/byhand.py --answers    (adds the §4.10 Your turn answers)
     python3 ch04-shamir/byhand.py | grep -F '§4.4'
 """
+import sys
 from fractions import Fraction
 from itertools import combinations, product
 from math import comb
@@ -301,4 +303,10 @@ for x in (1, 2, 3):
 say("4.11", "its x^2 part: 3 × 2 = 6, the two hidden slopes multiplied")
 say("4.11", "degrees: line × line = 2 (3 points); × a third line = 3 (4 points)")
 
-print("\n".join(out))
+# The Your turn answers (§4.10) print only with --answers, so that running
+# this script while reading the chapter does not give them away.
+if "--answers" in sys.argv[1:]:
+    print("\n".join(out))
+else:
+    print("\n".join(x for x in out if not x.startswith("§4.10 ")))
+    print("§4.10 Your turn: its answers print with --answers")

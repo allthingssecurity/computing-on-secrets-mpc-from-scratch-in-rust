@@ -1,0 +1,111 @@
+# python3 code/ch12-prio-proofs/byhand.py --answers (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§12.1 1 + 1 + 0 + 1 + 1 = 4 yes from five; with Lalit's 1,000,000: 1,000,004
+§12.1 1,000,004 is far below Field64's p = 18,446,744,069,414,584,321: the clock does not even wrap
+§12.2 0 × 0 = 0: the same
+§12.2 1 × 1 = 1: the same
+§12.2 2 × 2 = 4: changed
+§12.2 3 × 3 = 9: changed
+§12.2 1,000,000 × 1,000,000 = 1,000,000,000,000: changed
+§12.2 x × (x - 1) on the 11-hour clock
+§12.2   x =  0: 0 × 10 = 0
+§12.2   x =  1: 1 × 0 = 0
+§12.2   x =  2: 2 × 1 = 2
+§12.2   x =  3: 3 × 2 = 6
+§12.2   x =  4: 4 × 3 = 12 = 1 × 11 + 1, so 1
+§12.2   x =  5: 5 × 4 = 20 = 1 × 11 + 9, so 9
+§12.2   x =  6: 6 × 5 = 30 = 2 × 11 + 8, so 8
+§12.2   x =  7: 7 × 6 = 42 = 3 × 11 + 9, so 9
+§12.2   x =  8: 8 × 7 = 56 = 5 × 11 + 1, so 1
+§12.2   x =  9: 9 × 8 = 72 = 6 × 11 + 6, so 6
+§12.2   x = 10: 10 × 9 = 90 = 8 × 11 + 2, so 2
+§12.2 zeros only at x = [0, 1]
+§12.2 Lalit's 1,000,000 on Field64: 1,000,000 × 999,999 = 999,999,000,000, not 0
+§12.3 one triple per vote: 6 votes, 6 triples, 2 rounds of opening
+§12.5 u through (1, 3) and (-1, 1): wall (3 + 1) / 2 = 2, slope (3 - 1) / 2 = 1: u = 2 + z
+§12.5 w through (1, 5) and (-1, 1): wall (5 + 1) / 2 = 3, slope (5 - 1) / 2 = 2: w = 3 + 2z
+§12.5 g = (2 + z)(3 + 2z) = 6 + 7z + 2z^2 = 6 + 7z + 2z^2
+§12.5 the proof: seeds 3, 5; bend 6, 7, 2
+§12.5 g(-1) = 6 - 7 + 2 = 1; check g(-1) - x = 1 - 1 = 0
+§12.5 at the spot 3: u(3) = 2 + 3 = 5, w(3) = 3 + 6 = 9, u × w = 5 × 9 = 45 = 4 × 11 + 1, so 1
+§12.5 g(3) = 6 + 21 + 18 = 45 = 4 × 11 + 1, so 1: equal, valid
+§12.5 opened: check 0, u(3) 5, w(3) 9, g(3) 1
+§12.5 Lalit's 5: u = 4 + 10z, w = 7 + 2z
+§12.5 the four tiles: 28, 8z, 70z, 20z^2; 8 + 70 = 78
+§12.5 g = (4 + 10z)(7 + 2z) = 28 + 78z + 20z^2 = 6 + z + 9z^2
+§12.5 g(-1) = 6 - 1 + 9 = 14 = 1 × 11 + 3, so 3 (5 × 5 = 25 = 2 × 11 + 3, so 3)
+§12.5 check g(-1) - x = 3 - 5 = 9, not 0: 5 × 4 = 20 = 9 on the clock
+§12.6 (z - 4)(z - 6) = z^2 - 10z + 24 = 2 + z + z^2 on the clock
+§12.6 at -1 it is 2 - 1 + 1 = 2; Lalit needs g(-1) to move from 3 to 5, by 2: k = 2 / 2 = 1
+§12.6 forged bend = 6 + z + 9z^2 + 1 × (2 + z + z^2) = 8 + 2z + 10z^2; at -1: 8 - 2 + 10 = 16 = 1 × 11 + 5, so 5, check 5 - 5 = 0
+§12.6 spot | u(t) w(t) | u × w | forged g(t) | passes?
+§12.6    0 |  4  7 |  6 |  8 | no
+§12.6    2 |  2  0 |  0 |  8 | no
+§12.6    3 |  1  2 |  2 |  5 | no
+§12.6    4 |  0  4 |  0 |  0 | yes
+§12.6    5 | 10  6 |  5 |  4 | no
+§12.6    6 |  9  8 |  6 |  6 | yes
+§12.6    7 |  8 10 |  3 |  6 | no
+§12.6    8 |  7  1 |  7 |  4 | no
+§12.6    9 |  6  3 |  7 |  0 | no
+§12.6   (the client's spot 1: u × w = 5, forged g = 9: drawn in figure 12.4, never picked)
+§12.6   (the client's spot 10: u × w = 3, forged g = 5: drawn in figure 12.4, never picked)
+§12.6 by hand at 3: u = 4 + 10 × 3 = 34 = 3 × 11 + 1, so 1; w = 7 + 2 × 3 = 13 = 1 × 11 + 2, so 2; true bend 1 × 2 = 2; Lalit's 8 + 2 × 3 + 10 × 9 = 104 = 9 × 11 + 5, so 5
+§12.6 by hand at 4: u = 4 + 10 × 4 = 44 = 4 × 11 + 0, so 0; w = 7 + 2 × 4 = 15 = 1 × 11 + 4, so 4; true bend 0 × 4 = 0; Lalit's 8 + 2 × 4 + 10 × 16 = 176 = 16 × 11 + 0, so 0
+§12.6 passes at 2 of 9 spots: [4, 6]
+§12.6 clock 11: Lalit's best 2 spots of 9: chance 0.222
+§12.6 clock 13: Lalit's best 2 spots of 11: chance 0.182
+§12.6 clock 101: Lalit's best 2 spots of 99: chance 0.0202
+§12.6 clock Field64: Lalit's best 2 spots of 18446744069414584319: chance 1.08e-19
+§12.6 Field64: 2 / (p - 2) = 1 in 9,223,372,034,707,292,159
+§12.6 clock 11: 2 in 9 is 1 in 4.5
+§12.6 clock 13: 2 in 11 is 1 in 5.5
+§12.6 clock 101: 2 in 99 is 1 in 49.5
+§12.6 a forged vote every second for a billion years: 3.16e+16 tries, expected lucky ones 0.0034, chance of any 0.0034: almost certainly none
+§12.7 x: 4 + 8 = 12 = 1 × 11 + 1, so 1
+§12.7 s0: 6 + 8 = 14 = 1 × 11 + 3, so 3
+§12.7 s1: 2 + 3 = 5
+§12.7 g0: 9 + 8 = 17 = 1 × 11 + 6, so 6
+§12.7 g1: 1 + 6 = 7
+§12.7 g2: 10 + 3 = 13 = 1 × 11 + 2, so 2
+§12.7 u at 3: twice the height at 1, minus the height at -1: 2 × 3 - 1 = 5; 2 × 3 + 10 × 1 = 16 = 1 × 11 + 5, so 5
+§12.7 weights at 3: for the spot 1, (3 + 1) / 2 = 2; for -1, (3 - 1) / -2 = 10
+§12.7 A: check 9 - 1 + 10 - 4 = 14 = 1 × 11 + 3, so 3
+§12.7 A: u 2 × 6 + 10 × 4 = 52 = 4 × 11 + 8, so 8; w 2 × 2 + 10 × 4 = 44 = 4 × 11 + 0, so 0
+§12.7 A: g(3) 9 + 1 × 3 + 10 × 9 = 102 = 9 × 11 + 3, so 3
+§12.7 A sends 3, 8, 0, 3
+§12.7 C: check 8 - 6 + 3 - 8 = -3 + 11 = 8
+§12.7 C: u 2 × 8 + 10 × 8 = 96 = 8 × 11 + 8, so 8; w 2 × 3 + 10 × 8 = 86 = 7 × 11 + 9, so 9
+§12.7 C: g(3) 8 + 6 × 3 + 3 × 9 = 53 = 4 × 11 + 9, so 9
+§12.7 C sends 8, 8, 9, 9
+§12.7 added: [0, 5, 9, 1]; 5 × 9 = 45 = 4 × 11 + 1, so 1 = g(t)
+§12.8 bits 2 and 5: 2 × 1 = 2, 5 × 4 = 20 = 9; 2 + 9 = 11 = 1 × 11 + 0, so 0: a plain sum of the checks passes
+§12.8 weights 1 and 2: 2 + 2 × 9 = 20 = 1 × 11 + 9, so 9, not 0
+§12.8 13 as bits, lowest first: 13 = 1 + 0 × 2 + 1 × 4 + 1 × 8: 1, 0, 1, 1
+§12.8 99 in four 'bits': 1 + 1 × 2 + 0 × 4 + 12 × 8 = 99; the top one: 12 × 11 = 132, not 0
+§12.8 Lalit's boxes 0, 0, 1, 1: each e × (e - 1) is 0; 0 + 0 + 1 + 1 = 2, and 2 - 1 = 1, not 0
+§12.8 Lalit's boxes 2, 10, 0, 0 on the 11-hour clock: 2 + 10 = 12 = 1, but 2 × 1 = 2, not 0
+§12.9 count: 1 calls, 2 spots, proof 2 + 2 × 1 + 1 = 5 numbers = 40 B; with the 1 number: 48 B per server, 96 B both
+§12.9 sum, 4 bits: 4 calls, 8 spots, proof 1 + 2 × 7 + 1 = 16 numbers = 128 B; with the 4 numbers: 160 B per server, 320 B both
+§12.9 sum, 8 bits: 8 calls, 16 spots, proof 1 + 2 × 15 + 1 = 32 numbers = 256 B; with the 8 numbers: 320 B per server, 640 B both
+§12.9 histogram, 4: 4 calls, 8 spots, proof 1 + 2 × 7 + 1 = 16 numbers = 128 B; with the 4 numbers: 160 B per server, 320 B both
+§12.9 histogram, 10: 10 calls, 16 spots, proof 1 + 2 × 15 + 1 = 32 numbers = 256 B; with the 10 numbers: 336 B per server, 672 B both
+§12.10 a plain count: 8 B per server; with the proof 48 B: 6 times as many
+§12.10 six phones × 54 B (48 B, 1 B for who, 5 B of length and tag) = 324 B at each server
+§12.10 round 1: 6 random numbers × 8 B = 48 B; round 2: 6 × 4 × 8 = 192 B; round 3: 8 B; with 5 B per message: 263 B (Chitra's server: + 6 B of hello = 269 B)
+§12.10 sum, 4 bits: 6 phones × (160 + 6) = 996 B at each server
+§12.11 7 kinds × 1,000 reports: 7000 lines; prove for valid and invalid: 6000; query twice per line: 14000; decide: 7000; all: 27,000
+§12.11 valid votes: 2 × 121 seed pairs × 9 spots = 2,178
+§12.11 invalid votes 2 to 10: 9 × 121 × 9 = 9,801
+§12.11 forged: 900 × 2/9 = 200 per vote; 8,100 × 2/9 = 1800 in all
+§12.11 spread for 8,100 tries: sqrt(8,100 × 2/9 × 7/9) = 37; 1,866 is 1.8 of those above 1,800
+§12.11 u(t) counts: 11 × 900 = 9,900 reports, about 900 per hour
+§12.13 0 × (0 - 1) = 0 × 10 = 0
+§12.13 1 × (1 - 1) = 1 × 0 = 0
+§12.13 2 × (2 - 1) = 2 × 1 = 2
+§12.13 7 × (7 - 1) = 7 × 6 = 42 = 3 × 11 + 9, so 9
+§12.13 x = 1, seeds 5 and 7: u = 3 + 2z, w = 4 + 3z, g = 1 + 6z + 6z^2
+§12.13   check g(-1) - x = 1 - 1 = 0; at 2: u 7, w 10, u × w = 70 = 6 × 11 + 4, so 4, g(2) = 4
+§12.13 x = 3, seeds 5 and 7: u = 4 + z, w = 5 + 2z, g = 9 + 2z + 2z^2
+§12.13   check g(-1) - x = 9 - 3 = 6; at 2: u 6, w 9, u × w = 54 = 4 × 11 + 10, so 10, g(2) = 10
+§12.13 happiness 12, 7, 15, 9, 3: total 46

@@ -54,6 +54,11 @@
 §5.8 Ananya's piece and Bhuvan's: 15935581584165182885 + 13253758387388684330 = 29189339971553867215
 §5.8 then + 7704148167275301428 = 36893488138829168643 = 2 × p + 1
 §5.9 chapter 4's products 5, 5, 6 with weights 3, 8, 1: 15 + 40 + 6 = 61, and 61 = 5 × 11 + 6, so 6
+§5.12 on 11, Malini adds her mask back: d + a = 9 + 5 = 14, and 14 = 1 × 11 + 3, so 3
+§5.12 Malini + d: a + d = 12676541181996909684 + 5770202887417674638 = 18446744069414584322 = p + 1, so 1, Ananya's x
+§5.11 Your turn: its answers print with --answers
+# python3 code/ch05-triples/byhand.py --answers | grep -F '§5.11 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
 §5.11 exercise 1: a = 8, b = 3: 8 × 3 = 24, and 24 = 2 × 11 + 2, so 2; c = 2
 §5.11 exercise 1: d = 5 - 8 = -3, and -3 + 11 = 8; e = 7 - 3 = 4
 §5.11 exercise 1: tiles 8 × 4 = 32, 8 × 3 = 24, 4 × 8 = 32, c = 2
@@ -61,5 +66,3 @@
 §5.11 exercise 2: mask 6: Monday d = 4 - 6 = -2, and -2 + 11 = 9; Tuesday d = 9 - 6 = 3
 §5.11 exercise 2: 9 - 3 = 6; and 4 - 9 = -5, and -5 + 11 = 6
 §5.11 exercise 3: 92 × 10 = 920, 78 × 12 = 936, 88 × 8 = 704; sum 2560
-§5.12 on 11, Malini adds her mask back: d + a = 9 + 5 = 14, and 14 = 1 × 11 + 3, so 3
-§5.12 Malini + d: a + d = 12676541181996909684 + 5770202887417674638 = 18446744069414584322 = p + 1, so 1, Ananya's x

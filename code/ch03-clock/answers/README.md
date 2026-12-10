@@ -1,7 +1,7 @@
 # Chapter 3, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch03_answers.rs`
-checks every answer here, and `python3 ch03-clock/byhand.py | grep -F '§3.12'`
+checks every answer here, and `python3 ch03-clock/byhand.py --answers | grep -F '§3.12'`
 prints the by-hand ones.
 
 ## 1. A salary in three pieces on the 7-hour clock
