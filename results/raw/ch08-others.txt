@@ -1,0 +1,18 @@
+# cargo run -q --release -- garble who-earns-most 89 97 --seed 20261210 (answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya and Bhuvan on 127.0.0.1, port 7500
+Ananya (A) on 127.0.0.1:7500, locks the boxes
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+Bhuvan (B), opens the boxes
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+# cargo run -q --release -- garble who-earns-most 97 97 --seed 20261210 (answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Ananya and Bhuvan on 127.0.0.1, port 7500
+Ananya (A) on 127.0.0.1:7500, locks the boxes
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+Bhuvan (B), opens the boxes
+  answer      Ananya's > Bhuvan's: 0, Bhuvan earns at least as much
+# cargo run -q --release -- garble who-earns-most 97 89 (random from the OS; answer lines)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+  answer      Ananya's > Bhuvan's: 1, Ananya earns more
+  answer      Ananya's > Bhuvan's: 1, Ananya earns more

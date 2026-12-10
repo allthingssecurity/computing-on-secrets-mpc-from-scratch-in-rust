@@ -31,9 +31,7 @@ header() {
   echo "# $OS, $(rustc --version), $(date -u +%Y-%m-%d)"
 }
 { header "python3 code/ch07-circuits/byhand.py ($(python3 --version))"
-  python3 "$HERE/byhand.py"
-  header "python3 code/ch07-circuits/byhand.py --answers | grep -F '§7.11 ' (the Your turn answers)"
-  python3 "$HERE/byhand.py" --answers | grep -F '§7.11 '; } > "$RAW/ch07-byhand.txt"
+  python3 "$HERE/byhand.py"; } > "$RAW/ch07-byhand.txt"
 { header "cargo run -q --release -- --version"; "$HUDDLE" --version; } \
   > "$RAW/ch07-version.txt"
 # The circuits: downloaded and hash-checked by the lab (never committed).

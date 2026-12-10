@@ -163,7 +163,13 @@ check((5 - 10) % N * 6 % N == 3, "A and C walk")
 say("4.4", "B and C: climb from x = 2 to 3: 5 - 2 = 3; two steps back from 2: "
            "2 - 3 - 3 = -4, and -4 + 11 = 7")
 check((2 - 2 * (5 - 2)) % N == 7, "B and C walk")
+say("4.4", "A and B folded: A - (B - A) = 2 × A - 1 × B")
 say("4.4", "A and B as a mix: secret = 2 × 10 - 2 = 18, and 18 = 1 × 11 + 7, so 7")
+say("4.4", "A and C folded: A - 1/2 × (C - A) = A + 1/2 × A - 1/2 × C "
+           "= 3/2 × A - 1/2 × C")
+check(3 * 6 % N == 7 and (N - 6) == 5, "3/2 and -1/2 on 11")
+say("4.4", f"on 11: 3/2 = 3 × 6 = 18, and {laps(18, N)}, so 7; "
+           f"-1/2 = 0 - 6, and 11 - 6 = 5")
 say("4.4", f"A and C as a mix: 3/2 × 10 - 1/2 × 5 = 15 - 5/2 = 25/2; "
            f"on 11: 7 × 10 + 5 × 5 = 70 + 25 = 95, and {laps(95, N)}, so 7")
 say("4.4", f"B and C as a mix: 3 × 2 - 2 × 5 = 6 - 10 = -4, so 7; "

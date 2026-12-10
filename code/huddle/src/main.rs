@@ -2,7 +2,8 @@
 //! `huddle cards`; chapter 3 adds `huddle pieces` and `huddle clock`;
 //! chapter 4 adds `huddle shamir`; chapter 5 adds `huddle triples`;
 //! chapter 6 adds `huddle ot`, `ot-triples`, `ot-views` and `ot-speed`;
-//! chapter 7 adds `huddle bristol`, `gmw` and `gmw-speed`.
+//! chapter 7 adds `huddle bristol`, `gmw` and `gmw-speed`; chapter 8 adds
+//! `huddle garble` and `garble-speed`.
 
 use huddle::cards::{self, Row};
 use huddle::field::{Clock, FIELD64};
@@ -80,6 +81,16 @@ const USAGE: &str = "usage:
       the AES-128 or SHA-256 circuit on shared bits, 2 friends
   huddle gmw-speed DIR [--runs N] [--seed S]
       AES-128 and SHA-256 under GMW, timed
+  huddle garble gate X Y
+      the book's AND gate with one-byte keys: Ananya's bit X, Bhuvan's
+      bit Y, the tray of four boxes and the one Bhuvan opens
+  huddle garble who-earns-most A B [--seed S] [--log]
+      a garbled comparator: Ananya (port 7500) locks the boxes, Bhuvan
+      gets his keys by oblivious transfer and opens one box per tray
+  huddle garble aes FILE [--seed S]
+      the AES-128 circuit garbled: Ananya's key, Bhuvan's plaintext
+  huddle garble-speed DIR [--runs N] [--seed S]
+      the garbled comparator and AES-128, timed
   huddle --version";
 
 /// The book's runs use this first port; Ananya listens on it.
@@ -185,6 +196,8 @@ fn main() -> ExitCode {
         Some("bristol") => huddle::gmw_cmd::bristol_command(&args[1..]),
         Some("gmw") => huddle::gmw_cmd::gmw_command(&args[1..]),
         Some("gmw-speed") => huddle::gmw_cmd::speed_command(&args[1..]),
+        Some("garble") => huddle::garble_cmd::garble_command(&args[1..]),
+        Some("garble-speed") => huddle::garble_cmd::speed_command(&args[1..]),
         Some("shamir") if args.iter().any(|a| a == "--values") => {
             values_command(&args[1..])
         }

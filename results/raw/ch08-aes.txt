@@ -1,0 +1,47 @@
+# cargo run -q --release -- garble aes lab/circuits/aes_128.txt --seed 20261210
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+
+Ananya and Bhuvan on 127.0.0.1, port 7500
+a garbled circuit for AES-128: AND 6400, XOR 28176, INV 2087, AND depth 60
+seed 20261210
+
+Ananya (A) on 127.0.0.1:7500, locks the boxes
+  own input   the key 0001020304050607...
+  garbled     36919 wires, two keys each, kept
+              34576 trays of 4 boxes (6400 AND, 28176 XOR)
+  round 1     sent the garbled circuit     2212885 bytes
+              sent her 128 input keys         2053 bytes
+              sent A, for the OTs              261 bytes
+  round 2     received 128 B's               32773 bytes
+  round 3     sent 128 locked pairs of keys   4101 bytes
+  round 4     received the answer keys        2053 bytes
+              128 of her keys, one per answer wire
+  answer      ciphertext 69c4e0d86a7b0430d8cdb78070b4c55a
+              FIPS-197 C.1: right
+  counted     4 rounds, 4 messages sent, 2219300 bytes
+  time        garbling 0.0414 s (before round 1)
+              OTs 9.5914 s (rounds 1 to 3)
+              round 1 to the answer 9.6047 s
+  has seen    her own input; 128 B's, each any hour of g's
+              walk; the answer, as her own keys
+
+Bhuvan (B), opens the boxes
+  own input   the plaintext 0011223344556677...
+  round 1     received the garbled circuit 2212885 bytes
+              34576 trays and 128 decoding dots
+              received her 128 input keys     2053 bytes
+              received A                       261 bytes
+  round 2     sent 128 B's, one per bit      32773 bytes
+  round 3     received 128 locked pairs       4101 bytes
+              opened one key of each, by his own bits
+  opened      34576 boxes, one in each tray
+  answer keys 128, each read by its dot
+  round 4     sent the answer keys back       2053 bytes
+  answer      ciphertext 69c4e0d86a7b0430d8cdb78070b4c55a
+              FIPS-197 C.1: right
+  counted     4 rounds, 2 messages sent, 34826 bytes
+  time        OTs 9.5913 s (rounds 1 to 3)
+              opening the boxes 0.0115 s
+              round 1 to the answer 9.6031 s
+  has seen    34576 trays and one key per wire; the
+              meaning of none but the answer's

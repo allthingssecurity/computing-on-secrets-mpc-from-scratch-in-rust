@@ -1,0 +1,97 @@
+# python3 code/ch08-garbled/byhand.py (Python 3.15.2)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§8.1 salaries (thousands a month): Ananya 97, Bhuvan 89, Chitra 88
+§8.1 GMW rounds, comparator: 1 + 64 + 1 = 66; SHA-256: 1 + 1607 + 1 = 1609
+§8.1 at 50 ms a round: 66 * 50 = 3300 ms; 1609 * 50 = 80450 ms
+§8.1 Bhuvan's shortcut, a = 2: the answer a > b for b = 0, 1, 2, 3: [1, 1, 0, 0]
+§8.1 the column turns from 1 to 0 at b = 2, so a = 2
+§8.1 rows for 64-bit salaries: 2^64 = 18,446,744,073,709,551,616
+§8.2 wire x: 0-key 37, 1-key 200
+§8.2 wire y: 0-key 114, 1-key 91
+§8.2 wire out: 0-key 58, 1-key 163
+§8.2 box 0: x = 0, y = 1: keys 37 and 91; pad = first 2 bytes of SHA-256(37, 91, 0) = 12, 203; holds (58, 0) ^ (12, 203) = (54, 203)
+§8.2 box 1: x = 1, y = 1: keys 200 and 91; pad = first 2 bytes of SHA-256(200, 91, 0) = 208, 194; holds (163, 0) ^ (208, 194) = (115, 194)
+§8.2 box 2: x = 0, y = 0: keys 37 and 114; pad = first 2 bytes of SHA-256(37, 114, 0) = 14, 238; holds (58, 0) ^ (14, 238) = (52, 238)
+§8.2 box 3: x = 1, y = 0: keys 200 and 114; pad = first 2 bytes of SHA-256(200, 114, 0) = 135, 81; holds (58, 0) ^ (135, 81) = (189, 81)
+§8.2 163 ^ 208: 1010 0011 ^ 1101 0000 = 0111 0011 = 115
+§8.2 Bhuvan holds 200 and 91; his pad: 208, 194
+§8.2 try box 0: (54, 203) ^ (208, 194) = (230, 9)
+§8.2 try box 1: (115, 194) ^ (208, 194) = (163, 0)  <- the 0: his box
+§8.2 try box 2: (52, 238) ^ (208, 194) = (228, 44)
+§8.2 try box 3: (189, 81) ^ (208, 194) = (109, 147)
+§8.2 box 1 in bits: 0111 0011 ^ 1101 0000 = 1010 0011 = 163; 1100 0010 ^ 1100 0010 = 0000 0000 = 0
+§8.2 a wrong box shows a 0 by chance 1 time in 256; with 16-byte keys, 1 in 2^128
+§8.2 2^128 = 340,282,366,920,938,463,463,374,607,431,768,211,456
+§8.3 OT, choice 1: A = 8, B = 13, Ananya's keys 12 and 2, Bhuvan's key 2; pads 73 and 66 (hex)
+§8.3 locked 0: 114 ^ 0x73 = 0111 0010 ^ 0111 0011 = 0000 0001 = 1
+§8.3 locked 1: 91 ^ 0x66 = 0101 1011 ^ 0110 0110 = 0011 1101 = 61
+§8.3 Bhuvan opens locked 1: 0011 1101 ^ 0110 0110 = 0101 1011 = 91
+§8.3 his pad on locked 0: 0000 0001 ^ 0110 0110 = 0110 0111 = 103 (noise)
+§8.4 wire x: 37 is odd (dot 1), 200 is even (dot 0)
+§8.4 wire y: 114 is even (dot 0), 91 is odd (dot 1)
+§8.4 wire out: 58 is even (dot 0), 163 is odd (dot 1)
+§8.4 x = 0, y = 0: keys 37, 114; dots 1 0: box 2 * 1 + 0 = 2; holds 58 ^ 14 = 52
+§8.4 x = 0, y = 1: keys 37, 91; dots 1 1: box 2 * 1 + 1 = 3; holds 58 ^ 12 = 54
+§8.4 x = 1, y = 0: keys 200, 114; dots 0 0: box 2 * 0 + 0 = 0; holds 58 ^ 135 = 189
+§8.4 x = 1, y = 1: keys 200, 91; dots 0 1: box 2 * 0 + 1 = 1; holds 163 ^ 208 = 115
+§8.4 the tray by dots: [189, 115, 52, 54]
+§8.4 Bhuvan: 200 is even (dot 0), 91 is odd (dot 1): box 2 * 0 + 1 = 1; 115 ^ 208 = 163
+§8.4 boxes per tray: 4 before, 1 to open now; 4 * 16 = 64 bytes a tray at real size
+§8.5 1-bit comparator, a0 = 1 (Ananya), b0 = 0 (Bhuvan); keys wire 0: 76, 141; wire 1: 219, 48; wire 2: 105, 22; wire 3: 180, 59
+§8.5 gate 0 XOR: 0=0, 1=0: keys 76 219, dots 0 1, box 1: 105 ^ 65 = 40
+§8.5 gate 0 XOR: 0=0, 1=1: keys 76 48, dots 0 0, box 0: 22 ^ 130 = 148
+§8.5 gate 0 XOR: 0=1, 1=0: keys 141 219, dots 1 1, box 3: 22 ^ 235 = 253
+§8.5 gate 0 XOR: 0=1, 1=1: keys 141 48, dots 1 0, box 2: 105 ^ 31 = 118
+§8.5 gate 0 XOR (wires 0, 1 -> 2): Bhuvan holds 141 and 219, dots 1 1, box 3: 253 ^ 235 = 22  (means 1, which he cannot tell)
+§8.5 gate 1 AND: 2=0, 0=0: keys 105 76, dots 1 0, box 2: 180 ^ 201 = 125
+§8.5 gate 1 AND: 2=0, 0=1: keys 105 141, dots 1 1, box 3: 180 ^ 164 = 16
+§8.5 gate 1 AND: 2=1, 0=0: keys 22 76, dots 0 0, box 0: 180 ^ 84 = 224
+§8.5 gate 1 AND: 2=1, 0=1: keys 22 141, dots 0 1, box 1: 59 ^ 131 = 184
+§8.5 gate 1 AND (wires 2, 0 -> 3): Bhuvan holds 22 and 141, dots 0 1, box 1: 184 ^ 131 = 59  (means 1, which he cannot tell)
+§8.5 1-bit: 2 trays, 8 boxes; Bhuvan opens 2; answer wire key 59
+§8.5 2-bit comparator, a = 2 (a1 a0 = 1 0), b = 1 (b1 b0 = 0 1); keys wire 0: 17, 230; wire 1: 99, 4; wire 2: 128, 201; wire 3: 45, 172; wire 4: 66, 251; wire 5: 9, 120; wire 6: 190, 33; wire 7: 212, 87; wire 8: 155, 70; wire 9: 36, 117
+§8.5 gate 0 XOR (wires 0, 2 -> 4): Bhuvan holds 17 and 201, dots 1 1, box 3: 35 ^ 216 = 251  (means 1, which he cannot tell)
+§8.5 gate 1 AND (wires 4, 0 -> 5): Bhuvan holds 251 and 17, dots 1 1, box 3: 83 ^ 90 = 9  (means 0, which he cannot tell)
+§8.5 gate 2 XOR (wires 1, 3 -> 6): Bhuvan holds 4 and 45, dots 0 1, box 1: 208 ^ 241 = 33  (means 1, which he cannot tell)
+§8.5 gate 3 XOR (wires 1, 5 -> 7): Bhuvan holds 4 and 9, dots 0 1, box 1: 254 ^ 169 = 87  (means 1, which he cannot tell)
+§8.5 gate 4 AND (wires 6, 7 -> 8): Bhuvan holds 33 and 87, dots 1 1, box 3: 88 ^ 30 = 70  (means 1, which he cannot tell)
+§8.5 gate 5 XOR (wires 5, 8 -> 9): Bhuvan holds 9 and 70, dots 1 0, box 2: 23 ^ 98 = 117  (means 1, which he cannot tell)
+§8.5 2-bit: 6 trays, 24 boxes; Bhuvan opens 6
+§8.6 1-bit: answer wire's 0-key 180 is even: decoding dot 0; Bhuvan's 59 is odd: dot 1; 1 ^ 0 = 1: a0 > b0
+§8.6 2-bit: answer wire's 0-key 36 is even: decoding dot 0; Bhuvan's 117 is odd: dot 1; 1 ^ 0 = 1: 2 > 1
+§8.8 trays: 64 AND + 190 XOR = 254; boxes 4 * 254 = 1016; bytes 254 * 64 = 16256
+§8.8 wires: 64 + 64 + 254 = 382
+§8.8 a tray: 4 boxes * 16 bytes = 64
+§8.8 counted, before the 5 bytes of length and tag: circuit 254 * 64 + 1 = 16257; her keys 64 * 16 = 1024; A 256; B's 64 * 256 = 16384; locked pairs 64 * 2 * 16 = 2048; answer key 16
+§8.8 round 1: garbled circuit 16256 + 1 + 5 = 16262; her keys 64 * 16 + 5 = 1029; A 256 + 5 = 261
+§8.8 round 2: B's 64 * 256 + 5 = 16389; round 3: locked pairs 64 * 2 * 16 + 5 = 2053; round 4: answer key 16 + 5 = 21
+§8.8 Ananya sends 16262 + 1029 + 261 + 2053 = 19605; Bhuvan sends 16389 + 21 = 16410; both 36015
+§8.8 64 slow OTs at 12.7 a second: 64 / 12.7 = 5.04 s
+§8.8 GMW (chapter 7): 66 rounds, 403 bytes from each friend; at 50 ms: 66 * 50 = 3300 ms
+§8.8 garbled: 4 rounds; at 50 ms: 4 * 50 = 200 ms
+§8.8 GMW's 20.51 s slow start (chapter 6) / garbled 64 OTs: 256 / 12.7 = 20.2 s against 5.0 s
+§8.9 AES-128: 6400 AND + 28176 XOR = 34576 trays (2087 NOT: none)
+§8.9 34576 * 64 = 2,212,864 bytes = 2.11 MiB = 2.2 MB
+§8.9 if every NOT had a tray too: 2087 * 64 = 133,568 bytes more
+§8.9 with 128 decoding dots (16 bytes) and 5 of length and tag: 2,212,864 + 16 + 5 = 2,212,885, the garbled circuit printed
+§8.9 Ananya sends 2212885 + 2053 + 261 + 4101 = 2219300; Bhuvan 32773 + 2053 = 34826
+§8.9 the boxes are 99.7% of what Ananya sends
+§8.9 128 slow OTs: 128 / 12.7 = 10.1 s
+§8.9 GMW's AES: 62 rounds, 1942 bytes from each friend; at 50 ms 62 * 50 = 3100 ms
+§8.9 SHA-256 garbled: (22573 + 110644) * 64 = 8,525,888 bytes; still 4 rounds; GMW 1609
+§8.11 Your turn: its answers print with --answers
+# python3 code/ch08-garbled/byhand.py --answers | grep -F '§8.11 ' (the Your turn answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+§8.11 exercise 1 keys: x 13 (0), 90 (1); y 8 (0), 251 (1); out 146 (0), 61 (1)
+§8.11 pad for keys 13, 8: first byte of SHA-256(13, 8, 0) = 49
+§8.11 pad for keys 13, 251: first byte of SHA-256(13, 251, 0) = 136
+§8.11 pad for keys 90, 8: first byte of SHA-256(90, 8, 0) = 102
+§8.11 pad for keys 90, 251: first byte of SHA-256(90, 251, 0) = 221
+§8.11 x = 0, y = 0: dots 1 0: box 2 holds 146 ^ 49 = 163
+§8.11 x = 0, y = 1: dots 1 1: box 3 holds 146 ^ 136 = 26
+§8.11 x = 1, y = 0: dots 0 0: box 0 holds 146 ^ 102 = 244
+§8.11 x = 1, y = 1: dots 0 1: box 1 holds 61 ^ 221 = 224
+§8.11 exercise 1 tray: [244, 224, 163, 26]
+§8.11 x = 0, y = 1: Bhuvan holds 13 and 251, dots 1 1, box 3: 26 ^ 136 = 146, the 0-key: 0 AND 1 = 0
+§8.11 exercise 3: above 90? 89: 0, 90: 0, 91: 1, 97: 1
+§8.11 exercise 4: unshuffled, box 2 * x + y: opening box 3 means x = 1 and y = 1

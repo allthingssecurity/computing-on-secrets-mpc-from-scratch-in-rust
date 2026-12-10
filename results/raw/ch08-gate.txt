@@ -1,0 +1,72 @@
+# cargo run -q --release -- garble gate 1 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One AND gate with one-byte keys (sections 8.2 to 8.4)
+  wire          0-key  1-key
+  x, Ananya's   37     200
+  y, Bhuvan's   114    91
+  out           58     163
+Ananya's tray, sorted by dots (box = 2 × left dot + right dot)
+  x=0 y=0  keys  37 114  box 2:  58 XOR  14 =  52
+  x=0 y=1  keys  37  91  box 3:  58 XOR  12 =  54
+  x=1 y=0  keys 200 114  box 0:  58 XOR 135 = 189
+  x=1 y=1  keys 200  91  box 1: 163 XOR 208 = 115
+Bhuvan
+  from Ananya 200 (her key for x; its meaning is hers)
+  by OT       91 (A = 8, B = 13, locked pair 1 61)
+  dots        0 1: box 1
+  opens       115 XOR 208 = 163
+Ananya reads 163 as 1: x AND y = 1
+# cargo run -q --release -- garble gate 0 0
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One AND gate with one-byte keys (sections 8.2 to 8.4)
+  wire          0-key  1-key
+  x, Ananya's   37     200
+  y, Bhuvan's   114    91
+  out           58     163
+Ananya's tray, sorted by dots (box = 2 × left dot + right dot)
+  x=0 y=0  keys  37 114  box 2:  58 XOR  14 =  52
+  x=0 y=1  keys  37  91  box 3:  58 XOR  12 =  54
+  x=1 y=0  keys 200 114  box 0:  58 XOR 135 = 189
+  x=1 y=1  keys 200  91  box 1: 163 XOR 208 = 115
+Bhuvan
+  from Ananya 37 (her key for x; its meaning is hers)
+  by OT       114 (A = 8, B = 16, locked pair 33 97)
+  dots        1 0: box 2
+  opens       52 XOR 14 = 58
+Ananya reads 58 as 0: x AND y = 0
+# cargo run -q --release -- garble gate 0 1
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One AND gate with one-byte keys (sections 8.2 to 8.4)
+  wire          0-key  1-key
+  x, Ananya's   37     200
+  y, Bhuvan's   114    91
+  out           58     163
+Ananya's tray, sorted by dots (box = 2 × left dot + right dot)
+  x=0 y=0  keys  37 114  box 2:  58 XOR  14 =  52
+  x=0 y=1  keys  37  91  box 3:  58 XOR  12 =  54
+  x=1 y=0  keys 200 114  box 0:  58 XOR 135 = 189
+  x=1 y=1  keys 200  91  box 1: 163 XOR 208 = 115
+Bhuvan
+  from Ananya 37 (her key for x; its meaning is hers)
+  by OT       91 (A = 8, B = 13, locked pair 1 61)
+  dots        1 1: box 3
+  opens       54 XOR 12 = 58
+Ananya reads 58 as 0: x AND y = 0
+# cargo run -q --release -- garble gate 1 0
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+One AND gate with one-byte keys (sections 8.2 to 8.4)
+  wire          0-key  1-key
+  x, Ananya's   37     200
+  y, Bhuvan's   114    91
+  out           58     163
+Ananya's tray, sorted by dots (box = 2 × left dot + right dot)
+  x=0 y=0  keys  37 114  box 2:  58 XOR  14 =  52
+  x=0 y=1  keys  37  91  box 3:  58 XOR  12 =  54
+  x=1 y=0  keys 200 114  box 0:  58 XOR 135 = 189
+  x=1 y=1  keys 200  91  box 1: 163 XOR 208 = 115
+Bhuvan
+  from Ananya 200 (her key for x; its meaning is hers)
+  by OT       114 (A = 8, B = 16, locked pair 33 97)
+  dots        0 0: box 0
+  opens       189 XOR 135 = 58
+Ananya reads 58 as 0: x AND y = 0

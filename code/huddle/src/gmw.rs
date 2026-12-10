@@ -598,15 +598,14 @@ mod tests {
     #[test]
     fn every_and_with_every_triple() {
         // Two friends: every x and y, every way to split them, every
-        // triple and every way to split it: 2^9 = 512 runs. The
+        // triple and every way to split it: 2^10 = 1,024 runs. The
         // product is always right, and the opened (d, e) is each of the
         // four pairs equally often for every (x, y): it says nothing.
         let bit = |v: u32, i: u32| (v >> i) & 1 == 1;
         for x in [false, true] {
             for y in [false, true] {
                 let mut seen = [0u32; 4];
-                // Seven bits: a, b, Ananya's a, b and c, her x and y.
-                for v in 0..128u32 {
+                for v in 0..256u32 {
                     let (a, b) = (bit(v, 0), bit(v, 1));
                     let ta = BitTriple {
                         a: bit(v, 2),
@@ -627,7 +626,7 @@ mod tests {
                     assert_eq!(z, x & y);
                     seen[(d as usize) * 2 + e as usize] += 1;
                 }
-                assert_eq!(seen, [32; 4]);
+                assert_eq!(seen, [64; 4]);
             }
         }
     }

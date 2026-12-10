@@ -1,7 +1,7 @@
 # Chapter 7, your turn: answers
 
 Try each exercise before you read its answer. `huddle/tests/ch07_answers.rs`
-checks every answer here, and `python3 ch07-circuits/byhand.py --answers | grep -F '§7.11'`
+checks every answer here, and `python3 ch07-circuits/byhand.py | grep -F '§7.11'`
 prints the by-hand ones. Bits are 0 and 1; `^` is XOR, `&` is AND.
 
 ## 1. The 2-bit comparator for one pair

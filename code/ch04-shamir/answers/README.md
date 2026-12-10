@@ -47,7 +47,7 @@ makes 6 "one half".
 | 10 | 7 | 10 + 14 = 24, so 2 |
 
 Every secret has exactly one slope, and the eleven slopes are all
-different. Bhuvan drew his slope at random, every hour equally likely, so
+different. Ananya drew the slope at random, every hour equally likely, so
 each row was exactly as likely as every other: the point (2, 2) fits every
 secret equally well, and says nothing about which. The row for 7 is the
 line of section 4.2, 7 + 3x.

@@ -1,0 +1,13 @@
+# cargo test -q --release -p huddle --lib -- garble::
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+running 8 tests
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.36s
+test garble::tests::tiny_gate_by_hand ... ok
+test garble::tests::one_bit_comparator_by_hand ... ok
+test garble::tests::two_bit_comparator_by_hand ... ok
+test garble::tests::a_wrong_key_opens_no_box ... ok
+test garble::tests::bytes_round_trip_and_bad_sizes_are_errors ... ok
+test garble::tests::not_gates_cost_nothing ... ok
+test garble::tests::bhuvans_view_is_the_same_for_every_input ... ok
+test garble::tests::garbled_comparator_agrees_with_the_clear ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.36s

@@ -53,6 +53,8 @@ def power_steps(base, e, n=P):
 
 
 # §6.3 The clock trick
+check(pow(G, 0, P) == 1, "no steps")
+say("6.3", "2^0 = 1: no steps, still at 1")
 walk = [pow(G, k, P) for k in range(1, 12)]
 say("6.3", "the walk of 2 on 23: " + ", ".join(map(str, walk)))
 check(walk[-1] == 1 and len(set(walk)) == 11, "2's walk has 11 hours")

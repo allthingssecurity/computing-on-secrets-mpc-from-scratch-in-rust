@@ -12,6 +12,8 @@ pub mod cards;
 pub mod dh;
 pub mod field;
 pub mod friend;
+pub mod garble;
+pub mod garble_cmd;
 pub mod gmw;
 pub mod gmw_cmd;
 pub mod net;

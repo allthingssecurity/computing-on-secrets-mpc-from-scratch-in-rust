@@ -6,11 +6,8 @@ shows them. Bits are 0 and 1; "^" is XOR (adding on the 2-hour clock),
 "&" is AND.
 
     python3 ch07-circuits/byhand.py              (from the code folder)
-    python3 ch07-circuits/byhand.py --answers    (adds the §7.11 Your turn answers)
     python3 ch07-circuits/byhand.py | grep -F '§7.6'
 """
-
-import sys
 
 out = []
 
@@ -236,10 +233,4 @@ check((dd, ee, zA, zB) == (1, 1, 1, 1) and zA ^ zB == 1 & 0, "ex2")
 say("7.11", "exercise 3: 97, 89, 88: Ananya > Bhuvan is 1, then Ananya > "
     "Chitra is 1: Ananya")
 
-# The Your turn answers (§7.11) print only with --answers, so that running
-# this script while reading the chapter does not give them away.
-if "--answers" in sys.argv[1:]:
-    print("\n".join(out))
-else:
-    print("\n".join(x for x in out if not x.startswith("§7.11 ")))
-    print("§7.11 Your turn: its answers print with --answers")
+print("\n".join(out))

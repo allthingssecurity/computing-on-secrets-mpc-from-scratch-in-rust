@@ -1,0 +1,54 @@
+# cargo run -q --release -- garble who-earns-most 97 89 --seed 20261210 --log
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+
+Ananya and Bhuvan on 127.0.0.1, port 7500
+a garbled circuit for a > b: AND 64, XOR 190, AND depth 64
+seed 20261210
+
+Ananya (A) on 127.0.0.1:7500, locks the boxes
+  own input   97, as 64 bits (wire 0 the lowest)
+  garbled     382 wires, two keys each, kept
+              254 trays of 4 boxes (64 AND, 190 XOR)
+  round 1     sent the garbled circuit       16262 bytes
+              sent her 64 input keys          1029 bytes
+              sent A, for the OTs              261 bytes
+  round 2     received 64 B's                16389 bytes
+  round 3     sent 64 locked pairs of keys    2053 bytes
+  round 4     received the answer key           21 bytes
+              5457bbd3..., her 1-key on the answer wire
+  answer      Ananya's > Bhuvan's: 1, Ananya earns more
+  counted     4 rounds, 4 messages sent, 19605 bytes
+  time        garbling 0.0004 s (before round 1)
+              OTs 4.8089 s (rounds 1 to 3)
+              round 1 to the answer 4.8094 s
+  has seen    her own input; 64 B's, each any hour of g's
+              walk; the answer, as her own keys
+
+Bhuvan (B), opens the boxes
+  own input   89, as 64 bits (wire 0 the lowest)
+  round 1     received the garbled circuit   16262 bytes
+              254 trays and 1 decoding dot
+              received her 64 input keys      1029 bytes
+              received A                       261 bytes
+  round 2     sent 64 B's, one per bit       16389 bytes
+  round 3     received 64 locked pairs        2053 bytes
+              opened one key of each, by his own bits
+  opened      254 boxes, one in each tray
+    gate 0    XOR, wires 0 and 64: dots 1 0, box 2
+              key for wire 128: 93eab51a...
+    gate 1    AND, wires 128 and 0: dots 1 1, box 3
+              key for wire 129: 2816f6c7...
+    gate 2    XOR, wires 1 and 65: dots 1 1, box 3
+              key for wire 130: 9f58f7d2...
+    gate 3    XOR, wires 1 and 129: dots 1 1, box 3
+              key for wire 131: 43e9abf3...
+  answer key  5457bbd3..., dot 0; decoding dot 1
+              0 XOR 1 = 1
+  round 4     sent the answer key back          21 bytes
+  answer      Ananya's > Bhuvan's: 1, Ananya earns more
+  counted     4 rounds, 2 messages sent, 16410 bytes
+  time        OTs 4.8091 s (rounds 1 to 3)
+              opening the boxes 0.0001 s
+              round 1 to the answer 4.8092 s
+  has seen    254 trays and one key per wire; the
+              meaning of none but the answer's

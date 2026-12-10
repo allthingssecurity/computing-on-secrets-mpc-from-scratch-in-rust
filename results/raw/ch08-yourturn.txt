@@ -1,0 +1,12 @@
+# cargo run -q --release --example ch08_yourturn (as shipped, then --answers)
+# macOS 27.2.1, Apple M4 Pro, rustc 1.100.1 (20ddd0171 2026-11-25), 2026-12-10
+Your circuit: is Bhuvan's salary above 90 (thousand rupees)?
+  not yet: no circuit (my_above returned None)
+Your circuit: is Bhuvan's salary above 90 (thousand rupees)?
+                    89: above 90? 0  (254 trays; Bhuvan opened 254 boxes)
+                    90: above 90? 0  (254 trays; Bhuvan opened 254 boxes)
+                    91: above 90? 1  (254 trays; Bhuvan opened 254 boxes)
+                    97: above 90? 1  (254 trays; Bhuvan opened 254 boxes)
+                     0: above 90? 0  (254 trays; Bhuvan opened 254 boxes)
+  18446744073709551615: above 90? 1  (254 trays; Bhuvan opened 254 boxes)
+  right: the same answer as the clear, every time

@@ -55,7 +55,10 @@
 §4.4 A and C: one step is 6 × 6 = 36, and 36 = 3 × 11 + 3, so 3
 §4.4 A and C: one step back from 10: 10 - 3 = 7
 §4.4 B and C: climb from x = 2 to 3: 5 - 2 = 3; two steps back from 2: 2 - 3 - 3 = -4, and -4 + 11 = 7
+§4.4 A and B folded: A - (B - A) = 2 × A - 1 × B
 §4.4 A and B as a mix: secret = 2 × 10 - 2 = 18, and 18 = 1 × 11 + 7, so 7
+§4.4 A and C folded: A - 1/2 × (C - A) = A + 1/2 × A - 1/2 × C = 3/2 × A - 1/2 × C
+§4.4 on 11: 3/2 = 3 × 6 = 18, and 18 = 1 × 11 + 7, so 7; -1/2 = 0 - 6, and 11 - 6 = 5
 §4.4 A and C as a mix: 3/2 × 10 - 1/2 × 5 = 15 - 5/2 = 25/2; on 11: 7 × 10 + 5 × 5 = 70 + 25 = 95, and 95 = 8 × 11 + 7, so 7
 §4.4 B and C as a mix: 3 × 2 - 2 × 5 = 6 - 10 = -4, so 7; on 11: 3 × 2 + 9 × 5 = 6 + 45 = 51, and 51 = 4 × 11 + 7, so 7
 §4.4 weights for A and B (x = 1, 2): 2, -1; add up to 1; on 11: 2, 10
