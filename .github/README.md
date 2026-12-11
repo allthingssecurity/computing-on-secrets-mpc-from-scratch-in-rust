@@ -19,7 +19,11 @@ results. Every chapter ran on a Mac and on Linux; `results/raw/` holds the outpu
 
 ## Getting started
 
-Install Rust (https://rustup.rs), then:
+You need a terminal, git, a C linker and Rust. The linker comes with the build tools: on macOS, the Xcode Command
+Line Tools (`xcode-select --install`); on Ubuntu or Debian,
+`sudo apt update && sudo apt install -y build-essential git curl python3`. Without them the first build stops with
+"linker `cc` not found". Then install Rust through rustup (https://rustup.rs), open a new terminal (or run
+`. "$HOME/.cargo/env"`), and:
 
 ```
 git clone https://github.com/allthingssecurity/computing-on-secrets-mpc-from-scratch-in-rust
@@ -29,9 +33,10 @@ cd code
 cargo run -q --release -- slips 92 78 88 --seed 20261210
 ```
 
-`code/rust-toolchain.toml` pins the Rust version, and rustup installs it the first time cargo runs. Chapters 1 and
-2 need nothing else. From chapter 3 on, the outside referees are installed into `code/lab/` only, at pinned
-versions and checked against their hashes, by:
+`code/rust-toolchain.toml` pins the Rust version (1.100.1), and rustup installs it the first time cargo runs (it
+prints a few `info:` and `warn:` lines saying so; the whole first run took about 16 seconds on an Apple M4 Pro).
+Chapters 1 and 2 need nothing else. From chapter 3 on, the outside referees are installed into `code/lab/` only, at
+pinned versions and checked against their hashes, by:
 
 ```
 sh code/lab/setup.sh                  # all four parts
