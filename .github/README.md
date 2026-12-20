@@ -1,6 +1,6 @@
 # Computing on Secrets: MPC from Scratch in Rust: the code
 
-This is the code for the book **Computing on Secrets: MPC from Scratch in Rust**. The book starts on a Friday night
+This is the code for the book **[Computing on Secrets: MPC from Scratch in Rust](https://leanpub.com/computingonsecretsmpcfromscratchinrust)**. The book starts on a Friday night
 in Bengaluru, with three friends adding up their salaries on slips of paper without any of them saying their own,
 and ends with three hospitals counting their patients' readings without any server seeing one. On the way it builds
 `huddle`, a small secure multi-party computation library written from scratch: additive shares, clock (field)
